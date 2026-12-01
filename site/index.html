@@ -14,29 +14,72 @@
   <a class="nom" href="index.html">TT Saint-Georges</a>
   <nav aria-label="Navigation principale">
     <a href="index.html" aria-current="page">Accueil</a>
-    <a href="stats.html">Statistiques</a>
+    <a href="comite.html">Comité</a>
   </nav>
 </div></header>
 
-<main class="wrap">
-  <div class="hero">
-    <h1>Tennis de table à Saint-Georges</h1>
-    <p class="lead">Résultats, classements et infos pratiques du club (indice AFTT L193).</p>
-  </div>
+<main class="wrap accueil">
+  <section class="hero" aria-labelledby="titre-accueil">
+    <div class="hero-copy">
+      <p class="eyebrow">Club de tennis de table <span>· AFTT L193</span></p>
+      <h1 id="titre-accueil">Tennis de table <span>à Saint-Georges.</span></h1>
+      <p class="lead">Résultats, classements et statistiques du club : suivez la saison au fil des échanges.</p>
+      <div class="hero-actions">
+        <a class="bouton-principal" href="#club">Découvrir le club <span aria-hidden="true">↓</span></a>
+        <span class="hero-source"><span aria-hidden="true"></span>Données AFTT</span>
+      </div>
+    </div>
+    <div class="hero-visuel" aria-hidden="true">
+      <span class="visuel-label">À VOS RAQUETTES</span>
+      <div class="table-ping">
+        <span class="table-filet"></span>
+        <span class="table-ligne"></span>
+        <span class="balle-ping"></span>
+      </div>
+      <span class="visuel-legende">Un club, une saison, mille échanges.</span>
+    </div>
+  </section>
 
-  <section>
+  <section class="section-accueil" id="club" aria-labelledby="titre-club">
+    <div class="intro-section">
+      <p class="eyebrow">La vie du club</p>
+      <h2 id="titre-club">Le club, sur et en dehors des tables.</h2>
+      <p>Retrouvez les entraînements et les statistiques du club.</p>
+    </div>
     <a class="lien-stats" href="stats.html">
-      <div><strong>Statistiques du club</strong><br><span id="dernier">Qui a le meilleur ratio, qui a pris le plus de points ?</span></div>
-      <span>Voir les rapports</span>
+      <span class="stats-picto" aria-hidden="true">↗</span>
+      <span class="stats-texte">
+        <span class="stats-surtitre">Résultats & classements</span>
+        <strong>Statistiques du club</strong>
+        <span id="dernier" aria-live="polite">Découvrez les performances et les rapports de la saison.</span>
+      </span>
+      <span class="stats-action">Voir les statistiques</span>
     </a>
   </section>
 
-  <!-- À COMPLÉTER : ajoutez ici vos sections (comité, horaires d’entraînement, contact…).
-       Source possible : https://data.aftt.be/annuaire/membres.php -->
-  <section>
-    <h2>Le club</h2>
-    <p>Le comité, les horaires d’entraînement et les coordonnées du club seront ajoutés ici.</p>
+  <section class="infos-club" aria-label="Informations sur le club">
+    <article class="carte-info entrainements" aria-labelledby="titre-entrainements">
+      <p class="eyebrow">Rendez-vous au club</p>
+      <h2 id="titre-entrainements">Entraînements</h2>
+      <p class="texte-a-completer">Jours et horaires à préciser.</p>
+      <p class="lieu-a-completer"><strong>Lieu</strong><br>Adresse de la salle à préciser.</p>
+    </article>
+
+    <article class="carte-info contact" id="contact" aria-labelledby="titre-contact">
+      <p class="eyebrow">Une question ?</p>
+      <h2 id="titre-contact">Contact & accès</h2>
+      <dl class="coordonnees">
+        <div><dt>E-mail</dt><dd><a href="mailto:ttstgeorges@gmail.com">ttstgeorges@gmail.com</a></dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:0496360016">0496/36.00.16</a></dd></div>
+        <div><dt>Adresse</dt><dd>Centre Sportif de Verlaine<br>Rue de la Station 37, 4537 Verlaine</dd></div>
+        <div><dt>Téléphone de la salle</dt><dd><a href="tel:042890147">04 289 01 47</a></dd></div>
+        <div><dt>Statut</dt><dd>Association de fait</dd></div>
+      </dl>
+      <p class="acces-salle">Accès PMR : oui <span aria-hidden="true">·</span> Douche : oui</p>
+    </article>
   </section>
+
+  <p class="note-donnees">Statistiques et classements basés sur les données de l’AFTT (indice L193).</p>
 </main>
 
 <footer><div class="wrap">Données : AFTT, classement numérique.</div></footer>
