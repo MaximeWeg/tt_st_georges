@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques — TT Saint-Georges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="nom" href="index.html">TT Saint-Georges</a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="stats.html" aria-current="page">Statistiques</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h1>Statistiques du club</h1>
+    <div class="controles">
+      <label>Saison <select id="saison"></select></label>
+      <div class="onglets" role="tablist" aria-label="Période">
+        <button role="tab" data-p="mi" id="t-mi">Mi-saison</button>
+        <button role="tab" data-p="2e" id="t-2e">2e partie</button>
+        <button role="tab" data-p="total" id="t-total">Saison complète</button>
+      </div>
+    </div>
+    <p class="etat" id="etat" aria-live="polite"></p>
+    <div id="bandeau"></div>
+  </section>
+
+  <div id="contenu" hidden>
+    <section>
+      <h2>Les prix</h2>
+      <div class="prix" id="prix"></div>
+    </section>
+
+    <section>
+      <h2>Le classement en graphique</h2>
+      <div class="graph">
+        <div class="barre">
+          <label for="metrique">Afficher</label>
+          <select id="metrique">
+            <option value="ratio">Ratio victoires / défaites (%)</option>
+            <option value="points_pris">Points pris</option>
+            <option value="progression_pct">Progression (%)</option>
+            <option value="matchs">Matchs joués</option>
+          </select>
+        </div>
+        <div class="zone" id="zone"><canvas id="graphique" role="img" aria-label="Graphique des joueurs du club"></canvas></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tous les joueurs</h2>
+      <p><input type="search" id="filtre" placeholder="Chercher un joueur" aria-label="Chercher un joueur"></p>
+      <div class="tableau"><table id="table"></table></div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">Données : AFTT, classement numérique. Les points d’une période sont la somme des gains des matchs joués entre ses dates.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="stats.js"></script>
+</body>
+</html>

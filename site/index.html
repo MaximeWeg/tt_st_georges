@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TT Saint-Georges — Club de tennis de table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="nom" href="index.html">TT Saint-Georges</a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html" aria-current="page">Accueil</a>
+    <a href="stats.html">Statistiques</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Tennis de table à Saint-Georges</h1>
+    <p class="lead">Résultats, classements et infos pratiques du club (indice AFTT L193).</p>
+  </div>
+
+  <section>
+    <a class="lien-stats" href="stats.html">
+      <div><strong>Statistiques du club</strong><br><span id="dernier">Qui a le meilleur ratio, qui a pris le plus de points ?</span></div>
+      <span>Voir les rapports</span>
+    </a>
+  </section>
+
+  <!-- À COMPLÉTER : ajoutez ici vos sections (comité, horaires d’entraînement, contact…).
+       Source possible : https://data.aftt.be/annuaire/membres.php -->
+  <section>
+    <h2>Le club</h2>
+    <p>Le comité, les horaires d’entraînement et les coordonnées du club seront ajoutés ici.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">Données : AFTT, classement numérique.</div></footer>
+
+<script>
+// Affiche le rapport le plus récent sur la page d’accueil
+fetch("data/index.json").then(r => r.json()).then(idx => {
+  const saisons = Object.keys(idx.saisons).sort().reverse();
+  if (!saisons.length) return;
+  const s = saisons[0], ordre = ["total", "2e", "mi"];
+  const p = ordre.find(k => idx.saisons[s][k] && !idx.saisons[s][k].provisoire) || ordre.find(k => idx.saisons[s][k]);
+  const r = idx.saisons[s][p];
+  document.getElementById("dernier").textContent =
+    r.label + " " + s + (r.provisoire ? " (provisoire)" : "") + " : les prix du club sont en ligne.";
+}).catch(() => {});
+</script>
+</body>
+</html>
