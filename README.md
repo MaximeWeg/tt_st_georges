@@ -19,7 +19,7 @@ Un script récupère les fiches AFTT des joueurs du club, calcule les statistiqu
 
 1. Créez un dépôt GitHub (public) et envoyez-y tout le contenu de ce dossier, **y compris le dossier caché `.github`**.
 2. Dans le dépôt : **Settings → Pages → Source : GitHub Actions**.
-3. Onglet **Actions → Stats du club et mise en ligne → Run workflow**.
+3. Onglet **Actions → Mise a jour des statistiques → Run workflow**.
 4. Le site est à `https://<pseudo>.github.io/<dépôt>/`.
 
 ## Comment les rapports sont gérés
