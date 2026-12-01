@@ -11,59 +11,81 @@
 </head>
 <body>
 <header class="site"><div class="wrap">
+  <details class="menu-gauche">
+    <summary><span class="menu-icone" aria-hidden="true"><span></span><span></span><span></span></span>Menu</summary>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="stats.html" aria-current="page">Statistiques</a>
+      <a href="comite.html">Comité</a>
+    </nav>
+  </details>
   <a class="nom" href="index.html">TT Saint-Georges</a>
-  <nav aria-label="Navigation principale">
-    <a href="index.html">Accueil</a>
-    <a href="stats.html" aria-current="page">Statistiques</a>
-  </nav>
 </div></header>
 
 <main class="wrap">
-  <section>
-    <h1>Statistiques du club</h1>
-    <div class="controles">
-      <label>Saison <select id="saison"></select></label>
-      <div class="onglets" role="tablist" aria-label="Période">
-        <button role="tab" data-p="mi" id="t-mi">Mi-saison</button>
-        <button role="tab" data-p="2e" id="t-2e">2e partie</button>
-        <button role="tab" data-p="total" id="t-total">Saison complète</button>
+  <section class="acces-stats" id="verrou-stats" aria-labelledby="titre-acces-stats">
+    <h1 id="titre-acces-stats">Statistiques du club</h1>
+    <p>Entrez le mot de passe pour accéder aux statistiques.</p>
+    <form id="form-acces-stats">
+      <label for="mot-de-passe">Mot de passe</label>
+      <div class="entree-acces">
+        <input id="mot-de-passe" type="password" autocomplete="current-password" required>
+        <button type="submit">Accéder</button>
       </div>
-    </div>
-    <p class="etat" id="etat" aria-live="polite"></p>
-    <div id="bandeau"></div>
+      <p class="erreur-acces" id="erreur-acces" role="alert" hidden>Mot de passe incorrect.</p>
+    </form>
   </section>
 
-  <div id="contenu" hidden>
+  <div id="stats-protege" hidden>
     <section>
-      <h2>Les prix</h2>
-      <div class="prix" id="prix"></div>
-    </section>
-
-    <section>
-      <h2>Le classement en graphique</h2>
-      <div class="graph">
-        <div class="barre">
-          <label for="metrique">Afficher</label>
-          <select id="metrique">
-            <option value="ratio">Ratio victoires / défaites (%)</option>
-            <option value="points_pris">Points pris</option>
-            <option value="progression_pct">Progression (%)</option>
-            <option value="matchs">Matchs joués</option>
-          </select>
+      <h1>Statistiques du club</h1>
+      <div class="controles">
+        <label>Saison <select id="saison"></select></label>
+        <div class="onglets" role="tablist" aria-label="Période">
+          <button role="tab" data-p="mi" id="t-mi">Mi-saison</button>
+          <button role="tab" data-p="2e" id="t-2e">2e partie</button>
+          <button role="tab" data-p="total" id="t-total">Saison complète</button>
         </div>
-        <div class="zone" id="zone"><canvas id="graphique" role="img" aria-label="Graphique des joueurs du club"></canvas></div>
       </div>
+      <p class="etat" id="etat" aria-live="polite"></p>
+      <div id="bandeau"></div>
     </section>
 
-    <section>
-      <h2>Tous les joueurs</h2>
-      <p><input type="search" id="filtre" placeholder="Chercher un joueur" aria-label="Chercher un joueur"></p>
-      <div class="tableau"><table id="table"></table></div>
-    </section>
+    <div id="contenu" hidden>
+      <section>
+        <h2>Les prix</h2>
+        <div class="prix" id="prix"></div>
+      </section>
+
+      <section>
+        <h2>Le classement en graphique</h2>
+        <div class="graph">
+          <div class="barre">
+            <label for="metrique">Afficher</label>
+            <select id="metrique">
+              <option value="ratio">Ratio victoires / défaites (%)</option>
+              <option value="points_pris">Points pris</option>
+              <option value="progression_pct">Progression (%)</option>
+              <option value="matchs">Matchs joués</option>
+            </select>
+          </div>
+          <div class="zone" id="zone"><canvas id="graphique" role="img" aria-label="Graphique des joueurs du club"></canvas></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Tous les joueurs</h2>
+        <p><input type="search" id="filtre" placeholder="Chercher un joueur" aria-label="Chercher un joueur"></p>
+        <div class="tableau"><table id="table"></table></div>
+      </section>
+    </div>
   </div>
 </main>
 
-<footer><div class="wrap">Données : AFTT, classement numérique. Les points d’une période sont la somme des gains des matchs joués entre ses dates.</div></footer>
+<footer><div class="wrap">
+  <div>Données : AFTT, classement numérique. Les points d’une période sont la somme des gains des matchs joués entre ses dates.</div>
+  <p class="credit-proprietaire">Site créé par Maxime Wégimont · © 2026 Maxime Wégimont. Tous droits réservés.</p>
+</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script src="stats.js"></script>

@@ -1,6 +1,7 @@
 // Page « Statistiques » : lit data/index.json puis le rapport choisi (data/<saison>/<periode>.json)
 const $ = id => document.getElementById(id);
 const PERIODES = ["mi", "2e", "total"];
+const MOT_DE_PASSE_STATS = "ttsg";
 let INDEX = null, RAPPORT = null, graphique = null;
 let tri = { cle: "ratio", sens: -1 };
 
@@ -186,4 +187,26 @@ async function init() {
   });
   afficher(saison, periode);
 }
-init();
+function initAcces() {
+  const formulaire = $("form-acces-stats");
+  const champ = $("mot-de-passe");
+  const erreur = $("erreur-acces");
+
+  champ.addEventListener("input", () => {
+    erreur.hidden = true;
+    champ.removeAttribute("aria-invalid");
+  });
+  formulaire.addEventListener("submit", e => {
+    e.preventDefault();
+    if (champ.value !== MOT_DE_PASSE_STATS) {
+      erreur.hidden = false;
+      champ.setAttribute("aria-invalid", "true");
+      champ.focus();
+      return;
+    }
+    $("verrou-stats").hidden = true;
+    $("stats-protege").hidden = false;
+    init();
+  });
+}
+initAcces();

@@ -11,11 +11,14 @@
 </head>
 <body>
 <header class="site"><div class="wrap">
+  <details class="menu-gauche">
+    <summary><span class="menu-icone" aria-hidden="true"><span></span><span></span><span></span></span>Menu</summary>
+    <nav aria-label="Navigation principale">
+      <a href="index.html" aria-current="page">Accueil</a>
+      <a href="comite.html">Comité</a>
+    </nav>
+  </details>
   <a class="nom" href="index.html">TT Saint-Georges</a>
-  <nav aria-label="Navigation principale">
-    <a href="index.html" aria-current="page">Accueil</a>
-    <a href="comite.html">Comité</a>
-  </nav>
 </div></header>
 
 <main class="wrap accueil">
@@ -24,10 +27,6 @@
       <p class="eyebrow">Club de tennis de table <span>· AFTT L193</span></p>
       <h1 id="titre-accueil">Tennis de table <span>à Saint-Georges.</span></h1>
       <p class="lead">Résultats, classements et statistiques du club : suivez la saison au fil des échanges.</p>
-      <div class="hero-actions">
-        <a class="bouton-principal" href="#club">Découvrir le club <span aria-hidden="true">↓</span></a>
-        <span class="hero-source"><span aria-hidden="true"></span>Données AFTT</span>
-      </div>
     </div>
     <div class="hero-visuel" aria-hidden="true">
       <span class="visuel-label">À VOS RAQUETTES</span>
@@ -36,7 +35,7 @@
         <span class="table-ligne"></span>
         <span class="balle-ping"></span>
       </div>
-      <span class="visuel-legende">Un club, une saison, mille échanges.</span>
+      <!-- <span class="visuel-legende">Un club, une saison, mille échanges.</span> -->
     </div>
   </section>
 
@@ -79,10 +78,13 @@
     </article>
   </section>
 
-  <p class="note-donnees">Statistiques et classements basés sur les données de l’AFTT (indice L193).</p>
+  <!-- <p class="note-donnees">Statistiques et classements basés sur les données de l’AFTT (indice L193).</p> -->
 </main>
 
-<footer><div class="wrap">Données : AFTT, classement numérique.</div></footer>
+<footer><div class="wrap">
+  <div>Données : AFTT, classement numérique.</div>
+  <p class="credit-proprietaire">Site créé par Maxime Wégimont · © 2026 Maxime Wégimont. Tous droits réservés.</p>
+</div></footer>
 
 <script>
 // Affiche le rapport le plus récent sur la page d’accueil
