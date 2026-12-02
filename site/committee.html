@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="committee_title">Comité - TT Saint-Georges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <details class="menu-gauche">
+    <summary><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span data-i18n="menu">Menu</span></summary>
+    <nav aria-label="Navigation principale" data-i18n-aria="primary_navigation">
+      <a href="index.html" data-i18n="home">Accueil</a>
+      <a href="#members" aria-current="page" data-i18n="committee">Comité</a>
+      <a href="stats.html" data-i18n="statistics">Statistiques</a>
+    </nav>
+  </details>
+  <a class="nom" href="index.html">TT Saint-Georges</a>
+  <div class="language-switcher">
+    <label for="language-select" data-i18n="language">Langue</label>
+    <select id="language-select" aria-label="Langue" data-i18n-aria="language">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="nl">Nederlands</option>
+      <option value="de">Deutsch</option>
+    </select>
+  </div>
+</div></header>
+
+<main class="wrap committee-page">
+  <section class="committee-introduction" aria-labelledby="page-title">
+    <p class="eyebrow" data-i18n="club_life">La vie du club</p>
+    <h1 id="page-title" data-i18n="committee_title">Le comité</h1>
+    <p class="lead" data-i18n="committee_lead">Les personnes qui font vivre le TT Saint-Georges.</p>
+  </section>
+
+  <section class="committee-grid" id="members" aria-label="Fiches des membres du comité" data-i18n-aria="committee_profiles">
+    <article class="member-card">
+      <div class="member-photo"><span aria-hidden="true">+</span><span data-i18n="photo_to_add">Photo à ajouter</span></div>
+      <div class="member-content">
+        <p class="eyebrow" data-i18n="role_to_complete">Fonction à compléter</p>
+        <h2 data-i18n="name_to_complete">Nom à compléter</h2>
+        <p data-i18n="member_info_to_complete">Informations sur la personne à compléter.</p>
+      </div>
+    </article>
+    <article class="fiche-membre">
+      <div class="member-photo"><span aria-hidden="true">+</span><span data-i18n="photo_to_add">Photo à ajouter</span></div>
+      <div class="member-content">
+        <p class="eyebrow" data-i18n="role_to_complete">Fonction à compléter</p>
+        <h2 data-i18n="name_to_complete">Nom à compléter</h2>
+        <p data-i18n="member_info_to_complete">Informations sur la personne à compléter.</p>
+      </div>
+    </article>
+    <article class="fiche-membre">
+      <div class="member-photo"><span aria-hidden="true">+</span><span data-i18n="photo_to_add">Photo à ajouter</span></div>
+      <div class="member-content">
+        <p class="eyebrow" data-i18n="role_to_complete">Fonction à compléter</p>
+        <h2 data-i18n="name_to_complete">Nom à compléter</h2>
+        <p data-i18n="member_info_to_complete">Informations sur la personne à compléter.</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div>TT Saint-Georges · AFTT L193</div>
+  <p class="owner-credit" data-i18n="owner_credit">Site créé par Maxime Wegimont - © 2026 Maxime Wegimont. Tous droits réservés.</p>
+</div></footer>
+<script src="assets/i18n.js"></script>
+<script>I18n.initialize();</script>
+</body>
+</html>

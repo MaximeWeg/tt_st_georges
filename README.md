@@ -1,61 +1,99 @@
-# Stats du club TT Saint-Georges (L193)
+# TT Saint-Georges Club Statistics (L193)
 
-Un script récupère les fiches AFTT des joueurs du club, calcule les statistiques de trois périodes
-(mi-saison, 2e partie, saison complète) et publie le résultat sur un site gratuit (GitHub Pages).
+This project retrieves AFTT player profiles, calculates statistics for three
+periods (mid-season, second half, and full season), and publishes the results
+as a static website.
 
-## Contenu
+## Project structure
 
-| Fichier | Rôle |
+```text
+.
+├── config/
+│   └── config.json
+├── scripts/
+│   └── scrape_aftt.py
+├── site/
+│   ├── assets/
+│   │   ├── i18n.js
+│   │   ├── stats.js
+│   │   └── style.css
+│   ├── data/
+│   ├── committee.html
+│   ├── index.html
+│   └── stats.html
+└── .github/workflows/stats.yml
+```
+
+| File | Purpose |
 |---|---|
-| `scrape_aftt.py` | Récupère les fiches, calcule les stats, écrit `site/data/…` |
-| `config.json` | Dates de chaque période et de publication (à adapter chaque saison) |
-| `site/index.html` | Page d’accueil du club (à compléter : comité, entraînements) |
-| `site/stats.html`, `site/stats.js` | Page des statistiques (onglets, prix, graphique, tableau triable) |
-| `site/style.css` | Style commun |
-| `site/data/` | Rapports JSON générés |
-| `.github/workflows/stats.yml` | Lance le script automatiquement et met le site en ligne |
+| `scripts/scrape_aftt.py` | Retrieves profiles, calculates statistics, and writes `site/data/` |
+| `config/config.json` | Defines period dates and publication dates for each season |
+| `site/index.html` | Club home page |
+| `site/committee.html` | Committee member page |
+| `site/stats.html` | Statistics page with tabs, awards, chart, and sortable table |
+| `site/assets/` | Shared styles and JavaScript, including translations |
+| `site/data/` | Generated JSON reports |
+| `.github/workflows/stats.yml` | Generates reports and deploys the site automatically |
 
-## Mise en ligne (une seule fois)
+## Deploy once
 
-1. Créez un dépôt GitHub (public) et envoyez-y tout le contenu de ce dossier, **y compris le dossier caché `.github`**.
-2. Dans le dépôt : **Settings → Pages → Source : GitHub Actions**.
-3. Dans la barre du dépôt, cliquez sur l’onglet **Actions** (pas **Settings → Actions**). Dans la colonne de gauche, ouvrez **Mise a jour des statistiques**, puis **Run workflow** en haut à droite.
-4. Le site est à `https://<pseudo>.github.io/<dépôt>/`.
+1. Create a public GitHub repository and upload the complete project, including
+   the hidden `.github` directory.
+2. In the repository, open **Settings -> Pages -> Source: GitHub Actions**.
+3. Open the **Actions** tab, select **Update statistics**, and click
+   **Run workflow**.
+4. The site is available at
+   `https://<username>.github.io/<repository>/`.
 
-## Comment les rapports sont gérés
+## Report handling
 
-| Rapport | Matchs pris en compte | Devient définitif le |
+| Report | Matches included | Finalized on |
 |---|---|---|
-| Mi-saison | du 01/07/2026 au 12/12/2026 | 01/01/2027 |
-| 2e partie | du 13/12/2026 au 25/04/2027 | 01/05/2027 |
-| Saison complète | du 01/07/2026 au 25/04/2027 | 01/05/2027 |
+| Mid-season | July 1, 2026 to December 12, 2026 | January 1, 2027 |
+| Second half | December 13, 2026 to April 25, 2027 | May 1, 2027 |
+| Full season | July 1, 2026 to April 25, 2027 | May 1, 2027 |
 
-- Chaque lundi, le rapport de la période en cours est recalculé et marqué **provisoire**.
-- À partir de sa date de publication, un rapport est **figé** : il est enregistré dans le dépôt
-  (`site/data/<saison>/<période>.json`) et le script ne le modifie plus. Le rapport de mi-saison du 1er janvier est donc conservé.
-- Le calcul se base sur la **date de chaque match**, pas sur le moment où l’AFTT met à jour le total.
-- Pour régénérer un rapport figé (en cas d’erreur) : `python scrape_aftt.py --force`.
+- Every Monday, the active period is recalculated and marked provisional.
+- After the publication date, a report is finalized and becomes
+  immutable. The script stores it in
+  `site/data/<season>/<period>.json`.
+- Calculations use each match date, not the date when AFTT adds the points to
+  the player's total.
+- Use `python scripts/scrape_aftt.py --force` to regenerate finalized reports.
 
-## Chaque nouvelle saison
+## Add a new season
 
-Ajoutez un bloc dans `config.json` (par exemple `"2027-2028"`) avec les nouvelles dates. Les anciens rapports restent consultables via le menu « Saison ».
-Lancez le script avant le 1er juillet pour clôturer la saison précédente : les fiches AFTT passent à la nouvelle saison à ce moment-là.
+Add a new season block to `config/config.json`, for example `"2027-2028"`, with the
+new period dates. Older reports remain available through the season menu.
 
-## Tester sur votre PC
+Launch the script before July 1 to finalize the previous season. AFTT player
+pages switch to the new season at that time.
+
+## Test locally
 
 ```bash
 pip install -r requirements.txt
-python scrape_aftt.py --debug 122065     # vérifie ce que le script lit sur une fiche
-python scrape_aftt.py                    # génère les rapports dans site/data
-cd site && python -m http.server 8000    # puis ouvrez http://localhost:8000/stats.html
+python scripts/scrape_aftt.py --debug 122065
+python scripts/scrape_aftt.py
+cd site && python -m http.server 8000
 ```
 
-## Si l’AFTT change sa page
+Then open `http://localhost:8000/stats.html`.
 
-Le script vérifie que la somme des gains des matchs correspond au total de chaque journée et aux points actuels.
-En cas d’écart, il affiche `ATTENTION` dans les logs. Si plus de 10 % des fiches échouent, il n’écrit rien pour ne pas publier de données fausses.
+## AFTT page changes
 
-## Intégrer la page de stats à un autre site
+The script checks that match gains match the total for each match day and the
+player's current points. If it detects a difference, it prints `WARNING`.
+If more than 10% of player pages fail, the script writes no reports and avoids
+publishing incomplete data.
 
-Soit vous copiez `stats.html`, `stats.js`, `style.css` et le dossier `data` dans votre site, soit vous l’affichez dans un cadre :
-`<iframe src="https://<pseudo>.github.io/<dépôt>/stats.html" style="width:100%;height:1600px;border:0"></iframe>`
+## Embed the statistics page
+
+Copy `stats.html`, `assets/`, and `data/` into another website, or embed the page:
+
+```html
+<iframe
+  src="https://<username>.github.io/<repository>/stats.html"
+  style="width:100%;height:1600px;border:0"
+></iframe>
+```

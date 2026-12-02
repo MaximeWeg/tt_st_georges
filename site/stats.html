@@ -3,91 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Statistiques — TT Saint-Georges</title>
+<title data-i18n="stats_title">Statistiques - TT Saint-Georges</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site"><div class="wrap">
   <details class="menu-gauche">
-    <summary><span class="menu-icone" aria-hidden="true"><span></span><span></span><span></span></span>Menu</summary>
-    <nav aria-label="Navigation principale">
-      <a href="index.html">Accueil</a>
-      <a href="stats.html" aria-current="page">Statistiques</a>
-      <a href="comite.html">Comité</a>
+    <summary><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span data-i18n="menu">Menu</span></summary>
+    <nav aria-label="Navigation principale" data-i18n-aria="primary_navigation">
+      <a href="index.html" data-i18n="home">Accueil</a>
+      <a href="stats.html" aria-current="page" data-i18n="statistics">Statistiques</a>
+      <a href="committee.html" data-i18n="committee">Comité</a>
     </nav>
   </details>
   <a class="nom" href="index.html">TT Saint-Georges</a>
+  <div class="language-switcher">
+    <label for="language-select" data-i18n="language">Langue</label>
+    <select id="language-select" aria-label="Langue" data-i18n-aria="language">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="nl">Nederlands</option>
+      <option value="de">Deutsch</option>
+    </select>
+  </div>
 </div></header>
 
 <main class="wrap">
-  <section class="acces-stats" id="verrou-stats" aria-labelledby="titre-acces-stats">
-    <h1 id="titre-acces-stats">Statistiques du club</h1>
-    <p>Entrez le mot de passe pour accéder aux statistiques.</p>
-    <form id="form-acces-stats">
-      <label for="mot-de-passe">Mot de passe</label>
-      <div class="entree-acces">
-        <input id="mot-de-passe" type="password" autocomplete="current-password" required>
-        <button type="submit">Accéder</button>
+  <section class="stats-access" id="stats-lock" aria-labelledby="stats-access-title">
+    <h1 id="stats-access-title" data-i18n="club_statistics_password">Statistiques du club</h1>
+    <p data-i18n="password_prompt">Entrez le mot de passe pour accéder aux statistiques.</p>
+    <form id="stats-access-form">
+      <label for="password" data-i18n="password">Mot de passe</label>
+      <div class="access-entry">
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button type="submit" data-i18n="access">Accéder</button>
       </div>
-      <p class="erreur-acces" id="erreur-acces" role="alert" hidden>Mot de passe incorrect.</p>
+      <p class="access-error" id="access-error" role="alert" hidden data-i18n="incorrect_password">Mot de passe incorrect.</p>
     </form>
   </section>
 
-  <div id="stats-protege" hidden>
+  <div id="protected-stats" hidden>
     <section>
-      <h1>Statistiques du club</h1>
-      <div class="controles">
-        <label>Saison <select id="saison"></select></label>
-        <div class="onglets" role="tablist" aria-label="Période">
-          <button role="tab" data-p="mi" id="t-mi">Mi-saison</button>
-          <button role="tab" data-p="2e" id="t-2e">2e partie</button>
-          <button role="tab" data-p="total" id="t-total">Saison complète</button>
+      <h1 data-i18n="club_statistics_password">Statistiques du club</h1>
+      <div class="controls">
+        <label><span data-i18n="season">Saison</span> <select id="season"></select></label>
+        <div class="tabs" role="tablist" aria-label="Période" data-i18n-aria="period">
+          <button role="tab" data-period="midseason" id="tab-midseason" data-i18n="midseason">Mi-saison</button>
+          <button role="tab" data-period="second-half" id="tab-second-half" data-i18n="second_half">Deuxième partie</button>
+          <button role="tab" data-period="total" id="tab-total" data-i18n="full_season">Saison complète</button>
         </div>
       </div>
-      <p class="etat" id="etat" aria-live="polite"></p>
-      <div id="bandeau"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div id="banner"></div>
     </section>
 
-    <div id="contenu" hidden>
+    <div id="content" hidden>
       <section>
-        <h2>Les prix</h2>
-        <div class="prix" id="prix"></div>
+        <h2 data-i18n="awards">Les prix</h2>
+        <div class="awards" id="awards"></div>
       </section>
 
       <section>
-        <h2>Le classement en graphique</h2>
-        <div class="graph">
-          <div class="barre">
-            <label for="metrique">Afficher</label>
-            <select id="metrique">
-              <option value="ratio">Ratio victoires / défaites (%)</option>
-              <option value="points_pris">Points pris</option>
-              <option value="progression_pct">Progression (%)</option>
-              <option value="matchs">Matchs joués</option>
+        <h2 data-i18n="ranking_chart">Classement graphique</h2>
+        <div class="chart">
+          <div class="chart-controls">
+            <label for="metric" data-i18n="display">Afficher</label>
+            <select id="metric">
+              <option value="win_ratio" data-i18n="win_loss_ratio">Ratio victoires / défaites (%)</option>
+              <option value="points_taken" data-i18n="points_taken">Points pris</option>
+              <option value="progression_percent" data-i18n="progression">Progression (%)</option>
+              <option value="matches" data-i18n="matches_played">Matchs joués</option>
             </select>
           </div>
-          <div class="zone" id="zone"><canvas id="graphique" role="img" aria-label="Graphique des joueurs du club"></canvas></div>
+          <div class="chart-zone" id="chart-zone"><canvas id="chart" role="img" aria-label="Graphique des joueurs du club" data-i18n-aria="club_player_chart"></canvas></div>
         </div>
       </section>
 
       <section>
-        <h2>Tous les joueurs</h2>
-        <p><input type="search" id="filtre" placeholder="Chercher un joueur" aria-label="Chercher un joueur"></p>
-        <div class="tableau"><table id="table"></table></div>
+        <h2 data-i18n="all_players">Tous les joueurs</h2>
+        <p><input type="search" id="player-filter" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur" data-i18n-placeholder="search_player" data-i18n-aria="search_player"></p>
+        <div class="table-container"><table id="table"></table></div>
       </section>
     </div>
   </div>
 </main>
 
 <footer><div class="wrap">
-  <div>Données : AFTT, classement numérique. Les points d’une période sont la somme des gains des matchs joués entre ses dates.</div>
-  <p class="credit-proprietaire">Site créé par Maxime Wégimont · © 2026 Maxime Wégimont. Tous droits réservés.</p>
+  <div data-i18n="stats_footer">Données : AFTT, classement numérique. Les points d'une période sont la somme des gains des matchs joués entre ses dates.</div>
+  <p class="owner-credit" data-i18n="owner_credit">Site créé par Maxime Wegimont - © 2026 Maxime Wegimont. Tous droits réservés.</p>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-<script src="stats.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/stats.js"></script>
 </body>
 </html>

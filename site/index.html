@@ -3,99 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TT Saint-Georges — Club de tennis de table</title>
+<title data-i18n="home_title">TT Saint-Georges - Club de tennis de table</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site"><div class="wrap">
   <details class="menu-gauche">
-    <summary><span class="menu-icone" aria-hidden="true"><span></span><span></span><span></span></span>Menu</summary>
-    <nav aria-label="Navigation principale">
-      <a href="index.html" aria-current="page">Accueil</a>
-      <a href="comite.html">Comité</a>
+    <summary><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span data-i18n="menu">Menu</span></summary>
+      <nav aria-label="Navigation principale" data-i18n-aria="primary_navigation">
+      <a href="index.html" aria-current="page" data-i18n="home">Accueil</a>
+      <a href="committee.html" data-i18n="committee">Comité</a>
     </nav>
   </details>
   <a class="nom" href="index.html">TT Saint-Georges</a>
+  <div class="language-switcher">
+    <label for="language-select" data-i18n="language">Langue</label>
+    <select id="language-select" aria-label="Langue" data-i18n-aria="language">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="nl">Nederlands</option>
+      <option value="de">Deutsch</option>
+    </select>
+  </div>
 </div></header>
 
-<main class="wrap accueil">
-  <section class="hero" aria-labelledby="titre-accueil">
+<main class="wrap home">
+  <section class="hero" aria-labelledby="home-title">
     <div class="hero-copy">
-      <p class="eyebrow">Club de tennis de table <span>· AFTT L193</span></p>
-      <h1 id="titre-accueil">Tennis de table <span>à Saint-Georges.</span></h1>
-      <p class="lead">Résultats, classements et statistiques du club : suivez la saison au fil des échanges.</p>
+      <p class="eyebrow"><span data-i18n="table_tennis_club">Club de tennis de table</span> <span>- AFTT L193</span></p>
+      <h1 id="home-title"><span data-i18n="table_tennis">Tennis de table</span> <span data-i18n="in_saint_georges">à Saint-Georges.</span></h1>
+      <p class="lead" data-i18n="home_lead">Résultats, classements et statistiques du club : suivez la saison match après match.</p>
     </div>
     <div class="hero-visuel" aria-hidden="true">
-      <span class="visuel-label">À VOS RAQUETTES</span>
-      <div class="table-ping">
-        <span class="table-filet"></span>
-        <span class="table-ligne"></span>
-        <span class="balle-ping"></span>
+      <span class="visual-label" data-i18n="get_ready">À vos raquettes</span>
+      <div class="ping-table">
+        <span class="table-net"></span>
+        <span class="table-line"></span>
+        <span class="ping-ball"></span>
       </div>
-      <!-- <span class="visuel-legende">Un club, une saison, mille échanges.</span> -->
+      <!-- <span class="visual-legend">One club, one season, a thousand exchanges.</span> -->
     </div>
   </section>
 
-  <section class="section-accueil" id="club" aria-labelledby="titre-club">
+  <section class="home-section" id="club" aria-labelledby="club-title">
     <div class="intro-section">
-      <p class="eyebrow">La vie du club</p>
-      <h2 id="titre-club">Le club, sur et en dehors des tables.</h2>
-      <p>Retrouvez les entraînements et les statistiques du club.</p>
+      <p class="eyebrow" data-i18n="club_life">La vie du club</p>
+      <h2 id="club-title" data-i18n="club_title">Le club, sur et en dehors des tables.</h2>
+      <p data-i18n="training_lead">Retrouvez les entraînements et les statistiques du club.</p>
     </div>
-    <a class="lien-stats" href="stats.html">
-      <span class="stats-picto" aria-hidden="true">↗</span>
-      <span class="stats-texte">
-        <span class="stats-surtitre">Résultats & classements</span>
-        <strong>Statistiques du club</strong>
-        <span id="dernier" aria-live="polite">Découvrez les performances et les rapports de la saison.</span>
+    <a class="stats-link" href="stats.html">
+      <span class="stats-icon" aria-hidden="true">↗</span>
+      <span class="stats-text">
+        <span class="stats-subtitle" data-i18n="results_rankings">Résultats et classements</span>
+        <strong data-i18n="club_statistics">Statistiques du club</strong>
+        <span id="latest" aria-live="polite" data-i18n="latest_placeholder">Découvrez les performances et les rapports de la saison.</span>
       </span>
-      <span class="stats-action">Voir les statistiques</span>
+      <span class="stats-action" data-i18n="view_statistics">Voir les statistiques</span>
     </a>
   </section>
 
-  <section class="infos-club" aria-label="Informations sur le club">
-    <article class="carte-info entrainements" aria-labelledby="titre-entrainements">
-      <p class="eyebrow">Rendez-vous au club</p>
-      <h2 id="titre-entrainements">Entraînements</h2>
-      <p class="texte-a-completer">Jours et horaires à préciser.</p>
-      <p class="lieu-a-completer"><strong>Lieu</strong><br>Adresse de la salle à préciser.</p>
+  <section class="club-information" aria-label="Informations sur le club" data-i18n-aria="club_information">
+    <article class="information-card training" aria-labelledby="training-title">
+      <p class="eyebrow" data-i18n="club_sessions">Rendez-vous au club</p>
+      <h2 id="training-title" data-i18n="training">Entraînements</h2>
+      <p class="text-to-complete" data-i18n="training_to_complete">Jours et horaires à préciser.</p>
+      <p class="location-to-complete"><strong data-i18n="location">Lieu</strong><br><span data-i18n="location_to_complete">Adresse de la salle à préciser.</span></p>
     </article>
 
-    <article class="carte-info contact" id="contact" aria-labelledby="titre-contact">
-      <p class="eyebrow">Une question ?</p>
-      <h2 id="titre-contact">Contact & accès</h2>
-      <dl class="coordonnees">
-        <div><dt>E-mail</dt><dd><a href="mailto:ttstgeorges@gmail.com">ttstgeorges@gmail.com</a></dd></div>
-        <div><dt>Téléphone</dt><dd><a href="tel:0496360016">0496/36.00.16</a></dd></div>
-        <div><dt>Adresse</dt><dd>Centre Sportif de Verlaine<br>Rue de la Station 37, 4537 Verlaine</dd></div>
-        <div><dt>Téléphone de la salle</dt><dd><a href="tel:042890147">04 289 01 47</a></dd></div>
-        <div><dt>Statut</dt><dd>Association de fait</dd></div>
+    <article class="information-card contact" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow" data-i18n="question">Une question ?</p>
+      <h2 id="contact-title" data-i18n="contact_access">Contact et accès</h2>
+      <dl class="contact-details">
+        <div><dt data-i18n="email">E-mail</dt><dd><a href="mailto:ttstgeorges@gmail.com">ttstgeorges@gmail.com</a></dd></div>
+        <div><dt data-i18n="phone">Téléphone</dt><dd><a href="tel:0496360016">0496/36.00.16</a></dd></div>
+        <div><dt data-i18n="address">Adresse</dt><dd>Centre Sportif de Verlaine<br>Rue de la Station 37, 4537 Verlaine</dd></div>
+        <div><dt data-i18n="venue_phone">Téléphone de la salle</dt><dd><a href="tel:042890147">04 289 01 47</a></dd></div>
+        <div><dt data-i18n="status">Statut</dt><dd data-i18n="association_status">Association de fait</dd></div>
       </dl>
-      <p class="acces-salle">Accès PMR : oui <span aria-hidden="true">·</span> Douche : oui</p>
+      <p class="venue-access"><span data-i18n="accessible_entrance">Accès PMR</span> : <span data-i18n="yes">oui</span> <span aria-hidden="true">-</span> <span data-i18n="shower">Douche</span> : <span data-i18n="yes">oui</span></p>
     </article>
   </section>
 
-  <!-- <p class="note-donnees">Statistiques et classements basés sur les données de l’AFTT (indice L193).</p> -->
+  <!-- <p class="data-note">Statistics and rankings based on AFTT data (index L193).</p> -->
 </main>
 
 <footer><div class="wrap">
-  <div>Données : AFTT, classement numérique.</div>
-  <p class="credit-proprietaire">Site créé par Maxime Wégimont · © 2026 Maxime Wégimont. Tous droits réservés.</p>
+  <div data-i18n="data_notice">Données : AFTT, classement numérique.</div>
+  <p class="owner-credit" data-i18n="owner_credit">Site créé par Maxime Wegimont - © 2026 Maxime Wegimont. Tous droits réservés.</p>
 </div></footer>
 
+<script src="assets/i18n.js"></script>
 <script>
-// Affiche le rapport le plus récent sur la page d’accueil
-fetch("data/index.json").then(r => r.json()).then(idx => {
-  const saisons = Object.keys(idx.saisons).sort().reverse();
-  if (!saisons.length) return;
-  const s = saisons[0], ordre = ["total", "2e", "mi"];
-  const p = ordre.find(k => idx.saisons[s][k] && !idx.saisons[s][k].provisoire) || ordre.find(k => idx.saisons[s][k]);
-  const r = idx.saisons[s][p];
-  document.getElementById("dernier").textContent =
-    r.label + " " + s + (r.provisoire ? " (provisoire)" : "") + " : les prix du club sont en ligne.";
+I18n.initialize();
+// Display the latest report on the home page.
+fetch("data/index.json").then(response => response.json()).then(index => {
+  const seasons = Object.keys(index.seasons).sort().reverse();
+  if (!seasons.length) return;
+  const season = seasons[0];
+  const periodOrder = ["total", "second-half", "midseason"];
+  const periodId =
+    periodOrder.find(id => index.seasons[season][id] && !index.seasons[season][id].provisional) ||
+    periodOrder.find(id => index.seasons[season][id]);
+  const report = index.seasons[season][periodId];
+  const renderLatestReport = () => {
+    const periodLabel = I18n.get("period_labels")[periodId] || report.label;
+    document.getElementById("latest").textContent =
+      periodLabel + " " + season +
+      (report.provisional ? ` (${I18n.get("provisional")})` : "") +
+      ": " + I18n.get("awards_online") + ".";
+  };
+  renderLatestReport();
+  document.addEventListener("languagechange", renderLatestReport);
 }).catch(() => {});
 </script>
 </body>

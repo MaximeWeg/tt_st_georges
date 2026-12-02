@@ -1,4 +1,4 @@
-name: Mise a jour des statistiques
+name: Update statistics
 
 on:
   schedule:
@@ -21,29 +21,29 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Recuperer le depot
+      - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Installer Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
           cache: pip
 
-      - name: Installer les dependances
+      - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Generer les rapports
-        run: python scrape_aftt.py
+      - name: Generate reports
+        run: python scripts/scrape_aftt.py
 
-      - name: Configurer GitHub Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Televerser le site
+      - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
-      - name: Publier le site
+      - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+{
+  "club": "L193",
+  "club_name": "TT Saint-Georges",
+  "minimum_ratio_matches": 8,
+  "seasons": {
+    "2026-2027": {
+      "periods": {
+        "midseason": {"label": "Mid-season", "from": "2026-07-01", "to": "2026-12-12", "publication": "2027-01-01"},
+        "second-half": {"label": "Second half", "from": "2026-12-13", "to": "2027-04-25", "publication": "2027-05-01"},
+        "total": {"label": "Full season", "from": "2026-07-01", "to": "2027-04-25", "publication": "2027-05-01"}
+      }
+    }
+  }
+}
