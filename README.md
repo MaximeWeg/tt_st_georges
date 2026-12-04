@@ -44,7 +44,8 @@ period dates are configured in `config/config.json`.
 | `site/stats.html` | Statistics page with tabs, awards, chart, and sortable table |
 | `site/assets/` | Shared styles and JavaScript, including translations |
 | `site/data/` | Generated JSON reports |
-| `.github/workflows/stats.yml` | Generates reports and deploys the site automatically |
+| `.github/workflows/stats.yml` | Retrieves data on schedule or manually |
+| `.github/workflows/deploy.yml` | Deploys the site or is called by the statistics workflow |
 | `tests/` | Focused tests for scraper parsing, statistics, and fetching |
 
 ## Run locally
@@ -104,8 +105,11 @@ Then open `http://localhost:8000/stats.html`.
 4. The site is available at
    `https://<username>.github.io/<repository>/`.
 
-The `stats.yml` workflow runs every Monday and can also be started manually
-from the repository's **Actions** tab.
+The `stats.yml` workflow retrieves data every Monday and can also be started
+manually from the repository's **Actions** tab. It passes the generated site
+to `deploy.yml` for publishing. To deploy a site change on a push to `main`
+without retrieving new data, include `[deploy]` in the latest commit message.
+Other pushes do not deploy.
 
 ## Reports and seasons
 
