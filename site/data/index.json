@@ -1,1 +1,27 @@
-{"generated": null, "seasons": {}}
+{
+  "generated": "2026-12-04T13:24:29+00:00",
+  "seasons": {
+    "2026-2027": {
+      "midseason": {
+        "label": "Mid-season",
+        "file": "data/2026-2027/midseason.json",
+        "provisional": true,
+        "from": "2026-07-01",
+        "to": "2026-12-12",
+        "publication": "2027-01-01",
+        "generated": "2026-12-04",
+        "player_count": 70
+      },
+      "total": {
+        "label": "Full season",
+        "file": "data/2026-2027/total.json",
+        "provisional": true,
+        "from": "2026-07-01",
+        "to": "2027-04-25",
+        "publication": "2027-05-01",
+        "generated": "2026-12-04",
+        "player_count": 70
+      }
+    }
+  }
+}
