@@ -106,10 +106,10 @@ Then open `http://localhost:8000/stats.html`.
    `https://<username>.github.io/<repository>/`.
 
 The `stats.yml` workflow retrieves data every Monday and can also be started
-manually from the repository's **Actions** tab. It passes the generated site
-to `deploy.yml` for publishing. To deploy a site change on a push to `main`
-without retrieving new data, include `[deploy]` in the latest commit message.
-Other pushes do not deploy.
+manually from the repository's **Actions** tab, saves generated reports to
+`site/data/`, and passes the site to `deploy.yml` for publishing. To deploy a
+site change on a push to `main` without retrieving new data, include
+`[deploy]` in the latest commit message. Other pushes do not deploy.
 
 ## Reports and seasons
 
