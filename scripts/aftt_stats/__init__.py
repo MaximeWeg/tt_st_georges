@@ -1,0 +1,1 @@
+"""AFTT club statistics scraper."""

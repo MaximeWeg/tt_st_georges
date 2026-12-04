@@ -1,8 +1,8 @@
 # TT Saint-Georges Club Statistics (L193)
 
-This project retrieves AFTT player profiles, calculates statistics for three
-periods (mid-season, second half, and full season), and publishes the results
-as a static website.
+This project retrieves player profiles from the AFTT data site, calculates
+club statistics, and publishes them as a static website. Season and reporting
+period dates are configured in `config/config.json`.
 
 ## Project structure
 
@@ -11,7 +11,14 @@ as a static website.
 ├── config/
 │   └── config.json
 ├── scripts/
-│   └── scrape_aftt.py
+│   ├── scrape_aftt.py
+│   └── aftt_stats/
+│       ├── cli.py
+│       ├── constants.py
+│       ├── fetching.py
+│       ├── parsing.py
+│       ├── reports.py
+│       └── statistics.py
 ├── site/
 │   ├── assets/
 │   │   ├── i18n.js
@@ -21,12 +28,16 @@ as a static website.
 │   ├── committee.html
 │   ├── index.html
 │   └── stats.html
+├── tests/
+│   └── test_scrape_aftt.py
+├── requirements.txt
 └── .github/workflows/stats.yml
 ```
 
 | File | Purpose |
 |---|---|
-| `scripts/scrape_aftt.py` | Retrieves profiles, calculates statistics, and writes `site/data/` |
+| `scripts/scrape_aftt.py` | Supported command-line entry point for generating reports |
+| `scripts/aftt_stats/` | Modules for fetching, parsing, statistics, report generation, and CLI workflow |
 | `config/config.json` | Defines period dates and publication dates for each season |
 | `site/index.html` | Club home page |
 | `site/committee.html` | Committee member page |
@@ -34,8 +45,56 @@ as a static website.
 | `site/assets/` | Shared styles and JavaScript, including translations |
 | `site/data/` | Generated JSON reports |
 | `.github/workflows/stats.yml` | Generates reports and deploys the site automatically |
+| `tests/` | Focused tests for scraper parsing, statistics, and fetching |
 
-## Deploy once
+## Run locally
+
+Use Python 3.8 or newer. From the repository root, create an environment and
+install the dependencies:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Generate reports with the same command used by GitHub Actions:
+
+```bash
+python scripts/scrape_aftt.py
+```
+
+The script fetches the club's player list and profiles, calculates the
+configured periods, and writes report JSON under `site/data/`. Player profiles
+are fetched using three concurrent workers. To inspect one player without
+generating reports:
+
+```bash
+python scripts/scrape_aftt.py --debug 122065
+```
+
+Other options:
+
+| Command | Effect |
+|---|---|
+| `python scripts/scrape_aftt.py --force` | Regenerate reports that have already been finalized |
+| `python scripts/scrape_aftt.py --season 2026-2027` | Process only the named season |
+
+Run the unit tests with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+To preview the website locally:
+
+```bash
+python -m http.server 8000 --directory site
+```
+
+Then open `http://localhost:8000/stats.html`.
+
+## Publish with GitHub Pages
 
 1. Create a public GitHub repository and upload the complete project, including
    the hidden `.github` directory.
@@ -45,47 +104,33 @@ as a static website.
 4. The site is available at
    `https://<username>.github.io/<repository>/`.
 
-## Report handling
+The `stats.yml` workflow runs every Monday and can also be started manually
+from the repository's **Actions** tab.
 
-| Report | Matches included | Finalized on |
-|---|---|---|
-| Mid-season | July 1, 2026 to December 12, 2026 | January 1, 2027 |
-| Second half | December 13, 2026 to April 25, 2027 | May 1, 2027 |
-| Full season | July 1, 2026 to April 25, 2027 | May 1, 2027 |
+## Reports and seasons
 
-- Every Monday, the active period is recalculated and marked provisional.
-- After the publication date, a report is finalized and becomes
-  immutable. The script stores it in
-  `site/data/<season>/<period>.json`.
+- Period start, end, and publication dates are defined in
+  `config/config.json`.
+- Before a period's publication date, its report is marked provisional and is
+  recalculated on each run.
+- On and after the publication date, the report is finalized and left
+  unchanged unless `--force` is used.
+- Reports are stored at `site/data/<season>/<period>.json`; the script also
+  refreshes `site/data/index.json` for the website's season and period menu.
 - Calculations use each match date, not the date when AFTT adds the points to
   the player's total.
-- Use `python scripts/scrape_aftt.py --force` to regenerate finalized reports.
 
-## Add a new season
+To add a season, add its period definitions to `config/config.json`. Use
+`YYYY-MM-DD` dates for `from`, `to`, and `publication`, and provide a display
+`label` for each period. Older reports remain available through the season
+menu.
 
-Add a new season block to `config/config.json`, for example `"2027-2028"`, with the
-new period dates. Older reports remain available through the season menu.
+## Data validation and troubleshooting
 
-Launch the script before July 1 to finalize the previous season. AFTT player
-pages switch to the new season at that time.
-
-## Test locally
-
-```bash
-pip install -r requirements.txt
-python scripts/scrape_aftt.py --debug 122065
-python scripts/scrape_aftt.py
-cd site && python -m http.server 8000
-```
-
-Then open `http://localhost:8000/stats.html`.
-
-## AFTT page changes
-
-The script checks that match gains match the total for each match day and the
-player's current points. If it detects a difference, it prints `WARNING`.
-If more than 10% of player pages fail, the script writes no reports and avoids
-publishing incomplete data.
+The scraper compares match point changes with the AFTT match-day totals and
+the player's current and base points. Differences are printed as warnings.
+If more than 10% of player profiles cannot be retrieved or parsed, the run
+stops before writing reports to avoid publishing incomplete data.
 
 ## Embed the statistics page
 
