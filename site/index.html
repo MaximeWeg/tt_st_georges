@@ -98,26 +98,6 @@
 <script src="assets/i18n.js"></script>
 <script>
 I18n.initialize();
-// Display the latest report on the home page.
-fetch("data/index.json").then(response => response.json()).then(index => {
-  const seasons = Object.keys(index.seasons).sort().reverse();
-  if (!seasons.length) return;
-  const season = seasons[0];
-  const periodOrder = ["total", "second-half", "midseason"];
-  const periodId =
-    periodOrder.find(id => index.seasons[season][id] && !index.seasons[season][id].provisional) ||
-    periodOrder.find(id => index.seasons[season][id]);
-  const report = index.seasons[season][periodId];
-  const renderLatestReport = () => {
-    const periodLabel = I18n.get("period_labels")[periodId] || report.label;
-    document.getElementById("latest").textContent =
-      periodLabel + " " + season +
-      (report.provisional ? ` (${I18n.get("provisional")})` : "") +
-      ": " + I18n.get("awards_online") + ".";
-  };
-  renderLatestReport();
-  document.addEventListener("languagechange", renderLatestReport);
-}).catch(() => {});
 </script>
 </body>
 </html>

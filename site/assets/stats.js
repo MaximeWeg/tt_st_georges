@@ -1,11 +1,15 @@
-// Statistics page: load data/index.json, then the selected report.
+// Statistics are fetched from Supabase only after the signed-in user's role is verified.
 const getElement = id => document.getElementById(id);
 const PERIOD_IDS = ["midseason", "second-half", "total"];
-const STATS_PASSWORD = "ttsg";
 
 let index = null;
 let report = null;
 let chart = null;
+let supabase = null;
+let statisticsControlsInitialized = false;
+let currentUser = null;
+let mfaFactorId = null;
+let passwordRecoveryMode = false;
 let sortState = { key: "win_ratio", direction: -1 };
 
 const formatNumber = (value, decimalPlaces = 1) =>
@@ -82,15 +86,35 @@ async function displayReport(season, period) {
   history.replaceState(null, "", `#${season}/${period}`);
 
   try {
-    const response = await fetch(
-      `${available[period].file}?v=${available[period].generated}`,
-    );
-    if (!response.ok) {
-      throw new Error(String(response.status));
+    const [reportResult, playersResult] = await Promise.all([
+      supabase
+        .from("season_reports")
+        .select("meta, awards")
+        .eq("season", season)
+        .eq("period", period)
+        .maybeSingle(),
+      supabase
+        .from("player_statistics")
+        .select("statistics")
+        .eq("season", season)
+        .eq("period", period),
+    ]);
+
+    if (reportResult.error) throw reportResult.error;
+    if (playersResult.error) throw playersResult.error;
+    if (!reportResult.data) {
+      showEmptyState();
+      return;
     }
-    report = await response.json();
-  } catch {
-    showEmptyState(I18n.get("report_load_error"));
+
+    report = {
+      meta: reportResult.data.meta,
+      awards: reportResult.data.awards,
+      players: playersResult.data.map(row => row.statistics),
+    };
+  } catch (error) {
+    console.error("Could not load the selected season report.", error);
+    showEmptyState(`${I18n.get("report_load_error")} ${error.message}`);
     return;
   }
 
@@ -410,14 +434,21 @@ function renderTable() {
   table.append(tableBody);
 }
 
-async function initialize() {
-  try {
-    index = await (
-      await fetch(`data/index.json?${Date.now()}`)
-    ).json();
-  } catch {
-    showEmptyState(I18n.get("data_load_error"));
-    return;
+async function initializeStatistics() {
+  const { data: reports, error } = await supabase
+    .from("season_reports")
+    .select("season, period, meta")
+    .order("season", { ascending: false });
+  if (error) throw error;
+
+  index = { seasons: {} };
+  for (const row of reports) {
+    index.seasons[row.season] ??= {};
+    index.seasons[row.season][row.period] = {
+      label: row.meta.label,
+      provisional: row.meta.provisional,
+      generated: row.meta.generated,
+    };
   }
 
   const seasons = Object.keys(index.seasons).sort().reverse();
@@ -439,57 +470,412 @@ async function initialize() {
       ? hash.period
       : chooseDefaultPeriod(season);
 
-  getElement("season").addEventListener("change", event =>
-    displayReport(
-      event.target.value,
-      chooseDefaultPeriod(event.target.value),
-    ),
-  );
-
-  for (const tab of document.querySelectorAll(".tabs button")) {
-    tab.addEventListener("click", () =>
-      displayReport(getElement("season").value, tab.dataset.period),
+  if (!statisticsControlsInitialized) {
+    getElement("season").addEventListener("change", event =>
+      displayReport(
+        event.target.value,
+        chooseDefaultPeriod(event.target.value),
+      ),
     );
-  }
 
-  getElement("metric").addEventListener("change", renderChart);
-  getElement("player-filter").addEventListener("input", renderTable);
-  window.addEventListener("hashchange", () => {
-    const hashState = readHash();
-    if (
-      index.seasons[hashState.season] &&
-      index.seasons[hashState.season][hashState.period]
-    ) {
-      displayReport(hashState.season, hashState.period);
+    for (const tab of document.querySelectorAll(".tabs button")) {
+      tab.addEventListener("click", () =>
+        displayReport(getElement("season").value, tab.dataset.period),
+      );
     }
-  });
+
+    getElement("metric").addEventListener("change", renderChart);
+    getElement("player-filter").addEventListener("input", renderTable);
+    window.addEventListener("hashchange", () => {
+      if (!index) return;
+      const hashState = readHash();
+      if (
+        index.seasons[hashState.season] &&
+        index.seasons[hashState.season][hashState.period]
+      ) {
+        displayReport(hashState.season, hashState.period);
+      }
+    });
+    statisticsControlsInitialized = true;
+  }
 
   displayReport(season, period);
 }
 
-function initializeAccess() {
-  const form = getElement("stats-access-form");
-  const passwordInput = getElement("password");
-  const accessError = getElement("access-error");
+function showAuthMessage(message, isError = false) {
+  const messageElement = getElement("auth-message");
+  messageElement.textContent = message;
+  messageElement.classList.toggle("error", isError);
+  messageElement.hidden = !message;
+}
 
-  passwordInput.addEventListener("input", () => {
-    accessError.hidden = true;
-    passwordInput.removeAttribute("aria-invalid");
+function showMfaMessage(message, isError = false) {
+  const messageElement = getElement("mfa-message");
+  messageElement.textContent = message;
+  messageElement.classList.toggle("error", isError);
+  messageElement.hidden = !message;
+}
+
+function showPortalMessage(message) {
+  const messageElement = getElement("portal-message");
+  messageElement.textContent = message;
+  messageElement.classList.toggle("error", Boolean(message));
+  messageElement.hidden = !message;
+}
+
+async function prepareCommitteeMfa() {
+  const { data: assurance, error: assuranceError } =
+    await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (assuranceError) throw assuranceError;
+  if (assurance.currentLevel === "aal2") {
+    getElement("committee-mfa").hidden = true;
+    return true;
+  }
+
+  const { data: factors, error: factorsError } =
+    await supabase.auth.mfa.listFactors();
+  if (factorsError) throw factorsError;
+
+  const verifiedFactor = factors.totp.find(factor => factor.status === "verified");
+  const instructions = getElement("committee-mfa").querySelector(
+    "[data-i18n='committee_mfa_setup']",
+  );
+  if (verifiedFactor) {
+    mfaFactorId = verifiedFactor.id;
+    getElement("mfa-qr-code").hidden = true;
+    getElement("mfa-secret").textContent = "";
+    instructions.dataset.i18n = "committee_mfa_verify_prompt";
+    instructions.textContent = I18n.get("committee_mfa_verify_prompt");
+  } else {
+    const { data: enrollment, error: enrollmentError } =
+      await supabase.auth.mfa.enroll({
+        factorType: "totp",
+        friendlyName: "Club committee",
+      });
+    if (enrollmentError) throw enrollmentError;
+
+    mfaFactorId = enrollment.id;
+    getElement("mfa-qr-code").src = enrollment.totp.qr_code;
+    getElement("mfa-qr-code").hidden = false;
+    getElement("mfa-secret").textContent = enrollment.totp.secret;
+    instructions.dataset.i18n = "committee_mfa_setup";
+    instructions.textContent = I18n.get("committee_mfa_setup");
+  }
+
+  getElement("committee-mfa").hidden = false;
+  showMfaMessage("");
+  return false;
+}
+
+function showPasswordRecovery() {
+  passwordRecoveryMode = true;
+  clearPrivateData();
+  getElement("stats-lock").hidden = false;
+  getElement("protected-stats").hidden = true;
+  getElement("sign-in-form").hidden = true;
+  getElement("reset-request-form").hidden = true;
+  getElement("password-reset-form").hidden = false;
+  showAuthMessage(I18n.get("choose_new_password"));
+}
+
+function clearPrivateData() {
+  index = null;
+  report = null;
+  if (chart) {
+    chart.destroy();
+    chart = null;
+  }
+  getElement("season").replaceChildren();
+  getElement("awards").replaceChildren();
+  getElement("table").replaceChildren();
+  getElement("banner").replaceChildren();
+  getElement("status").textContent = "";
+  getElement("content").hidden = true;
+  getElement("committee-contacts").hidden = true;
+  getElement("committee-mfa").hidden = true;
+  getElement("contacts-table").replaceChildren();
+  getElement("contacts-error").hidden = true;
+  showPortalMessage("");
+  getElement("mfa-qr-code").removeAttribute("src");
+  getElement("mfa-secret").textContent = "";
+  getElement("mfa-code").value = "";
+  mfaFactorId = null;
+}
+
+async function loadCommitteeContacts() {
+  const contactsSection = getElement("committee-contacts");
+  contactsSection.hidden = true;
+  const { data: contacts, error: contactError } = await supabase
+    .from("player_contacts")
+    .select("license, email, phone")
+    .order("license");
+  if (contactError) throw contactError;
+
+  if (!contacts.length) {
+    contactsSection.hidden = false;
+    getElement("contacts-table").replaceChildren(
+      createElement("caption", {}, I18n.get("no_contacts")),
+    );
+    return;
+  }
+
+  const licenses = contacts.map(contact => contact.license);
+  const { data: players, error: playerError } = await supabase
+    .from("players")
+    .select("license, name")
+    .in("license", licenses);
+  if (playerError) throw playerError;
+
+  const playerNames = new Map(players.map(player => [player.license, player.name]));
+  const table = getElement("contacts-table");
+  const body = createElement("tbody", {});
+  for (const contact of contacts) {
+    body.append(
+      createElement(
+        "tr",
+        {},
+        createElement("td", { class: "text" }, playerNames.get(contact.license) || contact.license),
+        createElement("td", {}, contact.email || "\u2014"),
+        createElement("td", {}, contact.phone || "\u2014"),
+      ),
+    );
+  }
+  table.replaceChildren(
+    createElement(
+      "thead",
+      {},
+      createElement(
+        "tr",
+        {},
+        createElement("th", { class: "text", scope: "col" }, I18n.get("player")),
+        createElement("th", { scope: "col" }, I18n.get("email")),
+        createElement("th", { scope: "col" }, I18n.get("phone")),
+      ),
+    ),
+    body,
+  );
+  contactsSection.hidden = false;
+}
+
+async function showPortal(user) {
+  clearPrivateData();
+  currentUser = user;
+  const { data: role, error: roleError } = await supabase
+    .from("club_roles")
+    .select("role")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (roleError) throw roleError;
+
+  getElement("sign-out").hidden = false;
+  getElement("stats-lock").hidden = false;
+  if (!role) {
+    getElement("sign-in-form").hidden = true;
+    getElement("reset-request-form").hidden = true;
+    showAuthMessage(I18n.get("no_club_role"), true);
+    return;
+  }
+
+  getElement("stats-lock").hidden = true;
+  getElement("protected-stats").hidden = false;
+  if (role.role === "committee" || role.role === "admin") {
+    try {
+      if (await prepareCommitteeMfa()) {
+        try {
+          await loadCommitteeContacts();
+        } catch (error) {
+          console.error("Could not load committee contacts.", error);
+          getElement("contacts-error").textContent =
+            `${I18n.get("contact_load_error")} ${error.message}`;
+          getElement("contacts-error").hidden = false;
+          getElement("committee-contacts").hidden = false;
+        }
+      }
+    } catch (error) {
+      console.error("Could not prepare committee MFA.", error);
+      getElement("committee-mfa").hidden = false;
+      showMfaMessage(
+        `${I18n.get("committee_security_error")} ${error.message}`,
+        true,
+      );
+    }
+  }
+
+  try {
+    await initializeStatistics();
+  } catch (error) {
+    console.error("Could not load season reports.", error);
+    showEmptyState(`${I18n.get("data_load_error")} ${error.message}`);
+  }
+}
+
+function showSignIn() {
+  clearPrivateData();
+  currentUser = null;
+  passwordRecoveryMode = false;
+  getElement("stats-lock").hidden = false;
+  getElement("protected-stats").hidden = true;
+  getElement("sign-in-form").hidden = false;
+  getElement("reset-request-form").hidden = false;
+  getElement("password-reset-form").hidden = true;
+  getElement("sign-out").hidden = true;
+  showAuthMessage("");
+}
+
+async function initializeAccess() {
+  const config = window.SUPABASE_CONFIG;
+  const signInForm = getElement("sign-in-form");
+  const resetRequestForm = getElement("reset-request-form");
+  const passwordResetForm = getElement("password-reset-form");
+  const committeeMfaForm = getElement("committee-mfa-form");
+
+  if (
+    !config ||
+    !config.url ||
+    !config.anonKey ||
+    config.url.includes("YOUR_") ||
+    config.anonKey.includes("YOUR_")
+  ) {
+    signInForm.hidden = true;
+    resetRequestForm.hidden = true;
+    showAuthMessage(I18n.get("database_not_configured"), true);
+    return;
+  }
+
+  let createClient;
+  try {
+    ({ createClient } = await import(
+      "https://esm.sh/@supabase/supabase-js@2.120.0"
+    ));
+    supabase = createClient(config.url, config.anonKey, {
+      global: {
+        fetch: (url, options = {}) =>
+          fetch(url, { ...options, cache: "no-store" }),
+      },
+    });
+  } catch (error) {
+    console.error("Could not initialize Supabase.", error);
+    showAuthMessage(error.message, true);
+    return;
+  }
+  supabase.auth.onAuthStateChange(event => {
+    if (event === "PASSWORD_RECOVERY") showPasswordRecovery();
+    if (event === "SIGNED_OUT") showSignIn();
   });
 
-  form.addEventListener("submit", event => {
+  signInForm.addEventListener("submit", async event => {
     event.preventDefault();
-    if (passwordInput.value !== STATS_PASSWORD) {
-      accessError.hidden = false;
-      passwordInput.setAttribute("aria-invalid", "true");
-      passwordInput.focus();
+    const submitButton = signInForm.querySelector("button[type=submit]");
+    submitButton.disabled = true;
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: getElement("email").value.trim(),
+        password: getElement("password").value,
+      });
+      if (error) {
+        showAuthMessage(error.message, true);
+        return;
+      }
+      const { data, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      await showPortal(data.session.user);
+    } catch (portalError) {
+      console.error("Could not sign in or verify club access.", portalError);
+      showAuthMessage(portalError.message, true);
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+
+  resetRequestForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    try {
+      const email = getElement("reset-email").value.trim();
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.href.split("#")[0],
+      });
+      showAuthMessage(
+        error ? error.message : I18n.get("reset_email_sent"),
+        Boolean(error),
+      );
+    } catch (error) {
+      showAuthMessage(error.message, true);
+    }
+  });
+
+  passwordResetForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    try {
+      const { error } = await supabase.auth.updateUser({
+        password: getElement("new-password").value,
+      });
+      if (error) {
+        showAuthMessage(error.message, true);
+        return;
+      }
+      await supabase.auth.signOut();
+      showAuthMessage(I18n.get("password_updated"));
+    } catch (error) {
+      showAuthMessage(error.message, true);
+    }
+  });
+
+  committeeMfaForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!mfaFactorId) {
+      showMfaMessage(I18n.get("mfa_setup_error"), true);
       return;
     }
 
-    getElement("stats-lock").hidden = true;
-    getElement("protected-stats").hidden = false;
-    initialize();
+    try {
+      const { error } = await supabase.auth.mfa.challengeAndVerify({
+        factorId: mfaFactorId,
+        code: getElement("mfa-code").value.trim(),
+      });
+      if (error) {
+        showMfaMessage(error.message, true);
+        return;
+      }
+      showMfaMessage(I18n.get("mfa_verified"));
+      await showPortal(currentUser);
+    } catch (error) {
+      showMfaMessage(error.message, true);
+    }
   });
+
+  const signOut = async () => {
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        if (getElement("protected-stats").hidden) {
+          showAuthMessage(error.message, true);
+        } else {
+          showPortalMessage(error.message);
+        }
+      }
+    } catch (error) {
+      if (getElement("protected-stats").hidden) {
+        showAuthMessage(error.message, true);
+      } else {
+        showPortalMessage(error.message);
+      }
+    }
+  };
+  getElement("sign-out").addEventListener("click", signOut);
+  getElement("portal-sign-out").addEventListener("click", signOut);
+
+  supabase.auth.getSession()
+    .then(({ data, error }) => {
+      if (error) {
+        showAuthMessage(error.message, true);
+      } else if (data.session && !passwordRecoveryMode) {
+        showPortal(data.session.user).catch(portalError => {
+          console.error("Could not open the members portal.", portalError);
+          showAuthMessage(portalError.message, true);
+        });
+      }
+    })
+    .catch(error => showAuthMessage(error.message, true));
 }
 
 I18n.initialize();

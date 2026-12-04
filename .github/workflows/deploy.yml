@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   prepare-push-site:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy]')
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy]')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -30,7 +30,7 @@ jobs:
 
   publish:
     needs: prepare-push-site
-    if: always() && (github.event_name != 'push' || (contains(github.event.head_commit.message, '[deploy]') && needs.prepare-push-site.result == 'success'))
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name != 'push' || (contains(github.event.head_commit.message, '[deploy]') && needs.prepare-push-site.result == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:

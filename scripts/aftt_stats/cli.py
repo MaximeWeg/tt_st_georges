@@ -148,6 +148,14 @@ def main():
                 if players
                 else {}
             ),
+            "roster": [
+                {
+                    "license": player["license"],
+                    "name": player["name"],
+                    "ranking": player["ranking"],
+                }
+                for player in player_pages
+            ],
             "players": sorted(players, key=lambda player: -player["win_ratio"]),
         }
         write_json(OUTPUT_DIRECTORY / season / f"{period_id}.json", report)

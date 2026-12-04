@@ -3,6 +3,8 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.cache/
 
 # Local artifacts
 .DS_Store
+site/data/*/*.json

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title data-i18n="stats_title">Statistiques - TT Saint-Georges</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,21 +34,36 @@
 
 <main class="wrap">
   <section class="stats-access" id="stats-lock" aria-labelledby="stats-access-title">
-    <h1 id="stats-access-title" data-i18n="club_statistics_password">Statistiques du club</h1>
-    <p data-i18n="password_prompt">Entrez le mot de passe pour accéder aux statistiques.</p>
-    <form id="stats-access-form">
+    <h1 id="stats-access-title" data-i18n="club_statistics">Statistiques du club</h1>
+    <p data-i18n="sign_in_prompt">Connectez-vous avec votre compte individuel du club.</p>
+    <form id="sign-in-form">
+      <label for="email" data-i18n="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" required>
       <label for="password" data-i18n="password">Mot de passe</label>
       <div class="access-entry">
         <input id="password" type="password" autocomplete="current-password" required>
-        <button type="submit" data-i18n="access">Accéder</button>
+        <button type="submit" data-i18n="sign_in">Se connecter</button>
       </div>
-      <p class="access-error" id="access-error" role="alert" hidden data-i18n="incorrect_password">Mot de passe incorrect.</p>
     </form>
+    <form id="reset-request-form">
+      <label for="reset-email" data-i18n="reset_email">E-mail de récupération</label>
+      <input id="reset-email" type="email" autocomplete="email" required>
+      <button type="submit" data-i18n="forgot_password">Mot de passe oublié ?</button>
+    </form>
+    <form id="password-reset-form" hidden>
+      <label for="new-password" data-i18n="new_password">Nouveau mot de passe</label>
+      <input id="new-password" type="password" autocomplete="new-password" minlength="12" required>
+      <button type="submit" data-i18n="update_password">Mettre à jour le mot de passe</button>
+    </form>
+    <p class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+    <button id="sign-out" type="button" hidden data-i18n="sign_out">Se déconnecter</button>
   </section>
 
   <div id="protected-stats" hidden>
     <section>
-      <h1 data-i18n="club_statistics_password">Statistiques du club</h1>
+      <button id="portal-sign-out" type="button" data-i18n="sign_out">Se déconnecter</button>
+      <p class="auth-message" id="portal-message" role="alert" hidden></p>
+      <h1 data-i18n="club_statistics">Statistiques du club</h1>
       <div class="controls">
         <label><span data-i18n="season">Saison</span> <select id="season"></select></label>
         <div class="tabs" role="tablist" aria-label="Période" data-i18n-aria="period">
@@ -88,6 +104,23 @@
         <div class="table-container"><table id="table"></table></div>
       </section>
     </div>
+    <section id="committee-mfa" hidden>
+      <h2 data-i18n="committee_mfa_title">Sécurité du compte comité</h2>
+      <p data-i18n="committee_mfa_setup">Scannez ce code avec une application d'authentification, puis saisissez le code à six chiffres.</p>
+      <img id="mfa-qr-code" alt="" hidden>
+      <p><code id="mfa-secret"></code></p>
+      <form id="committee-mfa-form">
+        <label for="mfa-code" data-i18n="committee_mfa_code">Code d'authentification</label>
+        <input id="mfa-code" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
+        <button type="submit" data-i18n="committee_mfa_verify">Vérifier</button>
+      </form>
+      <p class="auth-message" id="mfa-message" role="status" aria-live="polite" hidden></p>
+    </section>
+    <section id="committee-contacts" hidden>
+      <h2 data-i18n="committee_contacts">Contacts des joueurs (comité)</h2>
+      <p class="error" id="contacts-error" role="alert" hidden></p>
+      <div class="table-container"><table id="contacts-table"></table></div>
+    </section>
   </div>
 </main>
 
@@ -98,6 +131,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script src="assets/i18n.js"></script>
-<script src="assets/stats.js"></script>
+<script src="assets/supabase-config.js"></script>
+<script type="module" src="assets/stats.js"></script>
 </body>
 </html>
