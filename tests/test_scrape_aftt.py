@@ -1,8 +1,9 @@
 import threading
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
+import requests
 from scripts.aftt_stats import fetching
 from scripts.aftt_stats.parsing import parse_player_page
 from scripts.aftt_stats.statistics import calculate_period_statistics
@@ -76,8 +77,30 @@ class PeriodStatisticsTests(unittest.TestCase):
         self.assertIsNone(calculate_period_statistics(player, "2027-01-01", "2027-02-01"))
 
 
-class ConcurrentFetchingTests(unittest.TestCase):
-    def test_fetching_uses_no_more_than_the_configured_worker_limit(self):
+class FetchingTests(unittest.TestCase):
+    def test_rate_limited_request_waits_for_retry_after_before_retrying(self):
+        rate_limited = Mock()
+        rate_limited.status_code = 429
+        rate_limited.headers = {"Retry-After": "7"}
+        success = Mock()
+        success.text = "player page"
+        session = Mock()
+        session.get.side_effect = [
+            requests.HTTPError(response=rate_limited),
+            success,
+        ]
+
+        with (
+            patch.object(fetching, "_get_session", return_value=session),
+            patch.object(fetching.time, "sleep") as sleep,
+        ):
+            page = fetching.fetch_text("https://example.test/player", attempts=2)
+
+        self.assertEqual(page, "player page")
+        sleep.assert_called_once_with(7.0)
+        self.assertEqual(session.get.call_count, 2)
+
+    def test_fetching_serializes_player_page_requests(self):
         active = 0
         peak_active = 0
         lock = threading.Lock()
@@ -104,7 +127,7 @@ class ConcurrentFetchingTests(unittest.TestCase):
 
         self.assertEqual(len(results), 8)
         self.assertLessEqual(peak_active, fetching.MAX_WORKERS)
-        self.assertGreater(peak_active, 1)
+        self.assertEqual(peak_active, 1)
 
 
 if __name__ == "__main__":

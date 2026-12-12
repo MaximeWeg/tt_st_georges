@@ -6,5 +6,5 @@ CONFIG_PATH = ROOT / "config" / "config.json"
 OUTPUT_DIRECTORY = ROOT / "site" / "data"
 BASE_URL = "https://data.aftt.be"
 HEADERS = {"User-Agent": "StatsClubAFTT/2.0 (internal club statistics)"}
-REQUEST_PAUSE_SECONDS = 0.5
-MAX_WORKERS = 3
+REQUEST_PAUSE_SECONDS = 1.0
+MAX_WORKERS = 1

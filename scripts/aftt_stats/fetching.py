@@ -2,6 +2,8 @@ import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 
 import requests
 
@@ -26,10 +28,31 @@ def fetch_text(url, attempts=3):
             response.raise_for_status()
             response.encoding = "utf-8"
             return response.text
-        except requests.RequestException:
+        except requests.RequestException as error:
             if attempt == attempts - 1:
                 raise
-            time.sleep(2 * (attempt + 1))
+            response = error.response
+            if response is not None and response.status_code in (429, 503):
+                retry_after = response.headers.get("Retry-After")
+                if retry_after:
+                    try:
+                        delay = max(0, float(retry_after))
+                    except ValueError:
+                        try:
+                            retry_at = parsedate_to_datetime(retry_after)
+                            if retry_at.tzinfo is None:
+                                retry_at = retry_at.replace(tzinfo=timezone.utc)
+                            delay = max(
+                                0,
+                                (retry_at - datetime.now(timezone.utc)).total_seconds(),
+                            )
+                        except (TypeError, ValueError, OverflowError):
+                            delay = 15 * (2**attempt)
+                else:
+                    delay = 15 * (2**attempt)
+            else:
+                delay = 2 * (attempt + 1)
+            time.sleep(delay)
 
 
 def fetch_license_numbers(club):

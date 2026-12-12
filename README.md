@@ -67,8 +67,10 @@ python scripts/scrape_aftt.py
 
 The script fetches the club's player list and profiles, calculates the
 configured periods, and writes report JSON under `site/data/`. Player profiles
-are fetched using three concurrent workers. To inspect one player without
-generating reports:
+are fetched sequentially with a pause between requests to reduce rate limiting.
+If AFTT responds with HTTP 429 or 503, the scraper retries and honors its
+`Retry-After` header when provided. To inspect one player without generating
+reports:
 
 ```bash
 python scripts/scrape_aftt.py --debug 122065
