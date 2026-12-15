@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T00:49:46+00:00",
+  "generated": "2026-12-15T00:14:23+00:00",
   "seasons": {
     "2026-2027": {
       "midseason": {
@@ -9,8 +9,18 @@
         "from": "2026-07-01",
         "to": "2026-12-12",
         "publication": "2027-01-01",
-        "generated": "2026-12-12",
+        "generated": "2026-12-15",
         "player_count": 71
+      },
+      "second-half": {
+        "label": "Second half",
+        "file": "data/2026-2027/second-half.json",
+        "provisional": true,
+        "from": "2026-12-13",
+        "to": "2027-04-25",
+        "publication": "2027-05-01",
+        "generated": "2026-12-15",
+        "player_count": 4
       },
       "total": {
         "label": "Full season",
@@ -19,7 +29,7 @@
         "from": "2026-07-01",
         "to": "2027-04-25",
         "publication": "2027-05-01",
-        "generated": "2026-12-12",
+        "generated": "2026-12-15",
         "player_count": 71
       }
     }

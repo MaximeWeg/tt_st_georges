@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "club": "L193",
+    "club_name": "TT Saint-Georges",
+    "season": "2026-2027",
+    "period": "second-half",
+    "label": "Second half",
+    "from": "2026-12-13",
+    "to": "2027-04-25",
+    "publication": "2027-05-01",
+    "provisional": true,
+    "generated": "2026-12-15",
+    "player_count": 4,
+    "player_count_without_matches": 83,
+    "failed_licenses": [],
+    "warning_count": 54
+  },
+  "awards": {
+    "win_ratio": {
+      "title": "Best win/loss ratio",
+      "rule": "Minimum 8 matches played.",
+      "top": []
+    },
+    "points_taken": {
+      "title": "Most points gained",
+      "rule": "Sum of point gains and losses during the period.",
+      "top": [
+        {
+          "license": "120205",
+          "name": "Frederic Gillard",
+          "value": 4.4,
+          "display": "+4,4 pts",
+          "detail": "689 -> 693"
+        },
+        {
+          "license": "174272",
+          "name": "Thomas Materne",
+          "value": 2.4,
+          "display": "+2,4 pts",
+          "detail": "693 -> 695"
+        },
+        {
+          "license": "138781",
+          "name": "Loïc Chaslin",
+          "value": -10.8,
+          "display": "-10,8 pts",
+          "detail": "1468 -> 1458"
+        },
+        {
+          "license": "118659",
+          "name": "Thomas Philippou",
+          "value": -31.8,
+          "display": "-31,8 pts",
+          "detail": "727 -> 695"
+        }
+      ]
+    },
+    "progression": {
+      "title": "Best progression",
+      "rule": "Points gained relative to starting points, minimum 5 matches.",
+      "top": [
+        {
+          "license": "118659",
+          "name": "Thomas Philippou",
+          "value": -4.4,
+          "display": "-4,4 %",
+          "detail": "-32 pts - start 727"
+        }
+      ]
+    },
+    "performance": {
+      "title": "Best performance",
+      "rule": "Win that earned the most points in a single match.",
+      "top": [
+        {
+          "license": "120205",
+          "name": "Frederic Gillard",
+          "value": 5.0,
+          "display": "+5 pts",
+          "detail": "3-2 against Aurelien Paulus (E2, 514 pts)"
+        },
+        {
+          "license": "174272",
+          "name": "Thomas Materne",
+          "value": 3.0,
+          "display": "+3 pts",
+          "detail": "3-1 against Morgane Etienne (E2, 441 pts)"
+        },
+        {
+          "license": "138781",
+          "name": "Loïc Chaslin",
+          "value": 0.0,
+          "display": "+0 pts",
+          "detail": "3-1 against Emma Buscicchio (D4, 824 pts)"
+        },
+        {
+          "license": "118659",
+          "name": "Thomas Philippou",
+          "value": 0.0,
+          "display": "+0 pts",
+          "detail": "3-0 against William Missair (E6, 299 pts)"
+        }
+      ]
+    },
+    "opponent": {
+      "title": "Highest-ranked opponent beaten",
+      "rule": "Highest point total among beaten opponents.",
+      "top": [
+        {
+          "license": "138781",
+          "name": "Loïc Chaslin",
+          "value": 824.5,
+          "display": "824 pts",
+          "detail": "Emma Buscicchio (D4), 3-1"
+        },
+        {
+          "license": "120205",
+          "name": "Frederic Gillard",
+          "value": 514.46,
+          "display": "514 pts",
+          "detail": "Aurelien Paulus (E2), 3-2"
+        },
+        {
+          "license": "174272",
+          "name": "Thomas Materne",
+          "value": 440.8,
+          "display": "441 pts",
+          "detail": "Morgane Etienne (E2), 3-1"
+        },
+        {
+          "license": "118659",
+          "name": "Thomas Philippou",
+          "value": 298.667,
+          "display": "299 pts",
+          "detail": "William Missair (E6), 3-0"
+        }
+      ]
+    },
+    "match_day": {
+      "title": "Best match day",
+      "rule": "Largest point gain during a single match day.",
+      "top": [
+        {
+          "license": "120205",
+          "name": "Frederic Gillard",
+          "value": 4.4,
+          "display": "+4 pts",
+          "detail": "13/12/2026 - Tournoi W-Xhendelesse"
+        },
+        {
+          "license": "174272",
+          "name": "Thomas Materne",
+          "value": 2.4,
+          "display": "+2 pts",
+          "detail": "13/12/2026 - Tournoi W-Xhendelesse"
+        },
+        {
+          "license": "138781",
+          "name": "Loïc Chaslin",
+          "value": -10.8,
+          "display": "-11 pts",
+          "detail": "13/12/2026 - Tournoi W-Xhendelesse"
+        },
+        {
+          "license": "118659",
+          "name": "Thomas Philippou",
+          "value": -31.8,
+          "display": "-32 pts",
+          "detail": "13/12/2026 - Tournoi W-Xhendelesse"
+        }
+      ]
+    },
+    "winning_streak": {
+      "title": "Longest winning streak",
+      "rule": "Consecutive wins; match order within the same day is approximate.",
+      "top": [
+        {
+          "license": "118659",
+          "name": "Thomas Philippou",
+          "value": 2,
+          "display": "2 wins",
+          "detail": "2 W - 3 L"
+        },
+        {
+          "license": "120205",
+          "name": "Frederic Gillard",
+          "value": 1,
+          "display": "1 wins",
+          "detail": "1 W - 1 L"
+        },
+        {
+          "license": "138781",
+          "name": "Loïc Chaslin",
+          "value": 1,
+          "display": "1 wins",
+          "detail": "1 W - 1 L"
+        },
+        {
+          "license": "174272",
+          "name": "Thomas Materne",
+          "value": 1,
+          "display": "1 wins",
+          "detail": "1 W - 1 L"
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "license": "120205",
+      "name": "Frederic Gillard",
+      "ranking": "D6",
+      "matches": 2,
+      "wins": 1,
+      "losses": 1,
+      "win_ratio": 0.5,
+      "starting_points": 688.6,
+      "points_taken": 4.4,
+      "progression_percent": 0.6,
+      "best_performance": {
+        "points_gained": 5.0,
+        "score": "3-2",
+        "opponent": "Aurelien Paulus",
+        "opponent_ranking": "E2",
+        "opponent_points": 514.46,
+        "date": "2026-12-13"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 514.46,
+        "score": "3-2",
+        "opponent": "Aurelien Paulus",
+        "opponent_ranking": "E2",
+        "points_gained": 5.0,
+        "date": "2026-12-13"
+      },
+      "best_match_day": {
+        "points_gained": 4.4,
+        "date": "2026-12-13",
+        "location": "Tournoi W-Xhendelesse"
+      },
+      "winning_streak": 1
+    },
+    {
+      "license": "138781",
+      "name": "Loïc Chaslin",
+      "ranking": "C2",
+      "matches": 2,
+      "wins": 1,
+      "losses": 1,
+      "win_ratio": 0.5,
+      "starting_points": 1468.3,
+      "points_taken": -10.8,
+      "progression_percent": -0.7,
+      "best_performance": {
+        "points_gained": 0.0,
+        "score": "3-1",
+        "opponent": "Emma Buscicchio",
+        "opponent_ranking": "D4",
+        "opponent_points": 824.5,
+        "date": "2026-12-13"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 824.5,
+        "score": "3-1",
+        "opponent": "Emma Buscicchio",
+        "opponent_ranking": "D4",
+        "points_gained": 0.0,
+        "date": "2026-12-13"
+      },
+      "best_match_day": {
+        "points_gained": -10.8,
+        "date": "2026-12-13",
+        "location": "Tournoi W-Xhendelesse"
+      },
+      "winning_streak": 1
+    },
+    {
+      "license": "174272",
+      "name": "Thomas Materne",
+      "ranking": "D6",
+      "matches": 2,
+      "wins": 1,
+      "losses": 1,
+      "win_ratio": 0.5,
+      "starting_points": 693.0,
+      "points_taken": 2.4,
+      "progression_percent": 0.3,
+      "best_performance": {
+        "points_gained": 3.0,
+        "score": "3-1",
+        "opponent": "Morgane Etienne",
+        "opponent_ranking": "E2",
+        "opponent_points": 440.8,
+        "date": "2026-12-13"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 440.8,
+        "score": "3-1",
+        "opponent": "Morgane Etienne",
+        "opponent_ranking": "E2",
+        "points_gained": 3.0,
+        "date": "2026-12-13"
+      },
+      "best_match_day": {
+        "points_gained": 2.4,
+        "date": "2026-12-13",
+        "location": "Tournoi W-Xhendelesse"
+      },
+      "winning_streak": 1
+    },
+    {
+      "license": "118659",
+      "name": "Thomas Philippou",
+      "ranking": "E4",
+      "matches": 5,
+      "wins": 2,
+      "losses": 3,
+      "win_ratio": 0.4,
+      "starting_points": 726.6,
+      "points_taken": -31.8,
+      "progression_percent": -4.4,
+      "best_performance": {
+        "points_gained": 0.0,
+        "score": "3-0",
+        "opponent": "William Missair",
+        "opponent_ranking": "E6",
+        "opponent_points": 298.667,
+        "date": "2026-12-13"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 298.667,
+        "score": "3-0",
+        "opponent": "William Missair",
+        "opponent_ranking": "E6",
+        "points_gained": 0.0,
+        "date": "2026-12-13"
+      },
+      "best_match_day": {
+        "points_gained": -31.8,
+        "date": "2026-12-13",
+        "location": "Tournoi W-Xhendelesse"
+      },
+      "winning_streak": 2
+    }
+  ]
+}
