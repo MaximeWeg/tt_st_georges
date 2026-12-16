@@ -78,6 +78,8 @@ def calculate_period_statistics(player, start_date, end_date):
         "license": player["license"],
         "name": player["name"],
         "ranking": player["ranking"],
+        "base_points": player["base_points"],
+        "current_points": player["current_points"],
         "matches": wins + losses,
         "wins": wins,
         "losses": losses,

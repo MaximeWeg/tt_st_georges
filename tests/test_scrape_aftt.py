@@ -1,10 +1,16 @@
+import json
+import tempfile
 import threading
 import time
 import unittest
+from datetime import date
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 import requests
+from scripts.aftt_stats import cli
 from scripts.aftt_stats import fetching
+from scripts.aftt_stats import reports
 from scripts.aftt_stats.parsing import parse_player_page
 from scripts.aftt_stats.statistics import calculate_period_statistics
 
@@ -40,6 +46,35 @@ class PlayerParsingTests(unittest.TestCase):
         })
         self.assertEqual(player["warnings"], [])
 
+    def test_parse_zero_point_loss_rendered_as_plus_minus_zero(self):
+        page = """
+        <div>122065 - Alice Example - B2</div>
+        <div>Points actuels 1 200,00</div>
+        <div>Points de base 1 200,00</div>
+        <div>01/09/2026 - Club Hall</div>
+        <div>Bob Opponent</div>
+        <div>B2</div>
+        <div>0-3</div>
+        <div>1500.00 pts</div>
+        <div>+-0 pts</div>
+        <div>Total: +0 pts</div>
+        """
+
+        player = parse_player_page("122065", page)
+        match = player["match_days"][0]["matches"][0]
+
+        self.assertEqual(match["won"], False)
+        self.assertEqual(match["points_gained"], 0.0)
+        self.assertEqual(player["warnings"], [])
+        summary = calculate_period_statistics(
+            player,
+            "2026-09-01",
+            "2026-09-30",
+        )
+        self.assertEqual(summary["matches"], 1)
+        self.assertEqual(summary["losses"], 1)
+        self.assertEqual(summary["win_ratio"], 0.0)
+
 
 class PeriodStatisticsTests(unittest.TestCase):
     def test_period_summary_preserves_expected_values(self):
@@ -48,6 +83,7 @@ class PeriodStatisticsTests(unittest.TestCase):
             "name": "Alice Example",
             "ranking": "B2",
             "base_points": 1190.0,
+            "current_points": 1200.0,
             "match_days": [
                 {
                     "date": "2026-09-01",
@@ -75,6 +111,159 @@ class PeriodStatisticsTests(unittest.TestCase):
         self.assertEqual(summary["best_performance"]["opponent"], "Bob Opponent")
         self.assertEqual(summary["winning_streak"], 1)
         self.assertIsNone(calculate_period_statistics(player, "2027-01-01", "2027-02-01"))
+
+
+class MonthlyReportTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        self.output_directory = Path(self.temporary_directory.name)
+        self.config = {
+            "club": "L193",
+            "club_name": "TT Saint-Georges",
+            "seasons": {
+                "2026-2027": {
+                    "periods": {
+                        "first-half": {
+                            "from": "2026-09-01",
+                            "to": "2026-12-20",
+                        },
+                        "second-half": {
+                            "from": "2027-01-01",
+                            "to": "2027-04-25",
+                        },
+                        "total": {
+                            "from": "2026-09-01",
+                            "to": "2027-04-25",
+                        },
+                    }
+                }
+            },
+        }
+        self.player = {
+            "license": "122065",
+            "name": "Alice Example",
+            "ranking": "E4",
+            "base_points": 100.0,
+            "current_points": 110.0,
+            "warnings": [],
+            "match_days": [
+                {
+                    "date": "2026-09-05",
+                    "location": "Club Hall",
+                    "matches": [
+                        {
+                            "won": True,
+                            "points_gained": 10.0,
+                            "score": "3-1",
+                            "opponent": "Bob Opponent",
+                            "opponent_ranking": "E4",
+                            "opponent_points": 150.0,
+                        }
+                    ],
+                }
+            ],
+        }
+
+    def tearDown(self):
+        self.temporary_directory.cleanup()
+
+    def test_month_bounds_are_clipped_to_season_periods(self):
+        self.assertEqual(
+            cli.month_bounds_for_season(self.config, "2026-2027", "2026-12"),
+            ("2026-12-01", "2026-12-20"),
+        )
+        self.assertEqual(
+            cli.month_bounds_for_season(self.config, "2026-2027", "2027-04"),
+            ("2027-04-01", "2027-04-25"),
+        )
+        self.assertEqual(
+            cli.find_season_for_month(self.config, "2027-04"),
+            "2026-2027",
+        )
+
+    def test_monthly_snapshots_protect_data_and_calculate_month_delta(self):
+        with patch.object(cli, "OUTPUT_DIRECTORY", self.output_directory):
+            cli.generate_monthly_report(
+                self.config,
+                "2026-2027",
+                "2026-09",
+                [self.player],
+                [],
+                date(2026, 10, 2),
+            )
+            first_report = json.loads(
+                (
+                    self.output_directory
+                    / "2026-2027"
+                    / "monthly-2026-09.json"
+                ).read_text(encoding="utf-8")
+            )
+            self.assertIsNone(first_report["players"][0]["snapshot_points_delta"])
+            self.assertEqual(first_report["players"][0]["points_since_start"], 10.0)
+            self.assertEqual(
+                first_report["players"][0]["promotion_estimate"],
+                "points_up",
+            )
+
+            next_player = dict(self.player)
+            next_player["ranking"] = "E2"
+            next_player["current_points"] = 125.0
+            next_player["match_days"] = []
+            cli.generate_monthly_report(
+                self.config,
+                "2026-2027",
+                "2026-10",
+                [next_player],
+                [],
+                date(2026, 11, 2),
+            )
+
+            report_path = (
+                self.output_directory
+                / "2026-2027"
+                / "monthly-2026-10.json"
+            )
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            player_report = report["players"][0]
+            self.assertEqual(player_report["snapshot_points_delta"], 15.0)
+            self.assertEqual(player_report["points_since_start"], 25.0)
+            self.assertEqual(player_report["ranking_previous"], "E4")
+            self.assertEqual(player_report["ranking_trend"], "up")
+            self.assertEqual(player_report["matches"], 0)
+            self.assertIsNone(player_report["win_ratio"])
+
+            corrected_player = dict(self.player)
+            corrected_player["current_points"] = 999.0
+            cli.generate_monthly_report(
+                self.config,
+                "2026-2027",
+                "2026-09",
+                [corrected_player],
+                [],
+                date(2026, 10, 3),
+            )
+
+            snapshot_path = (
+                self.output_directory
+                / "2026-2027"
+                / "snapshots"
+                / "2026-09.json"
+            )
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+            self.assertEqual(snapshot["players"][0]["current_points"], 110.0)
+            self.assertEqual(snapshot["meta"]["captured_on"], "2026-10-02")
+
+            cli.generate_monthly_report(
+                self.config,
+                "2026-2027",
+                "2026-09",
+                [corrected_player],
+                [],
+                date(2026, 10, 3),
+                force_snapshot=True,
+            )
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+            self.assertEqual(snapshot["players"][0]["current_points"], 999.0)
 
 
 class FetchingTests(unittest.TestCase):
@@ -128,6 +317,55 @@ class FetchingTests(unittest.TestCase):
         self.assertEqual(len(results), 8)
         self.assertLessEqual(peak_active, fetching.MAX_WORKERS)
         self.assertEqual(peak_active, 1)
+
+
+class ReportIndexTests(unittest.TestCase):
+    def test_update_index_hides_periods_that_have_not_started(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            output_directory = Path(temporary_directory)
+            season_directory = output_directory / "2026-2027"
+            season_directory.mkdir()
+            reports.write_json(
+                season_directory / "first-half.json",
+                {
+                    "meta": {
+                        "season": "2026-2027",
+                        "period": "first-half",
+                        "label": "First half",
+                        "from": "2026-09-01",
+                        "to": "2026-12-20",
+                        "publication": "2026-12-22",
+                        "generated": "2026-12-16",
+                        "provisional": True,
+                        "player_count": 1,
+                    }
+                },
+            )
+            reports.write_json(
+                season_directory / "second-half.json",
+                {
+                    "meta": {
+                        "season": "2026-2027",
+                        "period": "second-half",
+                        "label": "Second half",
+                        "from": "2027-01-01",
+                        "to": "2027-04-25",
+                        "publication": "2027-04-27",
+                        "generated": "2026-12-15",
+                        "provisional": True,
+                        "player_count": 4,
+                    }
+                },
+            )
+
+            with patch.object(reports, "OUTPUT_DIRECTORY", output_directory):
+                reports.update_index(today=date(2026, 12, 16))
+
+            index = json.loads(
+                (output_directory / "index.json").read_text(encoding="utf-8")
+            )
+            self.assertIn("first-half", index["seasons"]["2026-2027"])
+            self.assertNotIn("second-half", index["seasons"]["2026-2027"])
 
 
 if __name__ == "__main__":

@@ -103,7 +103,7 @@ fetch("data/index.json").then(response => response.json()).then(index => {
   const seasons = Object.keys(index.seasons).sort().reverse();
   if (!seasons.length) return;
   const season = seasons[0];
-  const periodOrder = ["total", "second-half", "midseason"];
+  const periodOrder = ["total", "second-half", "first-half"];
   const periodId =
     periodOrder.find(id => index.seasons[season][id] && !index.seasons[season][id].provisional) ||
     periodOrder.find(id => index.seasons[season][id]);

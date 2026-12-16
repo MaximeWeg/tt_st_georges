@@ -63,8 +63,11 @@ def parse_match_days(lines):
 
         if re.fullmatch(r"\d-\d", line) and 2 <= line_index and line_index + 2 < len(lines):
             opponent_points = re.fullmatch(r"(\d+(?:\.\d+)?) pts", lines[line_index + 1])
-            points_gained = re.fullmatch(r"([+-]\d+(?:\.\d+)?) pts", lines[line_index + 2])
-            if opponent_points and points_gained:
+            points_gained_match = re.fullmatch(
+                r"([+-]\d+(?:\.\d+)?|\+\-0(?:\.0+)?) pts",
+                lines[line_index + 2],
+            )
+            if opponent_points and points_gained_match:
                 first_score, second_score = map(int, line.split("-"))
                 current_day["matches"].append(
                     {
@@ -73,7 +76,11 @@ def parse_match_days(lines):
                         "score": line,
                         "won": first_score > second_score,
                         "opponent_points": float(opponent_points.group(1)),
-                        "points_gained": float(points_gained.group(1)),
+                        "points_gained": (
+                            0.0
+                            if points_gained_match.group(1).startswith("+-")
+                            else float(points_gained_match.group(1))
+                        ),
                     }
                 )
 

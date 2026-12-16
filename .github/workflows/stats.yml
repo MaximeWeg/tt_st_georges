@@ -1,8 +1,8 @@
-name: Update statistics
+name: Update weekly statistics
 
 on:
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "0 6 * * 2"
   workflow_dispatch:
 
 permissions:

@@ -5,9 +5,9 @@
   "seasons": {
     "2026-2027": {
       "periods": {
-        "midseason": {"label": "Mid-season", "from": "2026-07-01", "to": "2026-12-12", "publication": "2027-01-01"},
-        "second-half": {"label": "Second half", "from": "2026-12-13", "to": "2027-04-25", "publication": "2027-05-01"},
-        "total": {"label": "Full season", "from": "2026-07-01", "to": "2027-04-25", "publication": "2027-05-01"}
+        "first-half": {"label": "First half", "from": "2026-09-01", "to": "2026-12-20", "publication": "2026-12-22"},
+        "second-half": {"label": "Second half", "from": "2027-01-01", "to": "2027-04-25", "publication": "2027-04-27"},
+        "total": {"label": "Full season", "from": "2026-09-01", "to": "2027-04-25", "publication": "2027-05-04"}
       }
     }
   }

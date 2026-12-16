@@ -1,6 +1,6 @@
 // Statistics page: load data/index.json, then the selected report.
 const getElement = id => document.getElementById(id);
-const PERIOD_IDS = ["midseason", "second-half", "total"];
+const PERIOD_IDS = ["first-half", "second-half", "total"];
 const STATS_PASSWORD = "ttsg";
 
 let index = null;
@@ -25,6 +25,12 @@ const formatDate = isoDate =>
   new Date(`${isoDate}T12:00:00`).toLocaleDateString(I18n.getLocale(), {
     day: "2-digit",
     month: "2-digit",
+    year: "numeric",
+  });
+
+const formatMonth = month =>
+  new Date(`${month}-01T12:00:00`).toLocaleDateString(I18n.getLocale(), {
+    month: "long",
     year: "numeric",
   });
 
@@ -53,9 +59,30 @@ function readHash() {
   return { season, period };
 }
 
+function renderMonthlySelector(season, period) {
+  const available = index.seasons[season] || {};
+  const monthlyReports = Object.keys(available)
+    .filter(periodId => periodId.startsWith("monthly-"))
+    .sort();
+  const monthlySelect = getElement("monthly-report");
+  monthlySelect.replaceChildren(
+    createElement("option", { value: "" }, I18n.get("select_monthly_report")),
+    ...monthlyReports.map(periodId =>
+      createElement(
+        "option",
+        { value: periodId },
+        formatMonth(periodId.slice("monthly-".length)),
+      ),
+    ),
+  );
+  getElement("monthly-controls").hidden = monthlyReports.length === 0;
+  monthlySelect.value =
+    period && period.startsWith("monthly-") ? period : "";
+}
+
 function chooseDefaultPeriod(season) {
   const available = index.seasons[season] || {};
-  const finalized = ["total", "second-half", "midseason"].filter(
+  const finalized = ["total", "second-half", "first-half"].filter(
     period => available[period] && !available[period].provisional,
   );
 
@@ -66,6 +93,7 @@ function chooseDefaultPeriod(season) {
 
 async function displayReport(season, period) {
   const available = index.seasons[season] || {};
+  renderMonthlySelector(season, period);
   getElement("season").value = season;
 
   for (const tab of document.querySelectorAll(".tabs button")) {
@@ -111,11 +139,14 @@ function showEmptyState(message) {
   );
 }
 
-function renderReport() {
+function renderReport(preserveExportSelection = false) {
   const meta = report.meta;
   getElement("content").hidden = false;
+  const selectedPeriod = readHash().period;
   const periodLabel =
-    I18n.get("period_labels")[readHash().period] ||
+    (selectedPeriod && selectedPeriod.startsWith("monthly-")
+      ? formatMonth(selectedPeriod.slice("monthly-".length))
+      : I18n.get("period_labels")[selectedPeriod]) ||
     meta.label;
   getElement("status").textContent =
     `${periodLabel} ${meta.season}: ${I18n.get("matches_from")} ${formatDate(meta.from)} ` +
@@ -131,11 +162,15 @@ function renderReport() {
           `${I18n.get("will_publish_on")} ${formatDate(meta.publication)}.`
         : `${I18n.get("final_report")}, ${I18n.get("published_on")} ${formatDate(meta.publication)}.`,
     ),
+    meta.period.startsWith("monthly-")
+      ? createElement("p", { class: "report-note" }, I18n.get("promotion_note"))
+      : null,
   );
 
   renderAwards();
   renderChart();
   renderTable();
+  renderExportControls(preserveExportSelection);
 }
 
 function renderAwards() {
@@ -201,7 +236,7 @@ function renderAwards() {
 
 const METRICS = {
   win_ratio: {
-    value: player => player.win_ratio * 100,
+    value: player => player.win_ratio == null ? null : player.win_ratio * 100,
     labelKey: "win_loss_ratio",
   },
   points_taken: {
@@ -215,6 +250,10 @@ const METRICS = {
   matches: {
     value: player => player.matches,
     labelKey: "matches_played",
+  },
+  snapshot_points_delta: {
+    value: player => player.snapshot_points_delta,
+    labelKey: "monthly_points_change",
   },
 };
 
@@ -275,6 +314,53 @@ const TABLE_COLUMNS = [
     render: player =>
       createElement("span", { class: "ranking" }, player.ranking),
   },
+  {
+    key: "base_points",
+    titleKey: "starting_points",
+    value: player => player.base_points,
+    render: player => formatNumber(player.base_points),
+  },
+  {
+    key: "current_points",
+    titleKey: "current_points",
+    value: player => player.current_points,
+    render: player => formatNumber(player.current_points),
+  },
+  {
+    key: "snapshot_points_delta",
+    titleKey: "monthly_points_change",
+    value: player => player.snapshot_points_delta,
+    signed: true,
+    render: player => formatSignedNumber(player.snapshot_points_delta),
+  },
+  {
+    key: "ranking_previous",
+    titleKey: "previous_ranking",
+    text: true,
+    value: player => player.ranking_previous,
+    render: player =>
+      player.ranking_previous
+        ? createElement("span", { class: "ranking" }, player.ranking_previous)
+        : "\u2014",
+  },
+  {
+    key: "ranking_trend",
+    titleKey: "rank_trend",
+    value: player => player.ranking_trend,
+    render: player =>
+      player.ranking_trend
+        ? I18n.get(`rank_trend_${player.ranking_trend}`)
+        : "\u2014",
+  },
+  {
+    key: "promotion_estimate",
+    titleKey: "promotion_estimate",
+    value: player => player.promotion_estimate,
+    render: player =>
+      player.promotion_estimate
+        ? I18n.get(`promotion_${player.promotion_estimate}`)
+        : "\u2014",
+  },
   { key: "matches", titleKey: "matches", value: player => player.matches },
   { key: "wins", titleKey: "wins", value: player => player.wins },
   { key: "losses", titleKey: "losses", value: player => player.losses },
@@ -282,7 +368,10 @@ const TABLE_COLUMNS = [
     key: "win_ratio",
     titleKey: "ratio",
     value: player => player.win_ratio,
-    render: player => `${formatNumber(player.win_ratio * 100, 0)}%`,
+    render: player =>
+      player.win_ratio == null
+        ? "\u2014"
+        : `${formatNumber(player.win_ratio * 100, 0)}%`,
   },
   {
     key: "points_taken",
@@ -300,6 +389,13 @@ const TABLE_COLUMNS = [
       player.progression_percent == null
         ? "\u2014"
         : `${formatSignedNumber(player.progression_percent)}%`,
+  },
+  {
+    key: "points_since_start",
+    titleKey: "points_since_start",
+    value: player => player.points_since_start,
+    signed: true,
+    render: player => formatSignedNumber(player.points_since_start),
   },
   {
     key: "performance",
@@ -410,6 +506,126 @@ function renderTable() {
   table.append(tableBody);
 }
 
+function renderExportControls(preserveSelection = false) {
+  const selectedLicenses = new Set(
+    [...document.querySelectorAll('input[name="export-player"]:checked')]
+      .map(input => input.value),
+  );
+  const selectedStatistics = new Set(
+    [...document.querySelectorAll('input[name="export-statistic"]:checked')]
+      .map(input => input.value),
+  );
+  const playerList = getElement("export-players");
+  playerList.replaceChildren();
+  for (const player of report.players) {
+    const checkbox = createElement("input", {
+      type: "checkbox",
+      name: "export-player",
+      value: player.license,
+    });
+    checkbox.checked =
+      !preserveSelection || selectedLicenses.has(player.license);
+    playerList.append(
+      createElement(
+        "label",
+        { class: "selection-option" },
+        checkbox,
+        createElement("span", {}, player.name),
+      ),
+    );
+  }
+
+  const statisticsList = getElement("export-statistics");
+  statisticsList.replaceChildren();
+  for (const column of TABLE_COLUMNS) {
+    const checkbox = createElement("input", {
+      type: "checkbox",
+      name: "export-statistic",
+      value: column.key,
+    });
+    checkbox.checked =
+      !preserveSelection || selectedStatistics.has(column.key);
+    statisticsList.append(
+      createElement(
+        "label",
+        { class: "selection-option" },
+        checkbox,
+        createElement("span", {}, I18n.get(column.titleKey)),
+      ),
+    );
+  }
+  getElement("export-feedback").textContent = "";
+}
+
+function exportSelectedReport() {
+  const selectedLicenses = new Set(
+    [...document.querySelectorAll('input[name="export-player"]:checked')]
+      .map(input => input.value),
+  );
+  const selectedColumns = new Set(
+    [...document.querySelectorAll('input[name="export-statistic"]:checked')]
+      .map(input => input.value),
+  );
+  const feedback = getElement("export-feedback");
+
+  if (!selectedLicenses.size) {
+    feedback.textContent = I18n.get("no_export_players");
+    return;
+  }
+  if (!selectedColumns.size) {
+    feedback.textContent = I18n.get("no_export_statistics");
+    return;
+  }
+
+  const columns = TABLE_COLUMNS.filter(column =>
+    selectedColumns.has(column.key),
+  );
+  const players = report.players.filter(player =>
+    selectedLicenses.has(player.license),
+  );
+  const reportLabel = report.meta.period.startsWith("monthly-")
+    ? formatMonth(report.meta.period.slice("monthly-".length))
+    : report.meta.label;
+  const title = `${report.meta.club_name} - ${reportLabel} ${report.meta.season}`;
+  getElement("print-title").textContent = title;
+
+  const table = getElement("print-table");
+  table.replaceChildren();
+  const header = createElement(
+    "tr",
+    {},
+    ...columns.map(column =>
+      createElement("th", {}, I18n.get(column.titleKey)),
+    ),
+  );
+  table.append(createElement("thead", {}, header));
+  const body = createElement("tbody", {});
+  for (const player of players) {
+    body.append(
+      createElement(
+        "tr",
+        {},
+        ...columns.map(column =>
+          createElement(
+            "td",
+            {},
+            column.render
+              ? column.render(player)
+              : column.value(player) ?? "\u2014",
+          ),
+        ),
+      ),
+    );
+  }
+  table.append(body);
+
+  const printReport = getElement("print-report");
+  printReport.hidden = false;
+  window.print();
+  printReport.hidden = true;
+  feedback.textContent = "";
+}
+
 async function initialize() {
   try {
     index = await (
@@ -454,6 +670,20 @@ async function initialize() {
 
   getElement("metric").addEventListener("change", renderChart);
   getElement("player-filter").addEventListener("input", renderTable);
+  getElement("monthly-report").addEventListener("change", event => {
+    if (event.target.value) {
+      displayReport(getElement("season").value, event.target.value);
+    }
+  });
+  getElement("select-all-players").addEventListener("click", () => {
+    document.querySelectorAll('input[name="export-player"]')
+      .forEach(input => { input.checked = true; });
+  });
+  getElement("clear-players").addEventListener("click", () => {
+    document.querySelectorAll('input[name="export-player"]')
+      .forEach(input => { input.checked = false; });
+  });
+  getElement("export-pdf").addEventListener("click", exportSelectedReport);
   window.addEventListener("hashchange", () => {
     const hashState = readHash();
     if (
@@ -495,7 +725,9 @@ function initializeAccess() {
 I18n.initialize();
 document.addEventListener("languagechange", () => {
   if (report) {
-    renderReport();
+    const hash = readHash();
+    renderMonthlySelector(hash.season, hash.period);
+    renderReport(true);
   }
 });
 initializeAccess();

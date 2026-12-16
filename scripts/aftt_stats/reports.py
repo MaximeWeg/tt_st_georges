@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from .constants import OUTPUT_DIRECTORY
 
@@ -19,7 +19,30 @@ def write_json(path, data):
     )
 
 
-def update_index():
+def load_snapshot(path):
+    if not path.exists():
+        return None
+
+    snapshot = load_json(path)
+    if (
+        not snapshot
+        or not isinstance(snapshot.get("meta"), dict)
+        or not isinstance(snapshot.get("players"), list)
+    ):
+        raise ValueError(f"Existing snapshot is invalid and was not changed: {path}")
+    return snapshot
+
+
+def save_snapshot(path, snapshot, force=False):
+    if path.exists() and not force:
+        return load_snapshot(path), False
+
+    write_json(path, snapshot)
+    return snapshot, True
+
+
+def update_index(today=None):
+    today = today or datetime.now(timezone.utc).date()
     index = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "seasons": {},
@@ -30,6 +53,8 @@ def update_index():
         if not report or "meta" not in report:
             continue
         meta = report["meta"]
+        if date.fromisoformat(meta["from"]) > today:
+            continue
         index["seasons"].setdefault(meta["season"], {})[meta["period"]] = {
             "label": meta["label"],
             "file": f"data/{report_path.parent.name}/{report_path.name}",

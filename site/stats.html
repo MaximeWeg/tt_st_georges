@@ -51,10 +51,14 @@
       <div class="controls">
         <label><span data-i18n="season">Saison</span> <select id="season"></select></label>
         <div class="tabs" role="tablist" aria-label="Période" data-i18n-aria="period">
-          <button role="tab" data-period="midseason" id="tab-midseason" data-i18n="midseason">Mi-saison</button>
+          <button role="tab" data-period="first-half" id="tab-first-half" data-i18n="first_half">Première partie</button>
           <button role="tab" data-period="second-half" id="tab-second-half" data-i18n="second_half">Deuxième partie</button>
           <button role="tab" data-period="total" id="tab-total" data-i18n="full_season">Saison complète</button>
         </div>
+        <label id="monthly-controls" hidden>
+          <span data-i18n="monthly_report">Rapport mensuel</span>
+          <select id="monthly-report"></select>
+        </label>
       </div>
       <p class="status" id="status" aria-live="polite"></p>
       <div id="banner"></div>
@@ -87,8 +91,32 @@
         <p><input type="search" id="player-filter" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur" data-i18n-placeholder="search_player" data-i18n-aria="search_player"></p>
         <div class="table-container"><table id="table"></table></div>
       </section>
+
+      <section class="export-controls">
+        <h2 data-i18n="export_report">Exporter le rapport</h2>
+        <div class="export-layout">
+          <div>
+            <h3 data-i18n="export_players">Joueurs à inclure</h3>
+            <div class="selection-actions">
+              <button type="button" id="select-all-players" data-i18n="select_all">Tous</button>
+              <button type="button" id="clear-players" data-i18n="clear_all">Aucun</button>
+            </div>
+            <div id="export-players" class="selection-list"></div>
+          </div>
+          <div>
+            <h3 data-i18n="export_statistics">Statistiques à inclure</h3>
+            <div id="export-statistics" class="selection-list"></div>
+          </div>
+        </div>
+        <button type="button" id="export-pdf" class="export-button" data-i18n="export_pdf">Imprimer / Enregistrer en PDF</button>
+        <p id="export-feedback" role="status" aria-live="polite"></p>
+      </section>
     </div>
   </div>
+  <section id="print-report" hidden>
+    <h1 id="print-title"></h1>
+    <table id="print-table"></table>
+  </section>
 </main>
 
 <footer><div class="wrap">
