@@ -98,6 +98,16 @@ def parse_points_updated_on(text):
     return parse_date(match.group(1)) if match else None
 
 
+def parse_base_points_date(text):
+    match = re.search(
+        r"Points de base\s*[\d\s\u202f\u00a0,]+\s*Après retrait de la dérive au\s*"
+        r"(\d{2}/\d{2}/\d{4})",
+        text,
+        re.IGNORECASE,
+    )
+    return parse_date(match.group(1)) if match else None
+
+
 def parse_match_days(lines):
     match_days = []
     current_day = None
@@ -202,6 +212,7 @@ def parse_player_page(license_number, page):
         "ranking": ranking,
         "current_points": current_points,
         "base_points": base_points,
+        "base_points_date": parse_base_points_date(flat_text),
         "points_updated_on": parse_points_updated_on(flat_text),
         "point_history": point_history,
         "match_days": match_days,

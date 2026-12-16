@@ -2,6 +2,31 @@
   "club": "L193",
   "club_name": "TT Saint-Georges",
   "minimum_ratio_matches": 8,
+  "manual_point_corrections": {
+    "2026-2027": {
+      "118659": {
+        "player_name": "Thomas Philippou",
+        "season_start": {
+          "date": "2026-07-01",
+          "ranking": "E4",
+          "points": 380.0
+        },
+        "trusted_pre_reset_observation": {
+          "date": "2026-12-01",
+          "points": 773.82,
+          "season_gain": 393.82
+        },
+        "reset": {
+          "date": "2026-12-15",
+          "from_ranking": "E4",
+          "to_ranking": "D6",
+          "aftt_base_points": 730.0,
+          "aftt_current_points": 734.2
+        },
+        "historical_match_points_recalculated": true
+      }
+    }
+  },
   "seasons": {
     "2026-2027": {
       "periods": {

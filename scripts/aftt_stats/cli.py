@@ -135,6 +135,312 @@ def points_at_date(player, target_date):
     return latest_entry["points"]
 
 
+def point_observation_at_date(player, target_date):
+    target = date.fromisoformat(target_date)
+    history = player.get("point_history", [])
+    anchors = [
+        {
+            "date": entry["date"],
+            "points": entry["points"],
+            "source": "aftt_point_history",
+        }
+        for entry in history
+    ]
+    if player.get("points_updated_on") and player.get("current_points") is not None:
+        anchors.append(
+            {
+                "date": player["points_updated_on"],
+                "points": player["current_points"],
+                "source": "aftt_current_profile",
+            }
+        )
+    if player.get("base_points_date") and player.get("base_points") is not None:
+        anchors.append(
+            {
+                "date": player["base_points_date"],
+                "points": player["base_points"],
+                "source": "aftt_base_points",
+            }
+        )
+
+    exact_anchors = [anchor for anchor in anchors if anchor["date"] == target_date]
+    if exact_anchors:
+        return exact_anchors[-1]
+
+    earlier = [anchor for anchor in anchors if anchor["date"] < target_date]
+    later = [anchor for anchor in anchors if anchor["date"] > target_date]
+    if not earlier and not later:
+        return {"date": target_date, "points": None, "source": None}
+
+    earlier_anchor = max(earlier, key=lambda item: item["date"]) if earlier else None
+    later_anchor = min(later, key=lambda item: item["date"]) if later else None
+    if earlier_anchor and not any(
+        earlier_anchor["date"] <= match_day["date"] < target_date
+        and match_day["matches"]
+        for match_day in player.get("match_days", [])
+    ):
+        return {
+            "date": target_date,
+            "points": earlier_anchor["points"],
+            "source": earlier_anchor["source"],
+        }
+
+    if earlier_anchor and (
+        not later_anchor
+        or target - date.fromisoformat(earlier_anchor["date"])
+        <= date.fromisoformat(later_anchor["date"]) - target
+    ):
+        anchor = earlier_anchor
+        direction = 1
+        event_start, event_end = anchor["date"], target_date
+    else:
+        anchor = later_anchor
+        direction = -1
+        event_start, event_end = target_date, anchor["date"]
+
+    intervening_matches = [
+        match
+        for match_day in player.get("match_days", [])
+        if event_start <= match_day["date"] < event_end
+        for match in match_day["matches"]
+    ]
+    event_delta = sum(match["points_gained"] for match in intervening_matches)
+    if intervening_matches:
+        return {
+            "date": target_date,
+            "points": round(anchor["points"] + direction * event_delta, 1),
+            "source": "match_delta_backtracking",
+        }
+    return {
+        "date": target_date,
+        "points": anchor["points"],
+        "source": anchor["source"],
+    }
+
+
+def get_manual_point_correction(config, season, license_number):
+    return (
+        config.get("manual_point_corrections", {})
+        .get(season, {})
+        .get(str(license_number))
+    )
+
+
+def manual_point_state(player, correction, target_date):
+    season_start = correction["season_start"]
+    trusted_observation = correction["trusted_pre_reset_observation"]
+    reset = correction["reset"]
+    if target_date == season_start["date"]:
+        return {
+            "points": season_start["points"],
+            "season_gain": 0.0,
+            "raw_points": None,
+            "source": "manual_point_correction",
+        }
+    if target_date == trusted_observation["date"]:
+        return {
+            "points": trusted_observation["points"],
+            "season_gain": trusted_observation["season_gain"],
+            "raw_points": reset["aftt_current_points"],
+            "source": "manual_point_correction",
+        }
+
+    raw_observation = point_observation_at_date(player, target_date)
+    if target_date < reset["date"]:
+        return {
+            "points": None,
+            "season_gain": None,
+            "raw_points": raw_observation["points"],
+            "source": "manual_reset_history_unavailable",
+        }
+    if raw_observation["points"] is None:
+        return {
+            "points": None,
+            "season_gain": None,
+            "raw_points": None,
+            "source": "manual_reset_history_unavailable",
+        }
+
+    season_gain = round(
+        trusted_observation["season_gain"]
+        + raw_observation["points"]
+        - reset["aftt_current_points"],
+        2,
+    )
+    return {
+        "points": round(season_start["points"] + season_gain, 2),
+        "season_gain": season_gain,
+        "raw_points": raw_observation["points"],
+        "source": "manual_point_correction",
+    }
+
+
+def manual_ranking_at_date(correction, target_date):
+    if target_date < correction["reset"]["date"]:
+        return correction["reset"]["from_ranking"]
+    return correction["reset"]["to_ranking"]
+
+
+def correct_snapshot_player(player, correction, target_date):
+    raw_profile = player.get("profile", {})
+    raw_points = player.get("current_points")
+    player.setdefault("aftt_recalculated_points", raw_points)
+    player.setdefault(
+        "aftt_recalculated_base_points",
+        player.get("base_points"),
+    )
+    player.setdefault(
+        "aftt_recalculated_ranking",
+        player.get("ranking"),
+    )
+
+    state = manual_point_state(raw_profile, correction, target_date)
+    ranking_observed_on = (
+        correction["season_start"]["date"]
+        if target_date < correction["reset"]["date"]
+        else correction["reset"]["date"]
+    )
+    player.update(
+        {
+            "ranking": manual_ranking_at_date(correction, target_date),
+            "ranking_source": "manual_point_correction",
+            "ranking_observed_on": ranking_observed_on,
+            "base_points": correction["season_start"]["points"],
+            "current_points": state["points"],
+            "points_source": state["source"],
+            "manual_point_correction": {
+                "season_start": correction["season_start"],
+                "trusted_pre_reset_observation": correction[
+                    "trusted_pre_reset_observation"
+                ],
+                "reset": correction["reset"],
+            },
+        }
+    )
+
+
+def apply_manual_point_correction(
+    player_report,
+    player,
+    correction,
+    point_date,
+    period_start,
+    report_kind,
+):
+    state = manual_point_state(player, correction, point_date)
+    reset_date = correction["reset"]["date"]
+    season_start_points = correction["season_start"]["points"]
+    ranking_observed_on = (
+        correction["season_start"]["date"]
+        if point_date < reset_date
+        else reset_date
+    )
+    player_report.update(
+        {
+            "ranking": manual_ranking_at_date(correction, point_date),
+            "ranking_source": "manual_point_correction",
+            "ranking_observed_on": ranking_observed_on,
+            "base_points": season_start_points,
+            "season_start_points": season_start_points,
+            "points_since_start": state["season_gain"],
+            "points_delta_source": state["source"],
+            "aftt_recalculated_points": state["raw_points"],
+            "aftt_recalculated_base_points": correction["reset"][
+                "aftt_base_points"
+            ],
+            "ranking_reset_on": reset_date,
+        }
+    )
+
+    interval_delta_available = (
+        period_start >= reset_date
+        and point_date >= reset_date
+        and state["points"] is not None
+    )
+    if report_kind in ("monthly", "period") and interval_delta_available:
+        start_observation = point_observation_at_date(player, period_start)
+        end_observation = point_observation_at_date(player, point_date)
+        if (
+            start_observation["points"] is not None
+            and end_observation["points"] is not None
+        ):
+            interval_delta = round(
+                end_observation["points"] - start_observation["points"],
+                1,
+            )
+            player_report.update(
+                {
+                    "starting_points": start_observation["points"],
+                    "current_points": state["points"],
+                    "points_taken": interval_delta,
+                    "snapshot_points_delta": interval_delta,
+                    "progression_percent": (
+                        round(
+                            state["season_gain"] / season_start_points * 100,
+                            1,
+                        )
+                        if state["season_gain"] is not None
+                        and season_start_points
+                        else None
+                    ),
+                    "points_reconciliation_delta": (
+                        round(
+                            interval_delta - player_report["match_points_delta"],
+                            1,
+                        )
+                        if player_report.get("match_points_delta") is not None
+                        else None
+                    ),
+                }
+            )
+            return
+
+    if report_kind in ("monthly", "period"):
+        player_report.update(
+            {
+                "starting_points": None,
+                "current_points": state["points"],
+                "points_taken": None,
+                "snapshot_points_delta": None,
+                "match_points_delta": None,
+                "progression_percent": (
+                    round(state["season_gain"] / season_start_points * 100, 1)
+                    if state["season_gain"] is not None and season_start_points
+                    else None
+                ),
+                "points_reconciliation_delta": None,
+                "best_performance": None,
+                "best_match_day": None,
+                "match_events": [],
+            }
+        )
+        return
+
+    player_report["starting_points"] = season_start_points
+    player_report["current_points"] = state["points"]
+    player_report["points_taken"] = state["season_gain"]
+    player_report["snapshot_points_delta"] = state["season_gain"]
+    player_report["progression_percent"] = (
+        round(state["season_gain"] / season_start_points * 100, 1)
+        if state["season_gain"] is not None and season_start_points
+        else None
+    )
+    player_report["points_reconciliation_delta"] = None
+
+    if (
+        correction["historical_match_points_recalculated"]
+        and period_start < reset_date
+    ):
+        player_report.update(
+            {
+                "match_points_delta": None,
+                "best_performance": None,
+                "best_match_day": None,
+                "match_events": [],
+            }
+        )
+
+
 def points_update_summary(player_pages):
     missing_licenses = [
         player["license"]
@@ -325,6 +631,9 @@ def generate_monthly_report(
                     "ranking": player["ranking"],
                     "base_points": player["base_points"],
                     "current_points": player["current_points"],
+                    "points_source": "aftt_current_profile",
+                    "ranking_source": "aftt_current_profile",
+                    "profile": dict(player),
                 }
                 for player in player_pages
             ],
@@ -338,6 +647,51 @@ def generate_monthly_report(
         snapshot = prior_snapshot_for_month
     else:
         point_update_date = f"{next_month(month)}-01"
+        historical_players = []
+        historical_sources = set()
+        for player in player_pages:
+            observation = point_observation_at_date(player, point_update_date)
+            historical_sources.add(observation["source"])
+            historical_profile = {
+                **player,
+                "ranking": None,
+                "current_points": observation["points"],
+                "points_updated_on": point_update_date,
+                "point_history": [
+                    entry
+                    for entry in player.get("point_history", [])
+                    if entry["date"] <= point_update_date
+                ],
+                "match_days": [
+                    match_day
+                    for match_day in player.get("match_days", [])
+                    if match_day["date"] < point_update_date
+                ],
+                "warnings": [],
+            }
+            historical_players.append(
+                {
+                    "license": player["license"],
+                    "name": player["name"],
+                    "ranking": None,
+                    "ranking_source": "unavailable",
+                    "base_points": player["base_points"],
+                    "current_points": observation["points"],
+                    "points_source": observation["source"],
+                    "profile": historical_profile,
+                }
+            )
+        snapshot_source = (
+            "AFTT history with match-delta backtracking"
+            if "match_delta_backtracking" in historical_sources
+            else "AFTT point history"
+            if historical_sources & {
+                "aftt_point_history",
+                "aftt_current_profile",
+                "aftt_base_points",
+            }
+            else "unavailable"
+        )
         snapshot = {
             "meta": {
                 "season": season,
@@ -346,23 +700,34 @@ def generate_monthly_report(
                 "to": end_date,
                 "points_updated_on": point_update_date,
                 "ranking_observed_on": None,
-                "source": "AFTT point history",
+                "source": snapshot_source,
                 "recorded_on": today.isoformat(),
+                "reconstructed": True,
+                "ranking_threshold_source": None,
             },
-            "players": [
-                {
-                    "license": player["license"],
-                    "name": player["name"],
-                    "ranking": None,
-                    "base_points": player["base_points"],
-                    "current_points": points_at_date(
-                        player,
-                        point_update_date,
-                    ),
-                }
-                for player in player_pages
-            ],
+            "players": historical_players,
         }
+        snapshot, snapshot_created = save_snapshot(snapshot_path, snapshot)
+
+    manual_correction_count = 0
+    for snapshot_player in snapshot["players"]:
+        correction = get_manual_point_correction(
+            config,
+            season,
+            snapshot_player["license"],
+        )
+        if correction:
+            correct_snapshot_player(
+                snapshot_player,
+                correction,
+                snapshot["meta"]["points_updated_on"],
+            )
+            manual_correction_count += 1
+    if manual_correction_count:
+        snapshot["meta"]["manual_point_correction_count"] = (
+            manual_correction_count
+        )
+        write_json(snapshot_path, snapshot)
 
     snapshot_players = {
         player["license"]: player for player in snapshot["players"]
@@ -397,7 +762,8 @@ def generate_monthly_report(
                 "losses": 0,
                 "win_ratio": None,
                 "starting_points": snapshot_player["base_points"],
-                "points_taken": 0.0,
+                "points_taken": None,
+                "match_points_delta": 0.0,
                 "progression_percent": None,
                 "best_performance": None,
                 "best_opponent_beaten": None,
@@ -410,45 +776,66 @@ def generate_monthly_report(
         statistics["current_points"] = snapshot_player["current_points"]
 
         current_points = snapshot_player["current_points"]
-        prior_points = (
-            prior_player["current_points"]
-            if prior_player and prior_player.get("current_points") is not None
-            else points_at_date(player, start_date)
+        if prior_player and prior_player.get("current_points") is not None:
+            prior_points = prior_player["current_points"]
+            prior_points_source = "archived_snapshot"
+        else:
+            prior_observation = point_observation_at_date(player, start_date)
+            prior_points = prior_observation["points"]
+            prior_points_source = prior_observation["source"]
+        current_observation = point_observation_at_date(
+            player,
+            snapshot["meta"].get("points_updated_on", f"{next_month(month)}-01"),
         )
+        configured_season_start = min(
+            period["from"]
+            for period_id, period in config["seasons"][season]["periods"].items()
+            if period_id != "total"
+        )
+        season_start = player.get("base_points_date") or configured_season_start
+        season_start_points = point_observation_at_date(player, season_start)["points"]
+        match_points_delta = statistics.get("match_points_delta")
         statistics["starting_points"] = prior_points
-        statistics["progression_percent"] = (
-            round(statistics["points_taken"] / prior_points * 100, 1)
-            if prior_points
-            else None
-        )
         statistics["snapshot_points_delta"] = (
             round(current_points - prior_points, 1)
             if current_points is not None and prior_points is not None
             else None
         )
-        statistics["points_delta_source"] = (
-            "archived_snapshot"
-            if prior_player and prior_player.get("current_points") is not None
-            else (
-                "aftt_point_history"
-                if prior_points is not None and current_points is not None
-                else None
+        statistics["points_taken"] = statistics["snapshot_points_delta"]
+        statistics["match_points_delta"] = match_points_delta
+        statistics["progression_percent"] = (
+            round(
+                (current_points - season_start_points) / season_start_points * 100,
+                1,
             )
+            if current_points is not None and season_start_points
+            else None
         )
+        point_sources = {prior_points_source, current_observation["source"]}
+        if "match_delta_backtracking" in point_sources:
+            statistics["points_delta_source"] = "match_delta_backtracking"
+        elif len(point_sources - {None}) == 1:
+            statistics["points_delta_source"] = next(iter(point_sources - {None}))
+        elif None not in point_sources:
+            statistics["points_delta_source"] = "mixed_point_sources"
+        else:
+            statistics["points_delta_source"] = None
         statistics["points_reconciliation_delta"] = (
             round(
-                statistics["snapshot_points_delta"] - statistics["points_taken"],
+                statistics["snapshot_points_delta"] - match_points_delta,
                 1,
             )
             if statistics["snapshot_points_delta"] is not None
+            and match_points_delta is not None
             else None
         )
         statistics["points_since_start"] = (
-            round(current_points - snapshot_player["base_points"], 1)
+            round(current_points - season_start_points, 1)
             if current_points is not None
-            and snapshot_player["base_points"] is not None
+            and season_start_points is not None
             else None
         )
+        statistics["season_start_points"] = season_start_points
         statistics["ranking_previous"] = (
             prior_player["ranking"] if prior_player else None
         )
@@ -460,10 +847,39 @@ def generate_monthly_report(
             statistics["ranking_trend"],
             statistics["snapshot_points_delta"],
         )
+        correction = get_manual_point_correction(
+            config,
+            season,
+            player["license"],
+        )
+        if correction:
+            apply_manual_point_correction(
+                statistics,
+                player,
+                correction,
+                snapshot["meta"]["points_updated_on"],
+                start_date,
+                "monthly",
+            )
+            statistics["ranking_trend"] = rank_trend(
+                statistics["ranking_previous"],
+                statistics["ranking"],
+            )
+            statistics["promotion_estimate"] = estimate_promotion(
+                statistics["ranking_trend"],
+                statistics["points_taken"],
+            )
         report_players.append(statistics)
 
     period_id = f"monthly-{month}"
-    historical_source = snapshot_source == "AFTT point history"
+    historical_source = snapshot["meta"].get("ranking_observed_on") is None
+    points_delta_sources = sorted(
+        {
+            player["points_delta_source"]
+            for player in report_players
+            if player.get("points_delta_source")
+        }
+    )
     report = {
         "meta": {
             "club": config["club"],
@@ -486,11 +902,12 @@ def generate_monthly_report(
                 "ranking_observed_on"
             ),
             "ranking_history_available": not historical_source,
+            "points_delta_sources": points_delta_sources,
             "comparison_month": (
                 prior_month
                 if prior_snapshot
                 or any(
-                    player["points_delta_source"] == "aftt_point_history"
+                    player["points_delta_source"] is not None
                     for player in report_players
                 )
                 else None
@@ -503,13 +920,14 @@ def generate_monthly_report(
             "warning_count": sum(
                 len(player["warnings"]) for player in player_pages
             ),
+            "manual_point_correction_count": manual_correction_count,
         },
         "awards": (
             calculate_awards(
-                [player for player in report_players if player["matches"]],
+                report_players,
                 config.get("minimum_ratio_matches", 8),
             )
-            if any(player["matches"] for player in report_players)
+            if report_players
             else {}
         ),
         "players": sorted(
@@ -523,7 +941,7 @@ def generate_monthly_report(
     }
     write_json(OUTPUT_DIRECTORY / season / f"{period_id}.json", report)
     if historical_source:
-        status = "reconstructed from AFTT point history"
+        status = f"reconstructed from {snapshot_source}"
     else:
         status = "created" if snapshot_created else "preserved"
     print(
@@ -548,20 +966,118 @@ def generate_period_reports(
             print(f"{season} / {period_id}: no settled match data yet")
             continue
 
-        players = [
-            statistics
-            for player in player_pages
-            if (
-                statistics := calculate_period_statistics(
-                    player,
-                    period["from"],
-                    effective_end,
-                )
+        season_period_start = min(
+            item["from"]
+            for item_id, item in config["seasons"][season]["periods"].items()
+            if item_id != "total"
+        )
+        season_start_report = (
+            period_id == "total" or period["from"] == season_period_start
+        )
+        players = []
+        manual_correction_count = 0
+        for player in player_pages:
+            player_report = calculate_period_statistics(
+                player,
+                period["from"],
+                effective_end,
             )
-        ]
-        for player_report in players:
-            player_report["ranking_observed_on"] = today.isoformat()
+            if player_report is None:
+                continue
 
+            point_start_date = (
+                player.get("base_points_date")
+                or season_period_start
+                if season_start_report
+                else period["from"]
+            )
+            start_observation = point_observation_at_date(player, point_start_date)
+            season_start_point_date = (
+                player.get("base_points_date") or season_period_start
+            )
+            season_start_observation = point_observation_at_date(
+                player,
+                season_start_point_date,
+            )
+            point_update_date = player.get("points_updated_on")
+            end_observation = (
+                point_observation_at_date(player, point_update_date)
+                if point_update_date
+                else {"points": None, "source": None}
+            )
+            start_points = start_observation["points"]
+            end_points = end_observation["points"]
+            season_start_points = season_start_observation["points"]
+            points_delta = (
+                round(end_points - start_points, 1)
+                if start_points is not None and end_points is not None
+                else None
+            )
+            season_points_delta = (
+                round(end_points - season_start_points, 1)
+                if end_points is not None and season_start_points is not None
+                else None
+            )
+            match_points_delta = player_report["match_points_delta"]
+            player_report.update(
+                {
+                    "starting_points": start_points,
+                    "season_start_points": season_start_points,
+                    "current_points": end_points,
+                    "points_taken": points_delta,
+                    "points_since_start": season_points_delta,
+                    "progression_percent": (
+                        round(
+                            season_points_delta / season_start_points * 100,
+                            1,
+                        )
+                        if season_points_delta is not None
+                        and season_start_points
+                        else None
+                    ),
+                    "points_reconciliation_delta": (
+                        round(points_delta - match_points_delta, 1)
+                        if points_delta is not None
+                        and point_start_date == period["from"]
+                        else None
+                    ),
+                    "points_delta_source": (
+                        start_observation["source"]
+                        if start_observation["source"] == end_observation["source"]
+                        else "mixed_point_sources"
+                        if start_observation["source"] and end_observation["source"]
+                        else None
+                    ),
+                    "ranking_observed_on": today.isoformat(),
+                }
+            )
+            correction = get_manual_point_correction(
+                config,
+                season,
+                player["license"],
+            )
+            if correction:
+                apply_manual_point_correction(
+                    player_report,
+                    player,
+                    correction,
+                    point_update_date,
+                    point_start_date,
+                    "season" if season_start_report else "period",
+                )
+                player_report["season_start_points"] = correction[
+                    "season_start"
+                ]["points"]
+                manual_correction_count += 1
+            players.append(player_report)
+
+        points_delta_sources = sorted(
+            {
+                player["points_delta_source"]
+                for player in players
+                if player.get("points_delta_source")
+            }
+        )
         provisional = today < date.fromisoformat(period["publication"])
         report = {
             "meta": {
@@ -580,12 +1096,14 @@ def generate_period_reports(
                 "points_updated_on": update_summary["points_updated_on"],
                 "points_update_range": update_summary["points_update_range"],
                 "ranking_observed_on": today.isoformat(),
+                "points_delta_sources": points_delta_sources,
                 "player_count": len(players),
                 "player_count_without_matches": len(player_pages) - len(players),
                 "failed_licenses": failed_licenses,
                 "warning_count": sum(
                     len(player["warnings"]) for player in player_pages
                 ),
+                "manual_point_correction_count": manual_correction_count,
             },
             "awards": (
                 calculate_awards(players, config.get("minimum_ratio_matches", 8))

@@ -12,16 +12,6 @@ def calculate_period_statistics(player, start_date, end_date):
     losses = len(period_matches) - wins
     points_taken = sum(match["points_gained"] for _, match in period_matches)
 
-    starting_points = None
-    if player["base_points"] is not None:
-        earlier_points = sum(
-            match["points_gained"]
-            for match_day in player["match_days"]
-            if match_day["date"] < start_date
-            for match in match_day["matches"]
-        )
-        starting_points = player["base_points"] + earlier_points
-
     wins_in_period = [
         (match_day, match)
         for match_day, match in period_matches
@@ -98,9 +88,10 @@ def calculate_period_statistics(player, start_date, end_date):
         "wins": wins,
         "losses": losses,
         "win_ratio": round(wins / (wins + losses), 3),
-        "starting_points": round(starting_points, 1) if starting_points is not None else None,
-        "points_taken": round(points_taken, 1),
-        "progression_percent": round(points_taken / starting_points * 100, 1) if starting_points else None,
+        "starting_points": None,
+        "points_taken": None,
+        "match_points_delta": round(points_taken, 1),
+        "progression_percent": None,
         "best_performance": best_performance,
         "best_opponent_beaten": best_opponent_beaten,
         "best_match_day": {
@@ -119,6 +110,22 @@ def format_iso_date(iso_date):
 
 def format_signed_number(value, decimal_places=1):
     return f"{value:+.{decimal_places}f}".replace(".", ",")
+
+
+def point_progression_detail(player):
+    starting_points = player.get("starting_points")
+    points_taken = player.get("points_taken")
+    if starting_points is None or points_taken is None:
+        return ""
+    precision = (
+        2
+        if player.get("points_delta_source") == "manual_point_correction"
+        else 0
+    )
+    return (
+        f"{starting_points:.{precision}f} -> "
+        f"{starting_points + points_taken:.{precision}f}"
+    )
 
 
 def build_ranking(
@@ -163,32 +170,42 @@ def calculate_awards(players, minimum_matches):
             ),
         },
         "points_taken": {
-            "title": "Most points gained",
-            "rule": "Sum of point gains and losses during the period.",
+            "title": "Largest AFTT point progression",
+            "rule": (
+                "Change in AFTT total between dated records; "
+                "match deltas are reported separately."
+            ),
             "top": build_ranking(
                 players,
                 lambda player: player["points_taken"],
                 lambda player: player["points_taken"],
-                lambda player: format_signed_number(player["points_taken"]) + " pts",
                 lambda player: (
-                    f"{player['starting_points']:.0f} -> "
-                    f"{player['starting_points'] + player['points_taken']:.0f}"
-                    if player["starting_points"] is not None
-                    else ""
+                    format_signed_number(
+                        player["points_taken"],
+                        2
+                        if player.get("points_delta_source")
+                        == "manual_point_correction"
+                        else 1,
+                    )
+                    + " pts"
                 ),
+                point_progression_detail,
             ),
         },
         "progression": {
-            "title": "Best progression",
-            "rule": "Points gained relative to starting points, minimum 5 matches.",
+            "title": "Best season progression",
+            "rule": "Cumulative points gained since season start, minimum 5 matches.",
             "top": build_ranking(
                 players,
                 lambda player: player["progression_percent"],
                 lambda player: player["progression_percent"],
                 lambda player: format_signed_number(player["progression_percent"]) + " %",
                 lambda player: (
-                    f"{format_signed_number(player['points_taken'], 0)} pts "
-                    f"- start {player['starting_points']:.0f}"
+                    f"{format_signed_number(player['points_since_start'], 2 if player.get('points_delta_source') == 'manual_point_correction' else 0)} pts "
+                    f"- start {player['season_start_points']:.2f}"
+                    if player.get("points_since_start") is not None
+                    and player.get("season_start_points") is not None
+                    else ""
                 ),
                 filter_players=lambda player: player["matches"] >= 5,
             ),
@@ -216,6 +233,7 @@ def calculate_awards(players, minimum_matches):
                     f"({player['best_performance']['opponent_ranking']}, "
                     f"{player['best_performance']['opponent_points']:.0f} pts)"
                 ),
+                filter_players=lambda player: player["best_performance"] is not None,
             ),
         },
         "opponent": {
@@ -235,6 +253,7 @@ def calculate_awards(players, minimum_matches):
                     f"({player['best_opponent_beaten']['opponent_ranking']}), "
                     f"{player['best_opponent_beaten']['score']}"
                 ),
+                filter_players=lambda player: player["best_opponent_beaten"] is not None,
             ),
         },
         "match_day": {
@@ -251,6 +270,7 @@ def calculate_awards(players, minimum_matches):
                     f"{format_iso_date(player['best_match_day']['date'])} "
                     f"- {player['best_match_day']['location']}"
                 ),
+                filter_players=lambda player: player["best_match_day"] is not None,
             ),
         },
         "winning_streak": {
@@ -262,6 +282,7 @@ def calculate_awards(players, minimum_matches):
                 lambda player: player["winning_streak"],
                 lambda player: f"{player['winning_streak']} wins",
                 lambda player: f"{player['wins']} W - {player['losses']} L",
+                filter_players=lambda player: player["matches"] > 0,
             ),
         },
     }

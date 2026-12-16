@@ -20,7 +20,7 @@ class PlayerParsingTests(unittest.TestCase):
         page = """
         <div>122065 - Alice Example - B2</div>
         <div>Points actuels 1 200,00</div>
-        <div>Points de base 1 190,00</div>
+        <div>Points de base 1 190,00 Après retrait de la dérive au 01/07/2026</div>
         <div>01/09/2026 - Club Hall</div>
         <div>Bob Opponent</div>
         <div>B2</div>
@@ -36,6 +36,7 @@ class PlayerParsingTests(unittest.TestCase):
         self.assertEqual(player["ranking"], "B2")
         self.assertEqual(player["current_points"], 1200.0)
         self.assertEqual(player["base_points"], 1190.0)
+        self.assertEqual(player["base_points_date"], "2026-07-01")
         self.assertEqual(player["match_days"][0]["matches"][0], {
             "opponent": "Bob Opponent",
             "opponent_ranking": "B2",
@@ -69,6 +70,7 @@ class PlayerParsingTests(unittest.TestCase):
                 {"date": "2026-12-01", "points": 1200.0},
             ],
         )
+        self.assertEqual(player["base_points_date"], None)
 
     def test_parse_zero_point_loss_rendered_as_plus_minus_zero(self):
         page = """
@@ -130,8 +132,9 @@ class PeriodStatisticsTests(unittest.TestCase):
 
         self.assertEqual(summary["matches"], 1)
         self.assertEqual(summary["wins"], 1)
-        self.assertEqual(summary["starting_points"], 1190.0)
-        self.assertEqual(summary["points_taken"], 10.0)
+        self.assertIsNone(summary["starting_points"])
+        self.assertIsNone(summary["points_taken"])
+        self.assertEqual(summary["match_points_delta"], 10.0)
         self.assertEqual(summary["best_performance"]["opponent"], "Bob Opponent")
         self.assertEqual(
             summary["match_events"],
@@ -146,6 +149,263 @@ class PeriodStatisticsTests(unittest.TestCase):
         )
         self.assertEqual(summary["winning_streak"], 1)
         self.assertIsNone(calculate_period_statistics(player, "2027-01-01", "2027-02-01"))
+
+
+class ManualPointCorrectionTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        self.output_directory = Path(self.temporary_directory.name)
+        self.correction = {
+            "season_start": {
+                "date": "2026-07-01",
+                "ranking": "E4",
+                "points": 380.0,
+            },
+            "trusted_pre_reset_observation": {
+                "date": "2026-12-01",
+                "points": 773.82,
+                "season_gain": 393.82,
+            },
+            "reset": {
+                "date": "2026-12-15",
+                "from_ranking": "E4",
+                "to_ranking": "D6",
+                "aftt_base_points": 730.0,
+                "aftt_current_points": 734.2,
+            },
+            "historical_match_points_recalculated": True,
+        }
+        self.player = {
+            "license": "118659",
+            "name": "Thomas Philippou",
+            "ranking": "D6",
+            "base_points": 730.0,
+            "base_points_date": "2026-07-01",
+            "current_points": 744.2,
+            "points_updated_on": "2027-01-01",
+            "point_history": [
+                {"date": "2026-07-01", "points": 730.0},
+                {"date": "2026-12-01", "points": 734.2},
+                {"date": "2027-01-01", "points": 744.2},
+            ],
+            "match_days": [],
+        }
+
+    def tearDown(self):
+        self.temporary_directory.cleanup()
+
+    def test_manual_anchor_restores_pre_reset_gain_and_continues_after_reset(self):
+        recalculated_history = cli.manual_point_state(
+            self.player,
+            self.correction,
+            "2026-10-01",
+        )
+        self.assertIsNone(recalculated_history["points"])
+        self.assertEqual(
+            recalculated_history["source"],
+            "manual_reset_history_unavailable",
+        )
+
+        before_reset = cli.manual_point_state(
+            self.player,
+            self.correction,
+            "2026-12-01",
+        )
+        self.assertEqual(before_reset["points"], 773.82)
+        self.assertEqual(before_reset["season_gain"], 393.82)
+        self.assertEqual(before_reset["raw_points"], 734.2)
+
+        after_reset = cli.manual_point_state(
+            self.player,
+            self.correction,
+            "2027-01-01",
+        )
+        self.assertEqual(after_reset["points"], 783.82)
+        self.assertEqual(after_reset["season_gain"], 403.82)
+
+    def test_recalculated_pre_reset_month_is_not_reported_as_match_points(self):
+        player_report = {
+            "ranking": "D6",
+            "base_points": 730.0,
+            "current_points": 734.2,
+            "starting_points": 730.0,
+            "points_taken": 4.2,
+            "snapshot_points_delta": 4.2,
+            "points_since_start": 4.2,
+            "match_points_delta": 4.2,
+            "progression_percent": 0.6,
+            "points_reconciliation_delta": 0.0,
+            "best_performance": {"points_gained": 10.0},
+            "best_match_day": {"points_gained": 10.0},
+            "match_events": [{"points_gained": 10.0}],
+        }
+
+        cli.apply_manual_point_correction(
+            player_report,
+            self.player,
+            self.correction,
+            "2026-12-01",
+            "2026-07-01",
+            "season",
+        )
+
+        self.assertEqual(player_report["ranking"], "E4")
+        self.assertEqual(player_report["base_points"], 380.0)
+        self.assertEqual(player_report["current_points"], 773.82)
+        self.assertEqual(player_report["points_taken"], 393.82)
+        self.assertEqual(player_report["points_since_start"], 393.82)
+        self.assertIsNone(player_report["match_points_delta"])
+        self.assertIsNone(player_report["points_reconciliation_delta"])
+        self.assertIsNone(player_report["best_performance"])
+        self.assertEqual(player_report["match_events"], [])
+
+    def test_monthly_and_season_reports_use_the_trusted_manual_anchor(self):
+        config = {
+            "club": "L193",
+            "club_name": "TT Saint-Georges",
+            "minimum_ratio_matches": 8,
+            "manual_point_corrections": {
+                "2026-2027": {"118659": self.correction},
+            },
+            "seasons": {
+                "2026-2027": {
+                    "periods": {
+                        "first-half": {
+                            "label": "First half",
+                            "from": "2026-09-01",
+                            "to": "2026-12-20",
+                            "publication": "2027-01-02",
+                        },
+                        "second-half": {
+                            "label": "Second half",
+                            "from": "2027-01-01",
+                            "to": "2027-04-25",
+                            "publication": "2027-05-02",
+                        },
+                        "total": {
+                            "label": "Full season",
+                            "from": "2026-09-01",
+                            "to": "2027-04-25",
+                            "publication": "2027-05-02",
+                        },
+                    }
+                }
+            },
+        }
+        player = {
+            **self.player,
+            "current_points": 734.2,
+            "points_updated_on": "2026-12-01",
+            "point_history": [
+                {"date": "2026-07-01", "points": 730.0},
+                {"date": "2026-10-01", "points": 731.0},
+                {"date": "2026-11-01", "points": 739.0},
+                {"date": "2026-12-01", "points": 734.2},
+            ],
+            "warnings": [],
+            "match_days": [
+                {
+                    "date": f"2026-09-{day:02d}",
+                    "location": "Club Hall",
+                    "matches": [
+                        {
+                            "won": True,
+                            "points_gained": 1.0,
+                            "score": "3-0",
+                            "opponent": f"Opponent {day}",
+                            "opponent_ranking": "E4",
+                            "opponent_points": 150.0,
+                        }
+                    ],
+                }
+                for day in range(5, 10)
+            ],
+        }
+
+        with patch.object(cli, "OUTPUT_DIRECTORY", self.output_directory):
+            cli.generate_period_reports(
+                config,
+                [
+                    (
+                        "2026-2027",
+                        "first-half",
+                        config["seasons"]["2026-2027"]["periods"]["first-half"],
+                    )
+                ],
+                [player],
+                [],
+                date(2026, 12, 16),
+                {
+                    "settled_through": "2026-11-30",
+                    "points_updated_on": "2026-12-01",
+                    "points_update_range": ["2026-12-01", "2026-12-01"],
+                },
+            )
+            season_report = json.loads(
+                (
+                    self.output_directory
+                    / "2026-2027"
+                    / "first-half.json"
+                ).read_text(encoding="utf-8")
+            )
+            season_player = season_report["players"][0]
+            self.assertEqual(season_player["points_taken"], 393.82)
+            self.assertEqual(season_player["points_since_start"], 393.82)
+            self.assertEqual(season_player["current_points"], 773.82)
+            self.assertEqual(season_player["ranking"], "E4")
+            self.assertIsNone(season_player["match_points_delta"])
+            self.assertEqual(
+                season_report["awards"]["points_taken"]["top"][0]["value"],
+                393.82,
+            )
+            self.assertEqual(
+                season_report["awards"]["points_taken"]["top"][0]["display"],
+                "+393,82 pts",
+            )
+            self.assertEqual(
+                season_report["awards"]["points_taken"]["top"][0]["detail"],
+                "380.00 -> 773.82",
+            )
+            self.assertEqual(
+                season_report["awards"]["progression"]["top"][0]["license"],
+                "118659",
+            )
+            self.assertEqual(
+                season_report["meta"]["manual_point_correction_count"],
+                1,
+            )
+
+            cli.generate_monthly_report(
+                config,
+                "2026-2027",
+                "2026-11",
+                [player],
+                [],
+                date(2026, 12, 16),
+            )
+            monthly_report = json.loads(
+                (
+                    self.output_directory
+                    / "2026-2027"
+                    / "monthly-2026-11.json"
+                ).read_text(encoding="utf-8")
+            )
+            monthly_player = monthly_report["players"][0]
+            self.assertIsNone(monthly_player["points_taken"])
+            self.assertEqual(monthly_player["points_since_start"], 393.82)
+            self.assertEqual(monthly_player["current_points"], 773.82)
+            snapshot = json.loads(
+                (
+                    self.output_directory
+                    / "2026-2027"
+                    / "snapshots"
+                    / "2026-11.json"
+                ).read_text(encoding="utf-8")
+            )
+            snapshot_player = snapshot["players"][0]
+            self.assertEqual(snapshot_player["ranking"], "E4")
+            self.assertEqual(snapshot_player["current_points"], 773.82)
+            self.assertEqual(snapshot_player["aftt_recalculated_points"], 734.2)
 
 
 class MonthlyReportTests(unittest.TestCase):
@@ -280,11 +540,17 @@ class MonthlyReportTests(unittest.TestCase):
             report = json.loads(report_path.read_text(encoding="utf-8"))
             player_report = report["players"][0]
             self.assertEqual(player_report["snapshot_points_delta"], 15.0)
+            self.assertEqual(player_report["points_taken"], 15.0)
+            self.assertEqual(player_report["match_points_delta"], 0.0)
             self.assertEqual(player_report["points_since_start"], 25.0)
             self.assertEqual(player_report["ranking_previous"], "E4")
             self.assertEqual(player_report["ranking_trend"], "up")
             self.assertEqual(player_report["matches"], 0)
             self.assertIsNone(player_report["win_ratio"])
+            self.assertEqual(
+                report["awards"]["points_taken"]["top"][0]["license"],
+                "122065",
+            )
 
             corrected_player = dict(self.player)
             corrected_player["current_points"] = 999.0
@@ -305,6 +571,14 @@ class MonthlyReportTests(unittest.TestCase):
             )
             snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
             self.assertEqual(snapshot["players"][0]["current_points"], 110.0)
+            self.assertEqual(
+                snapshot["players"][0]["profile"]["point_history"],
+                self.player["point_history"],
+            )
+            self.assertEqual(
+                snapshot["players"][0]["profile"]["match_days"],
+                self.player["match_days"],
+            )
             self.assertEqual(
                 snapshot["meta"]["points_updated_on"],
                 "2026-10-01",
@@ -350,14 +624,17 @@ class MonthlyReportTests(unittest.TestCase):
         self.assertIsNone(player_report["ranking"])
         self.assertEqual(player_report["current_points"], 110.0)
         self.assertEqual(player_report["snapshot_points_delta"], 10.0)
-        self.assertFalse(
+        snapshot = json.loads(
             (
                 self.output_directory
                 / "2026-2027"
                 / "snapshots"
                 / "2026-09.json"
-            ).exists()
+            ).read_text(encoding="utf-8")
         )
+        self.assertTrue(snapshot["meta"]["reconstructed"])
+        self.assertEqual(snapshot["players"][0]["current_points"], 110.0)
+        self.assertIsNone(snapshot["players"][0]["ranking"])
 
     def test_period_report_excludes_matches_after_points_settled_through(self):
         player = {
@@ -407,6 +684,56 @@ class MonthlyReportTests(unittest.TestCase):
         self.assertEqual(report["players"][0]["ranking"], "D6")
         self.assertEqual(report["players"][0]["matches"], 1)
         self.assertEqual(report["players"][0]["losses"], 0)
+
+    def test_period_report_separates_aftt_change_from_match_deltas(self):
+        player = {
+            **self.player,
+            "base_points": 100.0,
+            "base_points_date": "2026-09-01",
+            "current_points": 120.0,
+            "points_updated_on": "2026-10-01",
+            "point_history": [
+                {"date": "2026-09-01", "points": 100.0},
+                {"date": "2026-10-01", "points": 120.0},
+            ],
+        }
+        period = self.config["seasons"]["2026-2027"]["periods"]["first-half"]
+
+        with patch.object(cli, "OUTPUT_DIRECTORY", self.output_directory):
+            cli.generate_period_reports(
+                self.config,
+                [("2026-2027", "first-half", period)],
+                [player],
+                [],
+                date(2026, 10, 2),
+                cli.points_update_summary([player]),
+            )
+
+        report = json.loads(
+            (
+                self.output_directory
+                / "2026-2027"
+                / "first-half.json"
+            ).read_text(encoding="utf-8")
+        )
+        player_report = report["players"][0]
+        self.assertEqual(player_report["points_taken"], 20.0)
+        self.assertEqual(player_report["match_points_delta"], 10.0)
+        self.assertEqual(player_report["points_reconciliation_delta"], 10.0)
+        self.assertEqual(player_report["progression_percent"], 20.0)
+
+    def test_backtracking_uses_dated_aftt_anchor_and_marks_estimate(self):
+        player = {
+            **self.player,
+            "point_history": [{"date": "2026-10-01", "points": 110.0}],
+            "points_updated_on": None,
+            "current_points": None,
+        }
+
+        observation = cli.point_observation_at_date(player, "2026-09-01")
+
+        self.assertEqual(observation["points"], 100.0)
+        self.assertEqual(observation["source"], "match_delta_backtracking")
 
     def test_monthly_snapshot_rejects_stale_aftt_profile_before_writing(self):
         stale_player = {

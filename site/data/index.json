@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T17:08:45+00:00",
+  "generated": "2026-12-16T21:32:04+00:00",
   "seasons": {
     "2026-2027": {
       "first-half": {
@@ -7,20 +7,50 @@
         "file": "data/2026-2027/first-half.json",
         "provisional": true,
         "from": "2026-09-01",
-        "to": "2026-12-20",
-        "publication": "2026-12-22",
+        "to": "2026-11-30",
+        "publication": "2027-01-02",
         "generated": "2026-12-16",
-        "player_count": 71
+        "player_count": 70
+      },
+      "monthly-2026-09": {
+        "label": "2026-09",
+        "file": "data/2026-2027/monthly-2026-09.json",
+        "provisional": false,
+        "from": "2026-09-01",
+        "to": "2026-09-30",
+        "publication": "2026-12-16",
+        "generated": "2026-12-16",
+        "player_count": 57
+      },
+      "monthly-2026-10": {
+        "label": "2026-10",
+        "file": "data/2026-2027/monthly-2026-10.json",
+        "provisional": false,
+        "from": "2026-10-01",
+        "to": "2026-10-31",
+        "publication": "2026-12-16",
+        "generated": "2026-12-16",
+        "player_count": 67
+      },
+      "monthly-2026-11": {
+        "label": "2026-11",
+        "file": "data/2026-2027/monthly-2026-11.json",
+        "provisional": false,
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "publication": "2026-12-16",
+        "generated": "2026-12-16",
+        "player_count": 65
       },
       "total": {
         "label": "Full season",
         "file": "data/2026-2027/total.json",
         "provisional": true,
         "from": "2026-09-01",
-        "to": "2027-04-25",
-        "publication": "2027-05-04",
+        "to": "2026-11-30",
+        "publication": "2027-05-02",
         "generated": "2026-12-16",
-        "player_count": 71
+        "player_count": 70
       }
     }
   }

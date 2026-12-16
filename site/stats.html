@@ -78,6 +78,7 @@
             <select id="metric">
               <option value="win_ratio" data-i18n="win_loss_ratio">Ratio victoires / défaites (%)</option>
               <option value="points_taken" data-i18n="points_taken">Points pris</option>
+              <option value="match_points_delta" data-i18n="match_point_delta">Points gagnés/perdus en match</option>
               <option value="progression_percent" data-i18n="progression">Progression (%)</option>
               <option value="matches" data-i18n="matches_played">Matchs joués</option>
             </select>
@@ -88,14 +89,23 @@
 
       <section>
         <h2 data-i18n="all_players">Tous les joueurs</h2>
-        <p><input type="search" id="player-filter" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur" data-i18n-placeholder="search_player" data-i18n-aria="search_player"></p>
+        <div class="table-tools">
+          <input type="search" id="player-filter" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur" data-i18n-placeholder="search_player" data-i18n-aria="search_player">
+          <details class="column-selector">
+            <summary data-i18n="table_columns">Colonnes du tableau</summary>
+            <div class="column-selector-content">
+              <div id="table-columns" class="selection-list"></div>
+              <button type="button" id="reset-table-columns" data-i18n="reset_columns">Vue compacte</button>
+            </div>
+          </details>
+        </div>
         <div class="table-container"><table id="table"></table></div>
       </section>
 
       <section class="export-controls">
         <h2 data-i18n="export_report">Exporter le rapport</h2>
         <div class="export-layout">
-          <div>
+          <div class="export-panel">
             <h3 data-i18n="export_players">Joueurs à inclure</h3>
             <div class="selection-actions">
               <button type="button" id="select-all-players" data-i18n="select_all">Tous</button>
@@ -103,7 +113,7 @@
             </div>
             <div id="export-players" class="selection-list"></div>
           </div>
-          <div>
+          <div class="export-panel">
             <h3 data-i18n="export_statistics">Statistiques à inclure</h3>
             <div id="export-statistics" class="selection-list"></div>
           </div>

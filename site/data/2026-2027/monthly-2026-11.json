@@ -1,0 +1,4824 @@
+{
+  "meta": {
+    "club": "L193",
+    "club_name": "TT Saint-Georges",
+    "season": "2026-2027",
+    "period": "monthly-2026-11",
+    "label": "2026-11",
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "publication": "2026-12-16",
+    "provisional": false,
+    "generated": "2026-12-16",
+    "snapshot_date": "2026-12-01",
+    "snapshot_source": "AFTT point history",
+    "points_updated_on": "2026-12-01",
+    "ranking_observed_on": null,
+    "ranking_history_available": false,
+    "points_delta_sources": [
+      "manual_point_correction",
+      "mixed_point_sources"
+    ],
+    "comparison_month": "2026-10",
+    "player_count": 65,
+    "player_count_without_matches": 22,
+    "failed_licenses": [],
+    "warning_count": 54,
+    "manual_point_correction_count": 1
+  },
+  "awards": {
+    "win_ratio": {
+      "title": "Best win/loss ratio",
+      "rule": "Minimum 8 matches played.",
+      "top": [
+        {
+          "license": "122065",
+          "name": "Thomas Bastin",
+          "value": 87.5,
+          "display": "88%",
+          "detail": "7 W - 1 L"
+        },
+        {
+          "license": "174219",
+          "name": "Jérome Franck",
+          "value": 87.5,
+          "display": "88%",
+          "detail": "7 W - 1 L"
+        },
+        {
+          "license": "118659",
+          "name": "Thomas Philippou",
+          "value": 81.2,
+          "display": "81%",
+          "detail": "26 W - 6 L"
+        },
+        {
+          "license": "165789",
+          "name": "Jean-Pierre Lequet",
+          "value": 75.0,
+          "display": "75%",
+          "detail": "6 W - 2 L"
+        },
+        {
+          "license": "177527",
+          "name": "Noah Schmidt",
+          "value": 75.0,
+          "display": "75%",
+          "detail": "6 W - 2 L"
+        }
+      ]
+    },
+    "points_taken": {
+      "title": "Largest AFTT point progression",
+      "rule": "Change in AFTT total between dated records; match deltas are reported separately.",
+      "top": [
+        {
+          "license": "163825",
+          "name": "Maxime Wegimont",
+          "value": 79.9,
+          "display": "+79,9 pts",
+          "detail": "325 -> 405"
+        },
+        {
+          "license": "154342",
+          "name": "Mathis Brixhe",
+          "value": 74.0,
+          "display": "+74,0 pts",
+          "detail": "1173 -> 1247"
+        },
+        {
+          "license": "119161",
+          "name": "Pierre De Jong",
+          "value": 62.8,
+          "display": "+62,8 pts",
+          "detail": "1708 -> 1771"
+        },
+        {
+          "license": "174274",
+          "name": "Alexandre Jarbinet",
+          "value": 60.8,
+          "display": "+60,8 pts",
+          "detail": "393 -> 454"
+        },
+        {
+          "license": "164554",
+          "name": "Cyril Desir",
+          "value": 54.2,
+          "display": "+54,2 pts",
+          "detail": "70 -> 124"
+        }
+      ]
+    },
+    "progression": {
+      "title": "Best season progression",
+      "rule": "Cumulative points gained since season start, minimum 5 matches.",
+      "top": [
+        {
+          "license": "174499",
+          "name": "Yannick Gerard",
+          "value": 121.3,
+          "display": "+121,3 %",
+          "detail": "+68 pts - start 56.08"
+        },
+        {
+          "license": "118659",
+          "name": "Thomas Philippou",
+          "value": 103.6,
+          "display": "+103,6 %",
+          "detail": "+393,82 pts - start 380.00"
+        },
+        {
+          "license": "173795",
+          "name": "Sarah Delvaux",
+          "value": 102.4,
+          "display": "+102,4 %",
+          "detail": "+106 pts - start 103.55"
+        },
+        {
+          "license": "174219",
+          "name": "Jérome Franck",
+          "value": 91.8,
+          "display": "+91,8 %",
+          "detail": "+102 pts - start 110.67"
+        },
+        {
+          "license": "174274",
+          "name": "Alexandre Jarbinet",
+          "value": 75.2,
+          "display": "+75,2 %",
+          "detail": "+195 pts - start 259.27"
+        }
+      ]
+    },
+    "performance": {
+      "title": "Best performance",
+      "rule": "Win that earned the most points in a single match.",
+      "top": [
+        {
+          "license": "146417",
+          "name": "Jean Adam",
+          "value": 48.0,
+          "display": "+48 pts",
+          "detail": "3-2 against Nicolas Baeken (E0, 580 pts)"
+        },
+        {
+          "license": "163825",
+          "name": "Maxime Wegimont",
+          "value": 42.0,
+          "display": "+42 pts",
+          "detail": "3-1 against Nicolas Baeken (E0, 580 pts)"
+        },
+        {
+          "license": "177356",
+          "name": "Bernard Bare",
+          "value": 32.0,
+          "display": "+32 pts",
+          "detail": "3-2 against Louise Fagnoul (D0, 1056 pts)"
+        },
+        {
+          "license": "139834",
+          "name": "Louis Chiaradia",
+          "value": 28.0,
+          "display": "+28 pts",
+          "detail": "3-1 against Guillaume Lambreth (B2, 2230 pts)"
+        },
+        {
+          "license": "138781",
+          "name": "Loïc Chaslin",
+          "value": 24.0,
+          "display": "+24 pts",
+          "detail": "3-1 against Romain Francois (C2, 1503 pts)"
+        }
+      ]
+    },
+    "opponent": {
+      "title": "Highest-ranked opponent beaten",
+      "rule": "Highest point total among beaten opponents.",
+      "top": [
+        {
+          "license": "122065",
+          "name": "Thomas Bastin",
+          "value": 2229.69,
+          "display": "2230 pts",
+          "detail": "Guillaume Lambreth (B2), 3-0"
+        },
+        {
+          "license": "139834",
+          "name": "Louis Chiaradia",
+          "value": 2229.69,
+          "display": "2230 pts",
+          "detail": "Guillaume Lambreth (B2), 3-1"
+        },
+        {
+          "license": "120310",
+          "name": "Fabian Bolly",
+          "value": 1961.56,
+          "display": "1962 pts",
+          "detail": "Jean-Paul Vansteenkiste (B4), 3-0"
+        },
+        {
+          "license": "161450",
+          "name": "Sven Martin",
+          "value": 1961.56,
+          "display": "1962 pts",
+          "detail": "Jean-Paul Vansteenkiste (B4), 3-1"
+        },
+        {
+          "license": "141222",
+          "name": "Bruno Franzoi",
+          "value": 1935.07,
+          "display": "1935 pts",
+          "detail": "Alex Stiévenart (B4), 3-1"
+        }
+      ]
+    },
+    "match_day": {
+      "title": "Best match day",
+      "rule": "Largest point gain during a single match day.",
+      "top": [
+        {
+          "license": "177356",
+          "name": "Bernard Bare",
+          "value": 62.8,
+          "display": "+63 pts",
+          "detail": "22/11/2026 - Masters Beyne"
+        },
+        {
+          "license": "138781",
+          "name": "Loïc Chaslin",
+          "value": 48.3,
+          "display": "+48 pts",
+          "detail": "15/11/2026 - Critérium Provincial Seniors Qualifications"
+        },
+        {
+          "license": "174274",
+          "name": "Alexandre Jarbinet",
+          "value": 41.2,
+          "display": "+41 pts",
+          "detail": "14/11/2026 - LgH08/366 - Wolves Xhendelesse"
+        },
+        {
+          "license": "118648",
+          "name": "Olivier Destexhe",
+          "value": 41.0,
+          "display": "+41 pts",
+          "detail": "07/11/2026 - LgH07/125 - Chiroux"
+        },
+        {
+          "license": "156163",
+          "name": "Raphael Lucas",
+          "value": 38.0,
+          "display": "+38 pts",
+          "detail": "07/11/2026 - LgH07/165 - Chiroux"
+        }
+      ]
+    },
+    "winning_streak": {
+      "title": "Longest winning streak",
+      "rule": "Consecutive wins; match order within the same day is approximate.",
+      "top": [
+        {
+          "license": "118659",
+          "name": "Thomas Philippou",
+          "value": 11,
+          "display": "11 wins",
+          "detail": "26 W - 6 L"
+        },
+        {
+          "license": "118650",
+          "name": "Sebastien Lhoest",
+          "value": 7,
+          "display": "7 wins",
+          "detail": "9 W - 8 L"
+        },
+        {
+          "license": "122065",
+          "name": "Thomas Bastin",
+          "value": 6,
+          "display": "6 wins",
+          "detail": "7 W - 1 L"
+        },
+        {
+          "license": "174219",
+          "name": "Jérome Franck",
+          "value": 6,
+          "display": "6 wins",
+          "detail": "7 W - 1 L"
+        },
+        {
+          "license": "165789",
+          "name": "Jean-Pierre Lequet",
+          "value": 5,
+          "display": "5 wins",
+          "detail": "6 W - 2 L"
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "license": "100065",
+      "name": "Claude Bodart",
+      "ranking": null,
+      "base_points": 2041.16,
+      "current_points": 2052.76,
+      "matches": 3,
+      "wins": 3,
+      "losses": 0,
+      "win_ratio": 1.0,
+      "starting_points": 2044.76,
+      "points_taken": 8.0,
+      "match_points_delta": 8.0,
+      "progression_percent": 0.6,
+      "best_performance": {
+        "points_gained": 4.0,
+        "score": "3-0",
+        "opponent": "Martial Cochu",
+        "opponent_ranking": "B4",
+        "opponent_points": 1861.64,
+        "date": "2026-11-28"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1861.64,
+        "score": "3-0",
+        "opponent": "Martial Cochu",
+        "opponent_ranking": "B4",
+        "points_gained": 4.0,
+        "date": "2026-11-28"
+      },
+      "best_match_day": {
+        "points_gained": 8.0,
+        "date": "2026-11-28",
+        "location": "NH09/054 - Forbot Dinant"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-28",
+          "location": "NH09/054 - Forbot Dinant",
+          "points_gained": 8.0,
+          "matches": 3
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": 8.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 11.6,
+      "season_start_points": 2041.16,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "118648",
+      "name": "Olivier Destexhe",
+      "ranking": null,
+      "base_points": 1424.32,
+      "current_points": 1449.32,
+      "matches": 4,
+      "wins": 4,
+      "losses": 0,
+      "win_ratio": 1.0,
+      "starting_points": 1408.32,
+      "points_taken": 41.0,
+      "match_points_delta": 41.0,
+      "progression_percent": 1.8,
+      "best_performance": {
+        "points_gained": 16.0,
+        "score": "3-0",
+        "opponent": "Jean-Pierre Joiris",
+        "opponent_ranking": "C2",
+        "opponent_points": 1494.34,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1494.34,
+        "score": "3-0",
+        "opponent": "Jean-Pierre Joiris",
+        "opponent_ranking": "C2",
+        "points_gained": 16.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 41.0,
+        "date": "2026-11-07",
+        "location": "LgH07/125 - Chiroux"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/125 - Chiroux",
+          "points_gained": 41.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": 41.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 25.0,
+      "season_start_points": 1424.32,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "156163",
+      "name": "Raphael Lucas",
+      "ranking": null,
+      "base_points": 1235.49,
+      "current_points": 1273.49,
+      "matches": 4,
+      "wins": 4,
+      "losses": 0,
+      "win_ratio": 1.0,
+      "starting_points": 1235.49,
+      "points_taken": 38.0,
+      "match_points_delta": 38.0,
+      "progression_percent": 3.1,
+      "best_performance": {
+        "points_gained": 12.0,
+        "score": "3-1",
+        "opponent": "Julien Querelle",
+        "opponent_ranking": "C4",
+        "opponent_points": 1269.56,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1269.56,
+        "score": "3-1",
+        "opponent": "Julien Querelle",
+        "opponent_ranking": "C4",
+        "points_gained": 12.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 38.0,
+        "date": "2026-11-07",
+        "location": "LgH07/165 - Chiroux"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/165 - Chiroux",
+          "points_gained": 38.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": 38.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 38.0,
+      "season_start_points": 1235.49,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "122065",
+      "name": "Thomas Bastin",
+      "ranking": null,
+      "base_points": 2246.54,
+      "current_points": 2278.54,
+      "matches": 8,
+      "wins": 7,
+      "losses": 1,
+      "win_ratio": 0.875,
+      "starting_points": 2281.54,
+      "points_taken": -3.0,
+      "match_points_delta": -3.0,
+      "progression_percent": 1.4,
+      "best_performance": {
+        "points_gained": 7.0,
+        "score": "3-0",
+        "opponent": "Guillaume Lambreth",
+        "opponent_ranking": "B2",
+        "opponent_points": 2229.69,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 2229.69,
+        "score": "3-0",
+        "opponent": "Guillaume Lambreth",
+        "opponent_ranking": "B2",
+        "points_gained": 7.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 10.0,
+        "date": "2026-11-14",
+        "location": "NH08/056 - Lauwe"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "NH07/055 - Merelbeke",
+          "points_gained": -13.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "NH08/056 - Lauwe",
+          "points_gained": 10.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 6,
+      "snapshot_points_delta": -3.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 32.0,
+      "season_start_points": 2246.54,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "174219",
+      "name": "Jérome Franck",
+      "ranking": null,
+      "base_points": 110.67,
+      "current_points": 212.27,
+      "matches": 8,
+      "wins": 7,
+      "losses": 1,
+      "win_ratio": 0.875,
+      "starting_points": 165.265,
+      "points_taken": 47.0,
+      "match_points_delta": 47.0,
+      "progression_percent": 91.8,
+      "best_performance": {
+        "points_gained": 16.0,
+        "score": "3-1",
+        "opponent": "Achille De Marneffe",
+        "opponent_ranking": "E6",
+        "opponent_points": 240.879,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 240.879,
+        "score": "3-1",
+        "opponent": "Achille De Marneffe",
+        "opponent_ranking": "E6",
+        "points_gained": 16.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 26.0,
+        "date": "2026-11-07",
+        "location": "LgH07/355 - Borlez"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/355 - Borlez",
+          "points_gained": 26.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/374 - Angleur",
+          "points_gained": 21.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 6,
+      "snapshot_points_delta": 47.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 101.6,
+      "season_start_points": 110.67,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "118659",
+      "name": "Thomas Philippou",
+      "ranking": "E4",
+      "base_points": 380.0,
+      "current_points": 773.82,
+      "matches": 32,
+      "wins": 26,
+      "losses": 6,
+      "win_ratio": 0.812,
+      "starting_points": null,
+      "points_taken": null,
+      "match_points_delta": null,
+      "progression_percent": 103.6,
+      "best_performance": null,
+      "best_opponent_beaten": {
+        "opponent_points": 740.376,
+        "score": "3-1",
+        "opponent": "Pierre Leplat",
+        "opponent_ranking": "D6",
+        "points_gained": 10.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 11,
+      "snapshot_points_delta": null,
+      "points_delta_source": "manual_point_correction",
+      "points_reconciliation_delta": null,
+      "points_since_start": 393.82,
+      "season_start_points": 380.0,
+      "ranking_previous": "E4",
+      "ranking_trend": "unchanged",
+      "promotion_estimate": "unchanged",
+      "ranking_source": "manual_point_correction",
+      "ranking_observed_on": "2026-07-01",
+      "aftt_recalculated_points": 734.2,
+      "aftt_recalculated_base_points": 730.0,
+      "ranking_reset_on": "2026-12-15"
+    },
+    {
+      "license": "119341",
+      "name": "Olivier Duchene",
+      "ranking": null,
+      "base_points": 1605.19,
+      "current_points": 1647.39,
+      "matches": 4,
+      "wins": 3,
+      "losses": 1,
+      "win_ratio": 0.75,
+      "starting_points": 1640.99,
+      "points_taken": 6.4,
+      "match_points_delta": 6.4,
+      "progression_percent": 2.6,
+      "best_performance": {
+        "points_gained": 9.0,
+        "score": "3-2",
+        "opponent": "Philippe Bours",
+        "opponent_ranking": "C0",
+        "opponent_points": 1619.02,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1619.02,
+        "score": "3-2",
+        "opponent": "Philippe Bours",
+        "opponent_ranking": "C0",
+        "points_gained": 9.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 6.4,
+        "date": "2026-11-14",
+        "location": "LgH08/116 - Tiege"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/116 - Tiege",
+          "points_gained": 6.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": 6.4,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 42.2,
+      "season_start_points": 1605.19,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "165789",
+      "name": "Jean-Pierre Lequet",
+      "ranking": null,
+      "base_points": 1216.0,
+      "current_points": 1296.0,
+      "matches": 8,
+      "wins": 6,
+      "losses": 2,
+      "win_ratio": 0.75,
+      "starting_points": 1265.4,
+      "points_taken": 30.6,
+      "match_points_delta": 30.6,
+      "progression_percent": 6.6,
+      "best_performance": {
+        "points_gained": 20.0,
+        "score": "3-1",
+        "opponent": "Patrick Neman",
+        "opponent_ranking": "C2",
+        "opponent_points": 1422.71,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1422.71,
+        "score": "3-1",
+        "opponent": "Patrick Neman",
+        "opponent_ranking": "C2",
+        "points_gained": 20.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 27.6,
+        "date": "2026-11-07",
+        "location": "LgH07/125 - Chiroux"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/125 - Chiroux",
+          "points_gained": 27.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-13",
+          "location": "LgH08/236 - Jehay",
+          "points_gained": 3.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 5,
+      "snapshot_points_delta": 30.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 80.0,
+      "season_start_points": 1216.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "177527",
+      "name": "Noah Schmidt",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 145.8,
+      "matches": 8,
+      "wins": 6,
+      "losses": 2,
+      "win_ratio": 0.75,
+      "starting_points": 120.8,
+      "points_taken": 25.0,
+      "match_points_delta": 25.0,
+      "progression_percent": 53.5,
+      "best_performance": {
+        "points_gained": 8.0,
+        "score": "3-0",
+        "opponent": "Felix Vandenbulcke",
+        "opponent_ranking": "NC",
+        "opponent_points": 86.6,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 86.6,
+        "score": "3-0",
+        "opponent": "Felix Vandenbulcke",
+        "opponent_ranking": "NC",
+        "points_gained": 8.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 18.0,
+        "date": "2026-11-14",
+        "location": "LgH08/456 - R. Montegnee"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-08",
+          "location": "Masters TT Clavier",
+          "points_gained": 0.8,
+          "matches": 2
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/456 - R. Montegnee",
+          "points_gained": 18.0,
+          "matches": 3
+        },
+        {
+          "date": "2026-11-22",
+          "location": "Masters Beyne",
+          "points_gained": 6.2,
+          "matches": 3
+        }
+      ],
+      "winning_streak": 5,
+      "snapshot_points_delta": 25.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 50.8,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "174272",
+      "name": "Thomas Materne",
+      "ranking": null,
+      "base_points": 735.04,
+      "current_points": 664.04,
+      "matches": 16,
+      "wins": 11,
+      "losses": 5,
+      "win_ratio": 0.688,
+      "starting_points": 647.844,
+      "points_taken": 16.2,
+      "match_points_delta": 16.2,
+      "progression_percent": -9.7,
+      "best_performance": {
+        "points_gained": 9.0,
+        "score": "3-0",
+        "opponent": "Thierry Matagne",
+        "opponent_ranking": "E0",
+        "opponent_points": 625.981,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 625.981,
+        "score": "3-0",
+        "opponent": "Thierry Matagne",
+        "opponent_ranking": "E0",
+        "points_gained": 9.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 9.0,
+        "date": "2026-11-07",
+        "location": "LgH07/355 - Borlez"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/355 - Borlez",
+          "points_gained": 9.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-11",
+          "location": "Masters CTT Tiège",
+          "points_gained": 3.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/356 - Waremme",
+          "points_gained": -3.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/294 - Orp",
+          "points_gained": 8.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 5,
+      "snapshot_points_delta": 16.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -71.0,
+      "season_start_points": 735.04,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "154342",
+      "name": "Mathis Brixhe",
+      "ranking": null,
+      "base_points": 1121.53,
+      "current_points": 1246.93,
+      "matches": 12,
+      "wins": 8,
+      "losses": 4,
+      "win_ratio": 0.667,
+      "starting_points": 1172.93,
+      "points_taken": 74.0,
+      "match_points_delta": 74.0,
+      "progression_percent": 11.2,
+      "best_performance": {
+        "points_gained": 20.0,
+        "score": "3-1",
+        "opponent": "Olivier Jeuris",
+        "opponent_ranking": "C6",
+        "opponent_points": 1344.42,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1344.42,
+        "score": "3-1",
+        "opponent": "Olivier Jeuris",
+        "opponent_ranking": "C6",
+        "points_gained": 20.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 35.0,
+        "date": "2026-11-14",
+        "location": "LgH08/166 - Waremme"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/165 - Chiroux",
+          "points_gained": 10.4,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/166 - Waremme",
+          "points_gained": 35.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/164 - Astrid",
+          "points_gained": 28.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": 74.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 125.4,
+      "season_start_points": 1121.53,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "169966",
+      "name": "Vincent Raths",
+      "ranking": null,
+      "base_points": 646.83,
+      "current_points": 655.23,
+      "matches": 12,
+      "wins": 8,
+      "losses": 4,
+      "win_ratio": 0.667,
+      "starting_points": 648.826,
+      "points_taken": 6.4,
+      "match_points_delta": 6.4,
+      "progression_percent": 1.3,
+      "best_performance": {
+        "points_gained": 18.0,
+        "score": "3-1",
+        "opponent": "Raphael Gierkens",
+        "opponent_ranking": "D6",
+        "opponent_points": 796.801,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 796.801,
+        "score": "3-1",
+        "opponent": "Raphael Gierkens",
+        "opponent_ranking": "D6",
+        "points_gained": 18.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 30.8,
+        "date": "2026-11-14",
+        "location": "LgH08/296 - Vise"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/355 - Borlez",
+          "points_gained": -8.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/296 - Vise",
+          "points_gained": 30.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/294 - Orp",
+          "points_gained": -16.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 5,
+      "snapshot_points_delta": 6.4,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 8.4,
+      "season_start_points": 646.83,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "175685",
+      "name": "Alexis Conti",
+      "ranking": null,
+      "base_points": 64.83,
+      "current_points": 87.43,
+      "matches": 3,
+      "wins": 2,
+      "losses": 1,
+      "win_ratio": 0.667,
+      "starting_points": 71.428,
+      "points_taken": 16.0,
+      "match_points_delta": 16.0,
+      "progression_percent": 34.9,
+      "best_performance": {
+        "points_gained": 16.0,
+        "score": "3-1",
+        "opponent": "Musa Ayar",
+        "opponent_ranking": "NC",
+        "opponent_points": 165.35,
+        "date": "2026-11-28"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 165.35,
+        "score": "3-1",
+        "opponent": "Musa Ayar",
+        "opponent_ranking": "NC",
+        "points_gained": 16.0,
+        "date": "2026-11-28"
+      },
+      "best_match_day": {
+        "points_gained": 16.0,
+        "date": "2026-11-28",
+        "location": "LgH09/454 - Astrid"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/454 - Astrid",
+          "points_gained": 16.0,
+          "matches": 3
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": 16.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 22.6,
+      "season_start_points": 64.83,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "177128",
+      "name": "Noah Chaffette",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 123.2,
+      "matches": 6,
+      "wins": 4,
+      "losses": 2,
+      "win_ratio": 0.667,
+      "starting_points": 112.0,
+      "points_taken": 11.2,
+      "match_points_delta": 11.2,
+      "progression_percent": 29.7,
+      "best_performance": {
+        "points_gained": 14.0,
+        "score": "3-1",
+        "opponent": "Musa Ayar",
+        "opponent_ranking": "NC",
+        "opponent_points": 165.35,
+        "date": "2026-11-28"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 165.35,
+        "score": "3-1",
+        "opponent": "Musa Ayar",
+        "opponent_ranking": "NC",
+        "points_gained": 14.0,
+        "date": "2026-11-28"
+      },
+      "best_match_day": {
+        "points_gained": 9.8,
+        "date": "2026-11-28",
+        "location": "LgH09/454 - Astrid"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/456 - R. Montegnee",
+          "points_gained": 1.4,
+          "matches": 3
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/454 - Astrid",
+          "points_gained": 9.8,
+          "matches": 3
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": 11.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 28.2,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "119161",
+      "name": "Pierre De Jong",
+      "ranking": null,
+      "base_points": 1751.05,
+      "current_points": 1771.05,
+      "matches": 8,
+      "wins": 5,
+      "losses": 3,
+      "win_ratio": 0.625,
+      "starting_points": 1708.25,
+      "points_taken": 62.8,
+      "match_points_delta": 62.8,
+      "progression_percent": 1.1,
+      "best_performance": {
+        "points_gained": 20.0,
+        "score": "3-2",
+        "opponent": "Antoine Damhaut",
+        "opponent_ranking": "B6",
+        "opponent_points": 1872.4,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1872.4,
+        "score": "3-2",
+        "opponent": "Antoine Damhaut",
+        "opponent_ranking": "B6",
+        "points_gained": 20.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 35.6,
+        "date": "2026-11-07",
+        "location": "RH07/025 - Donald"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "RH07/025 - Donald",
+          "points_gained": 35.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "RH09/024 - Gembloux",
+          "points_gained": 27.2,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": 62.8,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 20.0,
+      "season_start_points": 1751.05,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "138781",
+      "name": "Loïc Chaslin",
+      "ranking": null,
+      "base_points": 1420.0,
+      "current_points": 1468.3,
+      "matches": 8,
+      "wins": 5,
+      "losses": 3,
+      "win_ratio": 0.625,
+      "starting_points": 1420.0,
+      "points_taken": 48.3,
+      "match_points_delta": 48.3,
+      "progression_percent": 3.4,
+      "best_performance": {
+        "points_gained": 24.0,
+        "score": "3-1",
+        "opponent": "Romain Francois",
+        "opponent_ranking": "C2",
+        "opponent_points": 1503.28,
+        "date": "2026-11-15"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1503.28,
+        "score": "3-1",
+        "opponent": "Romain Francois",
+        "opponent_ranking": "C2",
+        "points_gained": 24.0,
+        "date": "2026-11-15"
+      },
+      "best_match_day": {
+        "points_gained": 48.3,
+        "date": "2026-11-15",
+        "location": "Critérium Provincial Seniors Qualifications"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-15",
+          "location": "Critérium Provincial Seniors Qualifications",
+          "points_gained": 48.3,
+          "matches": 8
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": 48.3,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 48.3,
+      "season_start_points": 1420.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "172462",
+      "name": "Fabian Delvaux",
+      "ranking": null,
+      "base_points": 1064.09,
+      "current_points": 1076.69,
+      "matches": 8,
+      "wins": 5,
+      "losses": 3,
+      "win_ratio": 0.625,
+      "starting_points": 1083.29,
+      "points_taken": -6.6,
+      "match_points_delta": -6.6,
+      "progression_percent": 1.2,
+      "best_performance": {
+        "points_gained": 9.0,
+        "score": "3-2",
+        "opponent": "Marc Lejeune",
+        "opponent_ranking": "D0",
+        "opponent_points": 1065.13,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1065.13,
+        "score": "3-2",
+        "opponent": "Marc Lejeune",
+        "opponent_ranking": "D0",
+        "points_gained": 9.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 0.0,
+        "date": "2026-11-07",
+        "location": "LgH07/235 - Donald"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/235 - Donald",
+          "points_gained": 0.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-13",
+          "location": "LgH08/236 - Jehay",
+          "points_gained": -6.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": -6.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 12.6,
+      "season_start_points": 1064.09,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "124756",
+      "name": "Nicolas Koopmansch",
+      "ranking": null,
+      "base_points": 1884.55,
+      "current_points": 1871.35,
+      "matches": 12,
+      "wins": 7,
+      "losses": 5,
+      "win_ratio": 0.583,
+      "starting_points": 1859.75,
+      "points_taken": 11.6,
+      "match_points_delta": 11.6,
+      "progression_percent": -0.7,
+      "best_performance": {
+        "points_gained": 8.0,
+        "score": "3-0",
+        "opponent": "Robin Jehay",
+        "opponent_ranking": "B4",
+        "opponent_points": 1830.97,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1830.97,
+        "score": "3-0",
+        "opponent": "Robin Jehay",
+        "opponent_ranking": "B4",
+        "points_gained": 8.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 21.0,
+        "date": "2026-11-28",
+        "location": "RH09/024 - Gembloux"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "RH07/025 - Donald",
+          "points_gained": -5.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "RH08/026 - Bouillon",
+          "points_gained": -3.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "RH09/024 - Gembloux",
+          "points_gained": 21.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 5,
+      "snapshot_points_delta": 11.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -13.2,
+      "season_start_points": 1884.55,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "139834",
+      "name": "Louis Chiaradia",
+      "ranking": null,
+      "base_points": 1903.36,
+      "current_points": 1984.76,
+      "matches": 7,
+      "wins": 4,
+      "losses": 3,
+      "win_ratio": 0.571,
+      "starting_points": 1976.96,
+      "points_taken": 7.8,
+      "match_points_delta": 7.8,
+      "progression_percent": 4.3,
+      "best_performance": {
+        "points_gained": 28.0,
+        "score": "3-1",
+        "opponent": "Guillaume Lambreth",
+        "opponent_ranking": "B2",
+        "opponent_points": 2229.69,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 2229.69,
+        "score": "3-1",
+        "opponent": "Guillaume Lambreth",
+        "opponent_ranking": "B2",
+        "points_gained": 28.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 16.8,
+        "date": "2026-11-14",
+        "location": "NH08/056 - Lauwe"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "NH08/056 - Lauwe",
+          "points_gained": 16.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "NH09/054 - Forbot Dinant",
+          "points_gained": -9.0,
+          "matches": 3
+        }
+      ],
+      "winning_streak": 1,
+      "snapshot_points_delta": 7.8,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 81.4,
+      "season_start_points": 1903.36,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "164903",
+      "name": "Vincent Lefevre",
+      "ranking": null,
+      "base_points": 1539.48,
+      "current_points": 1543.87,
+      "matches": 31,
+      "wins": 17,
+      "losses": 14,
+      "win_ratio": 0.548,
+      "starting_points": 1644.87,
+      "points_taken": -101.0,
+      "match_points_delta": -101.0,
+      "progression_percent": 0.3,
+      "best_performance": {
+        "points_gained": 5.0,
+        "score": "3-2",
+        "opponent": "Adrien Lonneux",
+        "opponent_ranking": "C2",
+        "opponent_points": 1539.19,
+        "date": "2026-11-11"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1539.19,
+        "score": "3-2",
+        "opponent": "Adrien Lonneux",
+        "opponent_ranking": "C2",
+        "points_gained": 5.0,
+        "date": "2026-11-11"
+      },
+      "best_match_day": {
+        "points_gained": -5.7,
+        "date": "2026-11-15",
+        "location": "Critérium Provincial Seniors Qualifications"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-11",
+          "location": "Masters CTT Tiège",
+          "points_gained": -10.8,
+          "matches": 7
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/116 - Tiege",
+          "points_gained": -13.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-15",
+          "location": "Critérium Provincial Seniors Qualifications",
+          "points_gained": -5.7,
+          "matches": 6
+        },
+        {
+          "date": "2026-11-22",
+          "location": "Masters Beyne",
+          "points_gained": -20.2,
+          "matches": 5
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/124 - Ferrieres",
+          "points_gained": -8.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-29",
+          "location": "Critérium Provincial Seniors - Finales",
+          "points_gained": -42.3,
+          "matches": 5
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": -101.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 4.4,
+      "season_start_points": 1539.48,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "177360",
+      "name": "Maxime Bare",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 131.4,
+      "matches": 11,
+      "wins": 6,
+      "losses": 5,
+      "win_ratio": 0.545,
+      "starting_points": 136.2,
+      "points_taken": -4.8,
+      "match_points_delta": -4.8,
+      "progression_percent": 38.3,
+      "best_performance": {
+        "points_gained": 9.0,
+        "score": "3-1",
+        "opponent": "Léopold Maillien",
+        "opponent_ranking": "NC",
+        "opponent_points": 112.8,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 112.8,
+        "score": "3-1",
+        "opponent": "Léopold Maillien",
+        "opponent_ranking": "NC",
+        "points_gained": 9.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 1.2,
+        "date": "2026-11-07",
+        "location": "LgH07/455 - Templiers"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/455 - Templiers",
+          "points_gained": 1.2,
+          "matches": 3
+        },
+        {
+          "date": "2026-11-08",
+          "location": "Masters TT Clavier",
+          "points_gained": 0.2,
+          "matches": 2
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/456 - R. Montegnee",
+          "points_gained": 0.4,
+          "matches": 3
+        },
+        {
+          "date": "2026-11-22",
+          "location": "Masters Beyne",
+          "points_gained": -6.6,
+          "matches": 3
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": -4.8,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 36.4,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "118650",
+      "name": "Sebastien Lhoest",
+      "ranking": null,
+      "base_points": 1180.01,
+      "current_points": 1081.21,
+      "matches": 17,
+      "wins": 9,
+      "losses": 8,
+      "win_ratio": 0.529,
+      "starting_points": 1122.41,
+      "points_taken": -41.2,
+      "match_points_delta": -41.2,
+      "progression_percent": -8.4,
+      "best_performance": {
+        "points_gained": 15.0,
+        "score": "3-2",
+        "opponent": "Giuseppe Pellitteri",
+        "opponent_ranking": "C6",
+        "opponent_points": 1138.57,
+        "date": "2026-11-08"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1138.57,
+        "score": "3-2",
+        "opponent": "Giuseppe Pellitteri",
+        "opponent_ranking": "C6",
+        "points_gained": 15.0,
+        "date": "2026-11-08"
+      },
+      "best_match_day": {
+        "points_gained": 8.0,
+        "date": "2026-11-13",
+        "location": "LgH08/236 - Jehay"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/235 - Donald",
+          "points_gained": -24.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-08",
+          "location": "Tournoi francophone vétérans",
+          "points_gained": -6.6,
+          "matches": 5
+        },
+        {
+          "date": "2026-11-13",
+          "location": "LgH08/236 - Jehay",
+          "points_gained": 8.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/234 - Astrid",
+          "points_gained": -18.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 7,
+      "snapshot_points_delta": -41.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -98.8,
+      "season_start_points": 1180.01,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "176710",
+      "name": "Frederick Dessy",
+      "ranking": null,
+      "base_points": 313.95,
+      "current_points": 339.75,
+      "matches": 17,
+      "wins": 9,
+      "losses": 8,
+      "win_ratio": 0.529,
+      "starting_points": 322.147,
+      "points_taken": 17.6,
+      "match_points_delta": 17.6,
+      "progression_percent": 8.2,
+      "best_performance": {
+        "points_gained": 8.0,
+        "score": "3-2",
+        "opponent": "Alexandre Herpin",
+        "opponent_ranking": "E6",
+        "opponent_points": 278.0,
+        "date": "2026-11-08"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 278.0,
+        "score": "3-2",
+        "opponent": "Alexandre Herpin",
+        "opponent_ranking": "E6",
+        "points_gained": 8.0,
+        "date": "2026-11-08"
+      },
+      "best_match_day": {
+        "points_gained": 18.0,
+        "date": "2026-11-14",
+        "location": "LgH08/346 - Tinlot"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/365 - Templiers",
+          "points_gained": 8.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-08",
+          "location": "Masters TT Clavier",
+          "points_gained": -2.0,
+          "matches": 5
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/346 - Tinlot",
+          "points_gained": 18.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/344 - Cercle",
+          "points_gained": -6.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": 17.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 25.8,
+      "season_start_points": 313.95,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "177356",
+      "name": "Bernard Bare",
+      "ranking": null,
+      "base_points": 782.5,
+      "current_points": 777.9,
+      "matches": 17,
+      "wins": 9,
+      "losses": 8,
+      "win_ratio": 0.529,
+      "starting_points": 734.9,
+      "points_taken": 43.0,
+      "match_points_delta": 43.0,
+      "progression_percent": -0.6,
+      "best_performance": {
+        "points_gained": 32.0,
+        "score": "3-2",
+        "opponent": "Louise Fagnoul",
+        "opponent_ranking": "D0",
+        "opponent_points": 1055.7,
+        "date": "2026-11-22"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1055.7,
+        "score": "3-2",
+        "opponent": "Louise Fagnoul",
+        "opponent_ranking": "D0",
+        "points_gained": 32.0,
+        "date": "2026-11-22"
+      },
+      "best_match_day": {
+        "points_gained": 62.8,
+        "date": "2026-11-22",
+        "location": "Masters Beyne"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/295 - Donald",
+          "points_gained": -24.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-22",
+          "location": "Masters Beyne",
+          "points_gained": 62.8,
+          "matches": 9
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/294 - Orp",
+          "points_gained": 5.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": 43.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -4.6,
+      "season_start_points": 782.5,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "118664",
+      "name": "Alain Simon",
+      "ranking": null,
+      "base_points": 1736.43,
+      "current_points": 1680.03,
+      "matches": 8,
+      "wins": 4,
+      "losses": 4,
+      "win_ratio": 0.5,
+      "starting_points": 1688.23,
+      "points_taken": -8.2,
+      "match_points_delta": -8.2,
+      "progression_percent": -3.2,
+      "best_performance": {
+        "points_gained": 8.0,
+        "score": "3-0",
+        "opponent": "Hugo Collard",
+        "opponent_ranking": "B6",
+        "opponent_points": 1658.88,
+        "date": "2026-11-28"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1658.88,
+        "score": "3-0",
+        "opponent": "Hugo Collard",
+        "opponent_ranking": "B6",
+        "points_gained": 8.0,
+        "date": "2026-11-28"
+      },
+      "best_match_day": {
+        "points_gained": -0.2,
+        "date": "2026-11-14",
+        "location": "LgH08/116 - Tiege"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/116 - Tiege",
+          "points_gained": -0.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "RH09/024 - Gembloux",
+          "points_gained": -8.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": -8.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -56.4,
+      "season_start_points": 1736.43,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "119700",
+      "name": "Pierre Brixhe",
+      "ranking": null,
+      "base_points": 934.74,
+      "current_points": 916.14,
+      "matches": 8,
+      "wins": 4,
+      "losses": 4,
+      "win_ratio": 0.5,
+      "starting_points": 942.743,
+      "points_taken": -26.6,
+      "match_points_delta": -26.6,
+      "progression_percent": -2.0,
+      "best_performance": {
+        "points_gained": 5.0,
+        "score": "3-0",
+        "opponent": "Raphael Gierkens",
+        "opponent_ranking": "D6",
+        "opponent_points": 796.801,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 796.801,
+        "score": "3-0",
+        "opponent": "Raphael Gierkens",
+        "opponent_ranking": "D6",
+        "points_gained": 5.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": -9.6,
+        "date": "2026-11-14",
+        "location": "LgH08/296 - Vise"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/296 - Vise",
+          "points_gained": -9.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/234 - Astrid",
+          "points_gained": -17.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": -26.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -18.6,
+      "season_start_points": 934.74,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "120606",
+      "name": "Joseph Salon",
+      "ranking": null,
+      "base_points": 256.05,
+      "current_points": 271.05,
+      "matches": 4,
+      "wins": 2,
+      "losses": 2,
+      "win_ratio": 0.5,
+      "starting_points": 273.853,
+      "points_taken": -2.8,
+      "match_points_delta": -2.8,
+      "progression_percent": 5.9,
+      "best_performance": {
+        "points_gained": 12.0,
+        "score": "3-2",
+        "opponent": "Simon Ovidio",
+        "opponent_ranking": "E4",
+        "opponent_points": 315.976,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 315.976,
+        "score": "3-2",
+        "opponent": "Simon Ovidio",
+        "opponent_ranking": "E4",
+        "points_gained": 12.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": -2.8,
+        "date": "2026-11-07",
+        "location": "LgH07/365 - Templiers"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/365 - Templiers",
+          "points_gained": -2.8,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": -2.8,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 15.0,
+      "season_start_points": 256.05,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "141222",
+      "name": "Bruno Franzoi",
+      "ranking": null,
+      "base_points": 1921.58,
+      "current_points": 1932.38,
+      "matches": 8,
+      "wins": 4,
+      "losses": 4,
+      "win_ratio": 0.5,
+      "starting_points": 1942.58,
+      "points_taken": -10.2,
+      "match_points_delta": -10.2,
+      "progression_percent": 0.6,
+      "best_performance": {
+        "points_gained": 9.0,
+        "score": "3-1",
+        "opponent": "Alex Stiévenart",
+        "opponent_ranking": "B4",
+        "opponent_points": 1935.07,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1935.07,
+        "score": "3-1",
+        "opponent": "Alex Stiévenart",
+        "opponent_ranking": "B4",
+        "points_gained": 9.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 2.4,
+        "date": "2026-11-14",
+        "location": "RH08/026 - Bouillon"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "NH07/055 - Merelbeke",
+          "points_gained": -12.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "RH08/026 - Bouillon",
+          "points_gained": 2.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": -10.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 10.8,
+      "season_start_points": 1921.58,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "165091",
+      "name": "Julien Milone",
+      "ranking": null,
+      "base_points": 510.0,
+      "current_points": 552.2,
+      "matches": 8,
+      "wins": 4,
+      "losses": 4,
+      "win_ratio": 0.5,
+      "starting_points": 513.0,
+      "points_taken": 39.2,
+      "match_points_delta": 39.2,
+      "progression_percent": 8.3,
+      "best_performance": {
+        "points_gained": 20.0,
+        "score": "3-2",
+        "opponent": "Loic Malherbe",
+        "opponent_ranking": "D6",
+        "opponent_points": 708.771,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 708.771,
+        "score": "3-2",
+        "opponent": "Loic Malherbe",
+        "opponent_ranking": "D6",
+        "points_gained": 20.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 36.8,
+        "date": "2026-11-07",
+        "location": "LgH07/345 - Borlez"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/345 - Borlez",
+          "points_gained": 36.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/356 - Waremme",
+          "points_gained": 2.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": 39.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 42.2,
+      "season_start_points": 510.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "171385",
+      "name": "Anthony Sparacino",
+      "ranking": null,
+      "base_points": 1565.23,
+      "current_points": 1523.03,
+      "matches": 4,
+      "wins": 2,
+      "losses": 2,
+      "win_ratio": 0.5,
+      "starting_points": 1520.43,
+      "points_taken": 2.6,
+      "match_points_delta": 2.6,
+      "progression_percent": -2.7,
+      "best_performance": {
+        "points_gained": 7.0,
+        "score": "3-2",
+        "opponent": "Cyril Dohogne",
+        "opponent_ranking": "C2",
+        "opponent_points": 1447.39,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1447.39,
+        "score": "3-2",
+        "opponent": "Cyril Dohogne",
+        "opponent_ranking": "C2",
+        "points_gained": 7.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 2.6,
+        "date": "2026-11-14",
+        "location": "LgH08/116 - Tiege"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/116 - Tiege",
+          "points_gained": 2.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": 2.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -42.2,
+      "season_start_points": 1565.23,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "172416",
+      "name": "Yannis Delvaux",
+      "ranking": null,
+      "base_points": 322.89,
+      "current_points": 447.09,
+      "matches": 8,
+      "wins": 4,
+      "losses": 4,
+      "win_ratio": 0.5,
+      "starting_points": 455.886,
+      "points_taken": -8.8,
+      "match_points_delta": -8.8,
+      "progression_percent": 38.5,
+      "best_performance": {
+        "points_gained": 12.0,
+        "score": "3-2",
+        "opponent": "Ronny Galic",
+        "opponent_ranking": "E2",
+        "opponent_points": 481.38,
+        "date": "2026-11-28"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 481.38,
+        "score": "3-2",
+        "opponent": "Ronny Galic",
+        "opponent_ranking": "E2",
+        "points_gained": 12.0,
+        "date": "2026-11-28"
+      },
+      "best_match_day": {
+        "points_gained": 6.4,
+        "date": "2026-11-28",
+        "location": "LgH09/344 - Cercle"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/346 - Tinlot",
+          "points_gained": -15.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/344 - Cercle",
+          "points_gained": 6.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": -8.8,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 124.2,
+      "season_start_points": 322.89,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "172573",
+      "name": "Stephane Berger",
+      "ranking": null,
+      "base_points": 1310.92,
+      "current_points": 1306.32,
+      "matches": 4,
+      "wins": 2,
+      "losses": 2,
+      "win_ratio": 0.5,
+      "starting_points": 1318.92,
+      "points_taken": -12.6,
+      "match_points_delta": -12.6,
+      "progression_percent": -0.4,
+      "best_performance": {
+        "points_gained": 8.0,
+        "score": "3-2",
+        "opponent": "Jason Dardenne",
+        "opponent_ranking": "D0",
+        "opponent_points": 1281.6,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1281.6,
+        "score": "3-2",
+        "opponent": "Jason Dardenne",
+        "opponent_ranking": "D0",
+        "points_gained": 8.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": -12.6,
+        "date": "2026-11-14",
+        "location": "LgH08/166 - Waremme"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/166 - Waremme",
+          "points_gained": -12.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 1,
+      "snapshot_points_delta": -12.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -4.6,
+      "season_start_points": 1310.92,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "173411",
+      "name": "Manoel Gerard",
+      "ranking": null,
+      "base_points": 237.1,
+      "current_points": 288.7,
+      "matches": 8,
+      "wins": 4,
+      "losses": 4,
+      "win_ratio": 0.5,
+      "starting_points": 262.701,
+      "points_taken": 26.0,
+      "match_points_delta": 26.0,
+      "progression_percent": 21.8,
+      "best_performance": {
+        "points_gained": 9.0,
+        "score": "3-1",
+        "opponent": "Christophe Broquelaire",
+        "opponent_ranking": "E6",
+        "opponent_points": 245.152,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 245.152,
+        "score": "3-1",
+        "opponent": "Christophe Broquelaire",
+        "opponent_ranking": "E6",
+        "points_gained": 9.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 26.0,
+        "date": "2026-11-14",
+        "location": "LgH08/346 - Tinlot"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/345 - Borlez",
+          "points_gained": 0.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/346 - Tinlot",
+          "points_gained": 26.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": 26.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 51.6,
+      "season_start_points": 237.1,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "173795",
+      "name": "Sarah Delvaux",
+      "ranking": null,
+      "base_points": 103.55,
+      "current_points": 209.55,
+      "matches": 8,
+      "wins": 4,
+      "losses": 4,
+      "win_ratio": 0.5,
+      "starting_points": 211.75,
+      "points_taken": -2.2,
+      "match_points_delta": -2.2,
+      "progression_percent": 102.4,
+      "best_performance": {
+        "points_gained": 5.0,
+        "score": "3-0",
+        "opponent": "Mireille Dumoulin",
+        "opponent_ranking": "E6",
+        "opponent_points": 87.15,
+        "date": "2026-11-28"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 87.15,
+        "score": "3-0",
+        "opponent": "Mireille Dumoulin",
+        "opponent_ranking": "E6",
+        "points_gained": 5.0,
+        "date": "2026-11-28"
+      },
+      "best_match_day": {
+        "points_gained": 17.0,
+        "date": "2026-11-28",
+        "location": "LgH09/374 - Angleur"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/376 - R. Montegnee",
+          "points_gained": -19.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/374 - Angleur",
+          "points_gained": 17.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": -2.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 106.0,
+      "season_start_points": 103.55,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "174274",
+      "name": "Alexandre Jarbinet",
+      "ranking": null,
+      "base_points": 259.27,
+      "current_points": 454.27,
+      "matches": 12,
+      "wins": 6,
+      "losses": 6,
+      "win_ratio": 0.5,
+      "starting_points": 393.474,
+      "points_taken": 60.8,
+      "match_points_delta": 60.8,
+      "progression_percent": 75.2,
+      "best_performance": {
+        "points_gained": 20.0,
+        "score": "3-2",
+        "opponent": "François Autmans",
+        "opponent_ranking": "E0",
+        "opponent_points": 566.965,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 566.965,
+        "score": "3-2",
+        "opponent": "François Autmans",
+        "opponent_ranking": "E0",
+        "points_gained": 20.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 41.2,
+        "date": "2026-11-14",
+        "location": "LgH08/366 - Wolves Xhendelesse"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/345 - Borlez",
+          "points_gained": -2.4,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/366 - Wolves Xhendelesse",
+          "points_gained": 41.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/354 - Orp",
+          "points_gained": 22.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 5,
+      "snapshot_points_delta": 60.8,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 195.0,
+      "season_start_points": 259.27,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "175736",
+      "name": "Antoine Stephany",
+      "ranking": null,
+      "base_points": 588.62,
+      "current_points": 773.82,
+      "matches": 8,
+      "wins": 4,
+      "losses": 4,
+      "win_ratio": 0.5,
+      "starting_points": 811.02,
+      "points_taken": -37.2,
+      "match_points_delta": -37.2,
+      "progression_percent": 31.5,
+      "best_performance": {
+        "points_gained": 16.0,
+        "score": "3-2",
+        "opponent": "Eliot Van De Walle",
+        "opponent_ranking": "D4",
+        "opponent_points": 895.05,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 895.05,
+        "score": "3-2",
+        "opponent": "Eliot Van De Walle",
+        "opponent_ranking": "D4",
+        "points_gained": 16.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": -13.6,
+        "date": "2026-11-07",
+        "location": "LgH07/295 - Donald"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/295 - Donald",
+          "points_gained": -13.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/354 - Orp",
+          "points_gained": -23.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": -37.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 185.2,
+      "season_start_points": 588.62,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "175822",
+      "name": "Michel Bouillon",
+      "ranking": null,
+      "base_points": 117.31,
+      "current_points": 208.51,
+      "matches": 4,
+      "wins": 2,
+      "losses": 2,
+      "win_ratio": 0.5,
+      "starting_points": 182.506,
+      "points_taken": 26.0,
+      "match_points_delta": 26.0,
+      "progression_percent": 77.7,
+      "best_performance": {
+        "points_gained": 18.0,
+        "score": "3-2",
+        "opponent": "Adrien Debroux",
+        "opponent_ranking": "E4",
+        "opponent_points": 292.871,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 292.871,
+        "score": "3-2",
+        "opponent": "Adrien Debroux",
+        "opponent_ranking": "E4",
+        "points_gained": 18.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 26.0,
+        "date": "2026-11-14",
+        "location": "LgH08/376 - R. Montegnee"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/376 - R. Montegnee",
+          "points_gained": 26.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": 26.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 91.2,
+      "season_start_points": 117.31,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "174499",
+      "name": "Yannick Gerard",
+      "ranking": null,
+      "base_points": 56.08,
+      "current_points": 124.08,
+      "matches": 9,
+      "wins": 4,
+      "losses": 5,
+      "win_ratio": 0.444,
+      "starting_points": 110.479,
+      "points_taken": 13.6,
+      "match_points_delta": 13.6,
+      "progression_percent": 121.3,
+      "best_performance": {
+        "points_gained": 10.0,
+        "score": "3-2",
+        "opponent": "Anne Opitom",
+        "opponent_ranking": "E6",
+        "opponent_points": 124.3,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 124.3,
+        "score": "3-2",
+        "opponent": "Anne Opitom",
+        "opponent_ranking": "E6",
+        "points_gained": 10.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 8.0,
+        "date": "2026-11-14",
+        "location": "LgH08/346 - Tinlot"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/346 - Tinlot",
+          "points_gained": 8.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-22",
+          "location": "Masters Beyne",
+          "points_gained": 5.6,
+          "matches": 5
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": 13.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 68.0,
+      "season_start_points": 56.08,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "163825",
+      "name": "Maxime Wegimont",
+      "ranking": null,
+      "base_points": 258.07,
+      "current_points": 404.97,
+      "matches": 26,
+      "wins": 11,
+      "losses": 15,
+      "win_ratio": 0.423,
+      "starting_points": 325.068,
+      "points_taken": 79.9,
+      "match_points_delta": 79.9,
+      "progression_percent": 56.9,
+      "best_performance": {
+        "points_gained": 42.0,
+        "score": "3-1",
+        "opponent": "Nicolas Baeken",
+        "opponent_ranking": "E0",
+        "opponent_points": 580.129,
+        "date": "2026-11-15"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 580.129,
+        "score": "3-1",
+        "opponent": "Nicolas Baeken",
+        "opponent_ranking": "E0",
+        "points_gained": 42.0,
+        "date": "2026-11-15"
+      },
+      "best_match_day": {
+        "points_gained": 31.5,
+        "date": "2026-11-15",
+        "location": "Critérium Provincial Seniors Qualifications"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/365 - Templiers",
+          "points_gained": 25.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-08",
+          "location": "Masters TT Clavier",
+          "points_gained": 3.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/366 - Wolves Xhendelesse",
+          "points_gained": 30.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-15",
+          "location": "Critérium Provincial Seniors Qualifications",
+          "points_gained": 31.5,
+          "matches": 6
+        },
+        {
+          "date": "2026-11-22",
+          "location": "Masters Beyne",
+          "points_gained": -4.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/344 - Cercle",
+          "points_gained": -6.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 5,
+      "snapshot_points_delta": 79.9,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 146.9,
+      "season_start_points": 258.07,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "118535",
+      "name": "Gilles Back",
+      "ranking": null,
+      "base_points": 1371.78,
+      "current_points": 1439.98,
+      "matches": 12,
+      "wins": 5,
+      "losses": 7,
+      "win_ratio": 0.417,
+      "starting_points": 1459.38,
+      "points_taken": -19.4,
+      "match_points_delta": -19.4,
+      "progression_percent": 5.0,
+      "best_performance": {
+        "points_gained": 8.0,
+        "score": "3-0",
+        "opponent": "Patrick Neman",
+        "opponent_ranking": "C2",
+        "opponent_points": 1422.71,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1422.71,
+        "score": "3-0",
+        "opponent": "Patrick Neman",
+        "opponent_ranking": "C2",
+        "points_gained": 8.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 6.0,
+        "date": "2026-11-28",
+        "location": "LgH09/124 - Ferrieres"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/125 - Chiroux",
+          "points_gained": -4.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/126 - Burdinne",
+          "points_gained": -20.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/124 - Ferrieres",
+          "points_gained": 6.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": -19.4,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 68.2,
+      "season_start_points": 1371.78,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "171665",
+      "name": "Cedric Brixhe",
+      "ranking": null,
+      "base_points": 342.6,
+      "current_points": 360.6,
+      "matches": 12,
+      "wins": 5,
+      "losses": 7,
+      "win_ratio": 0.417,
+      "starting_points": 379.599,
+      "points_taken": -19.0,
+      "match_points_delta": -19.0,
+      "progression_percent": 5.3,
+      "best_performance": {
+        "points_gained": 7.0,
+        "score": "3-1",
+        "opponent": "Simon Ovidio",
+        "opponent_ranking": "E4",
+        "opponent_points": 315.976,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 315.976,
+        "score": "3-1",
+        "opponent": "Simon Ovidio",
+        "opponent_ranking": "E4",
+        "points_gained": 7.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 20.0,
+        "date": "2026-11-07",
+        "location": "LgH07/365 - Templiers"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/365 - Templiers",
+          "points_gained": 20.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/366 - Wolves Xhendelesse",
+          "points_gained": -16.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/294 - Orp",
+          "points_gained": -23.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": -19.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 18.0,
+      "season_start_points": 342.6,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "174894",
+      "name": "William Raths",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 46.92,
+      "matches": 12,
+      "wins": 5,
+      "losses": 7,
+      "win_ratio": 0.417,
+      "starting_points": 47.0,
+      "points_taken": -0.1,
+      "match_points_delta": -0.1,
+      "progression_percent": -50.6,
+      "best_performance": {
+        "points_gained": 9.0,
+        "score": "3-1",
+        "opponent": "Ediz Ilbay",
+        "opponent_ranking": "NC",
+        "opponent_points": 41.6,
+        "date": "2026-11-28"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 95.0,
+        "score": "3-2",
+        "opponent": "Timothe Gumez",
+        "opponent_ranking": "NC",
+        "points_gained": 4.2,
+        "date": "2026-11-21"
+      },
+      "best_match_day": {
+        "points_gained": 6.7,
+        "date": "2026-11-21",
+        "location": "Challenge Mini-Ping Liégeois 1"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/455 - Templiers",
+          "points_gained": -4.6,
+          "matches": 3
+        },
+        {
+          "date": "2026-11-21",
+          "location": "Challenge Mini-Ping Liégeois 1",
+          "points_gained": 6.7,
+          "matches": 6
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/454 - Astrid",
+          "points_gained": -2.2,
+          "matches": 3
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": -0.1,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -48.1,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "100517",
+      "name": "Pierre Herten",
+      "ranking": null,
+      "base_points": 1494.61,
+      "current_points": 1486.81,
+      "matches": 17,
+      "wins": 7,
+      "losses": 10,
+      "win_ratio": 0.412,
+      "starting_points": 1621.81,
+      "points_taken": -135.0,
+      "match_points_delta": -135.0,
+      "progression_percent": -0.5,
+      "best_performance": {
+        "points_gained": 15.0,
+        "score": "3-1",
+        "opponent": "Pierre Plassiard",
+        "opponent_ranking": "C0",
+        "opponent_points": 1631.35,
+        "date": "2026-11-08"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1631.35,
+        "score": "3-1",
+        "opponent": "Pierre Plassiard",
+        "opponent_ranking": "C0",
+        "points_gained": 15.0,
+        "date": "2026-11-08"
+      },
+      "best_match_day": {
+        "points_gained": -7.0,
+        "date": "2026-11-07",
+        "location": "LgH07/125 - Chiroux"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/125 - Chiroux",
+          "points_gained": -7.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-08",
+          "location": "Tournoi francophone vétérans",
+          "points_gained": -62.4,
+          "matches": 5
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/126 - Burdinne",
+          "points_gained": -25.4,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/124 - Ferrieres",
+          "points_gained": -40.2,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": -135.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -7.8,
+      "season_start_points": 1494.61,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "164554",
+      "name": "Cyril Desir",
+      "ranking": null,
+      "base_points": 85.16,
+      "current_points": 123.76,
+      "matches": 16,
+      "wins": 6,
+      "losses": 10,
+      "win_ratio": 0.375,
+      "starting_points": 69.558,
+      "points_taken": 54.2,
+      "match_points_delta": 54.2,
+      "progression_percent": 45.3,
+      "best_performance": {
+        "points_gained": 18.0,
+        "score": "3-0",
+        "opponent": "Martin Polson",
+        "opponent_ranking": "NC",
+        "opponent_points": 216.912,
+        "date": "2026-11-11"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 216.912,
+        "score": "3-0",
+        "opponent": "Martin Polson",
+        "opponent_ranking": "NC",
+        "points_gained": 18.0,
+        "date": "2026-11-11"
+      },
+      "best_match_day": {
+        "points_gained": 36.0,
+        "date": "2026-11-28",
+        "location": "LgH09/374 - Angleur"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-08",
+          "location": "Masters TT Clavier",
+          "points_gained": 6.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-11",
+          "location": "Masters CTT Tiège",
+          "points_gained": 18.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-22",
+          "location": "Masters Beyne",
+          "points_gained": -6.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/374 - Angleur",
+          "points_gained": 36.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": 54.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 38.6,
+      "season_start_points": 85.16,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "173412",
+      "name": "Lucas Koopmansch",
+      "ranking": null,
+      "base_points": 438.47,
+      "current_points": 465.67,
+      "matches": 20,
+      "wins": 7,
+      "losses": 13,
+      "win_ratio": 0.35,
+      "starting_points": 494.473,
+      "points_taken": -28.8,
+      "match_points_delta": -28.8,
+      "progression_percent": 6.2,
+      "best_performance": {
+        "points_gained": 6.0,
+        "score": "3-1",
+        "opponent": "Fabrice Comte",
+        "opponent_ranking": "E4",
+        "opponent_points": 413.147,
+        "date": "2026-11-28"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 413.147,
+        "score": "3-1",
+        "opponent": "Fabrice Comte",
+        "opponent_ranking": "E4",
+        "points_gained": 6.0,
+        "date": "2026-11-28"
+      },
+      "best_match_day": {
+        "points_gained": -2.0,
+        "date": "2026-11-07",
+        "location": "LgH07/355 - Borlez"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/355 - Borlez",
+          "points_gained": -2.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-08",
+          "location": "Masters TT Clavier",
+          "points_gained": -3.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-13",
+          "location": "LgH08/236 - Jehay",
+          "points_gained": -8.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-22",
+          "location": "Masters Beyne",
+          "points_gained": -3.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/354 - Orp",
+          "points_gained": -11.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": -28.8,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 27.2,
+      "season_start_points": 438.47,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "133442",
+      "name": "Gregory Weyn",
+      "ranking": null,
+      "base_points": 1849.5,
+      "current_points": 1827.3,
+      "matches": 12,
+      "wins": 4,
+      "losses": 8,
+      "win_ratio": 0.333,
+      "starting_points": 1884.5,
+      "points_taken": -57.2,
+      "match_points_delta": -57.2,
+      "progression_percent": -1.2,
+      "best_performance": {
+        "points_gained": 7.0,
+        "score": "3-1",
+        "opponent": "Robin Jehay",
+        "opponent_ranking": "B4",
+        "opponent_points": 1830.97,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1830.97,
+        "score": "3-1",
+        "opponent": "Robin Jehay",
+        "opponent_ranking": "B4",
+        "points_gained": 7.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": -8.2,
+        "date": "2026-11-07",
+        "location": "RH07/025 - Donald"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "RH07/025 - Donald",
+          "points_gained": -8.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "RH08/026 - Bouillon",
+          "points_gained": -27.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "RH09/024 - Gembloux",
+          "points_gained": -21.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": -57.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -22.2,
+      "season_start_points": 1849.5,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "146020",
+      "name": "Yannick Brixhe",
+      "ranking": null,
+      "base_points": 1173.04,
+      "current_points": 1178.64,
+      "matches": 12,
+      "wins": 4,
+      "losses": 8,
+      "win_ratio": 0.333,
+      "starting_points": 1193.04,
+      "points_taken": -14.4,
+      "match_points_delta": -14.4,
+      "progression_percent": 0.5,
+      "best_performance": {
+        "points_gained": 16.0,
+        "score": "3-1",
+        "opponent": "Julien Querelle",
+        "opponent_ranking": "C4",
+        "opponent_points": 1269.56,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1269.56,
+        "score": "3-1",
+        "opponent": "Julien Querelle",
+        "opponent_ranking": "C4",
+        "points_gained": 16.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 8.0,
+        "date": "2026-11-14",
+        "location": "LgH08/166 - Waremme"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/165 - Chiroux",
+          "points_gained": 8.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/166 - Waremme",
+          "points_gained": 8.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/164 - Astrid",
+          "points_gained": -30.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": -14.4,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 5.6,
+      "season_start_points": 1173.04,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "163699",
+      "name": "Robin Hauteclair",
+      "ranking": null,
+      "base_points": 563.95,
+      "current_points": 554.35,
+      "matches": 9,
+      "wins": 3,
+      "losses": 6,
+      "win_ratio": 0.333,
+      "starting_points": 562.548,
+      "points_taken": -8.2,
+      "match_points_delta": -8.2,
+      "progression_percent": -1.7,
+      "best_performance": {
+        "points_gained": 6.0,
+        "score": "3-2",
+        "opponent": "Philippe Joly-Fichtner",
+        "opponent_ranking": "E2",
+        "opponent_points": 382.222,
+        "date": "2026-11-15"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 382.222,
+        "score": "3-2",
+        "opponent": "Philippe Joly-Fichtner",
+        "opponent_ranking": "E2",
+        "points_gained": 6.0,
+        "date": "2026-11-15"
+      },
+      "best_match_day": {
+        "points_gained": -1.8,
+        "date": "2026-11-15",
+        "location": "Critérium Provincial Seniors Qualifications"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/296 - Vise",
+          "points_gained": -6.4,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-15",
+          "location": "Critérium Provincial Seniors Qualifications",
+          "points_gained": -1.8,
+          "matches": 5
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": -8.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -9.6,
+      "season_start_points": 563.95,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "177362",
+      "name": "Robin Gribomont",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 59.8,
+      "matches": 3,
+      "wins": 1,
+      "losses": 2,
+      "win_ratio": 0.333,
+      "starting_points": 66.2,
+      "points_taken": -6.4,
+      "match_points_delta": -6.4,
+      "progression_percent": -37.1,
+      "best_performance": {
+        "points_gained": 8.0,
+        "score": "3-0",
+        "opponent": "Gaspard Riga",
+        "opponent_ranking": "NC",
+        "opponent_points": 30.8,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 30.8,
+        "score": "3-0",
+        "opponent": "Gaspard Riga",
+        "opponent_ranking": "NC",
+        "points_gained": 8.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": -6.4,
+        "date": "2026-11-07",
+        "location": "LgH07/455 - Templiers"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/455 - Templiers",
+          "points_gained": -6.4,
+          "matches": 3
+        }
+      ],
+      "winning_streak": 1,
+      "snapshot_points_delta": -6.4,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -35.2,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "140051",
+      "name": "Kevin Hansoulle",
+      "ranking": null,
+      "base_points": 1719.43,
+      "current_points": 1782.83,
+      "matches": 8,
+      "wins": 2,
+      "losses": 6,
+      "win_ratio": 0.25,
+      "starting_points": 1793.03,
+      "points_taken": -10.2,
+      "match_points_delta": -10.2,
+      "progression_percent": 3.7,
+      "best_performance": {
+        "points_gained": 12.0,
+        "score": "3-0",
+        "opponent": "Robin Jehay",
+        "opponent_ranking": "B4",
+        "opponent_points": 1830.97,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1830.97,
+        "score": "3-0",
+        "opponent": "Robin Jehay",
+        "opponent_ranking": "B4",
+        "points_gained": 12.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 2.4,
+        "date": "2026-11-07",
+        "location": "RH07/025 - Donald"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "RH07/025 - Donald",
+          "points_gained": 2.4,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "RH08/026 - Bouillon",
+          "points_gained": -12.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 1,
+      "snapshot_points_delta": -10.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 63.4,
+      "season_start_points": 1719.43,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "156265",
+      "name": "Gilles Gribomont",
+      "ranking": null,
+      "base_points": 637.92,
+      "current_points": 687.72,
+      "matches": 8,
+      "wins": 2,
+      "losses": 6,
+      "win_ratio": 0.25,
+      "starting_points": 717.916,
+      "points_taken": -30.2,
+      "match_points_delta": -30.2,
+      "progression_percent": 7.8,
+      "best_performance": {
+        "points_gained": 1.0,
+        "score": "3-0",
+        "opponent": "Maite De Vettor",
+        "opponent_ranking": "E4",
+        "opponent_points": 323.85,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 323.85,
+        "score": "3-0",
+        "opponent": "Maite De Vettor",
+        "opponent_ranking": "E4",
+        "points_gained": 1.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": -7.0,
+        "date": "2026-11-14",
+        "location": "LgH08/356 - Waremme"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/295 - Donald",
+          "points_gained": -23.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/356 - Waremme",
+          "points_gained": -7.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 2,
+      "snapshot_points_delta": -30.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 49.8,
+      "season_start_points": 637.92,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "166837",
+      "name": "Raphael Krzanik",
+      "ranking": null,
+      "base_points": 950.07,
+      "current_points": 1094.27,
+      "matches": 12,
+      "wins": 3,
+      "losses": 9,
+      "win_ratio": 0.25,
+      "starting_points": 1088.87,
+      "points_taken": 5.4,
+      "match_points_delta": 5.4,
+      "progression_percent": 15.2,
+      "best_performance": {
+        "points_gained": 20.0,
+        "score": "3-0",
+        "opponent": "Nicolas Mottin",
+        "opponent_ranking": "C4",
+        "opponent_points": 1240.53,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1240.53,
+        "score": "3-0",
+        "opponent": "Nicolas Mottin",
+        "opponent_ranking": "C4",
+        "points_gained": 20.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": 22.6,
+        "date": "2026-11-07",
+        "location": "LgH07/165 - Chiroux"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/165 - Chiroux",
+          "points_gained": 22.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/166 - Waremme",
+          "points_gained": 1.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/164 - Astrid",
+          "points_gained": -18.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 1,
+      "snapshot_points_delta": 5.4,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 144.2,
+      "season_start_points": 950.07,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "146417",
+      "name": "Jean Adam",
+      "ranking": null,
+      "base_points": 220.0,
+      "current_points": 210.5,
+      "matches": 22,
+      "wins": 5,
+      "losses": 17,
+      "win_ratio": 0.227,
+      "starting_points": 198.6,
+      "points_taken": 11.9,
+      "match_points_delta": 11.9,
+      "progression_percent": -4.3,
+      "best_performance": {
+        "points_gained": 48.0,
+        "score": "3-2",
+        "opponent": "Nicolas Baeken",
+        "opponent_ranking": "E0",
+        "opponent_points": 580.129,
+        "date": "2026-11-15"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 580.129,
+        "score": "3-2",
+        "opponent": "Nicolas Baeken",
+        "opponent_ranking": "E0",
+        "points_gained": 48.0,
+        "date": "2026-11-15"
+      },
+      "best_match_day": {
+        "points_gained": 34.5,
+        "date": "2026-11-15",
+        "location": "Critérium Provincial Seniors Qualifications"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-08",
+          "location": "Masters TT Clavier",
+          "points_gained": -10.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/376 - R. Montegnee",
+          "points_gained": -17.6,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-15",
+          "location": "Critérium Provincial Seniors Qualifications",
+          "points_gained": 34.5,
+          "matches": 6
+        },
+        {
+          "date": "2026-11-22",
+          "location": "Masters Beyne",
+          "points_gained": -13.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/374 - Angleur",
+          "points_gained": 19.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 4,
+      "snapshot_points_delta": 11.9,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -9.5,
+      "season_start_points": 220.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "points_up"
+    },
+    {
+      "license": "120310",
+      "name": "Fabian Bolly",
+      "ranking": null,
+      "base_points": 1843.87,
+      "current_points": 1783.27,
+      "matches": 11,
+      "wins": 2,
+      "losses": 9,
+      "win_ratio": 0.182,
+      "starting_points": 1795.07,
+      "points_taken": -11.8,
+      "match_points_delta": -11.8,
+      "progression_percent": -3.3,
+      "best_performance": {
+        "points_gained": 20.0,
+        "score": "3-0",
+        "opponent": "Jean-Paul Vansteenkiste",
+        "opponent_ranking": "B4",
+        "opponent_points": 1961.56,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1961.56,
+        "score": "3-0",
+        "opponent": "Jean-Paul Vansteenkiste",
+        "opponent_ranking": "B4",
+        "points_gained": 20.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": 8.8,
+        "date": "2026-11-14",
+        "location": "NH08/056 - Lauwe"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "NH07/055 - Merelbeke",
+          "points_gained": -12.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "NH08/056 - Lauwe",
+          "points_gained": 8.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "NH09/054 - Forbot Dinant",
+          "points_gained": -7.8,
+          "matches": 3
+        }
+      ],
+      "winning_streak": 1,
+      "snapshot_points_delta": -11.8,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -60.6,
+      "season_start_points": 1843.87,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "161450",
+      "name": "Sven Martin",
+      "ranking": null,
+      "base_points": 1794.6,
+      "current_points": 1848.6,
+      "matches": 11,
+      "wins": 2,
+      "losses": 9,
+      "win_ratio": 0.182,
+      "starting_points": 1900.2,
+      "points_taken": -51.6,
+      "match_points_delta": -51.6,
+      "progression_percent": 3.0,
+      "best_performance": {
+        "points_gained": 14.0,
+        "score": "3-1",
+        "opponent": "Jean-Paul Vansteenkiste",
+        "opponent_ranking": "B4",
+        "opponent_points": 1961.56,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1961.56,
+        "score": "3-1",
+        "opponent": "Jean-Paul Vansteenkiste",
+        "opponent_ranking": "B4",
+        "points_gained": 14.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": -4.0,
+        "date": "2026-11-07",
+        "location": "NH07/055 - Merelbeke"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "NH07/055 - Merelbeke",
+          "points_gained": -4.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "NH08/056 - Lauwe",
+          "points_gained": -6.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "NH09/054 - Forbot Dinant",
+          "points_gained": -41.6,
+          "matches": 3
+        }
+      ],
+      "winning_streak": 1,
+      "snapshot_points_delta": -51.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 54.0,
+      "season_start_points": 1794.6,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "120205",
+      "name": "Frederic Gillard",
+      "ranking": null,
+      "base_points": 703.39,
+      "current_points": 659.59,
+      "matches": 17,
+      "wins": 3,
+      "losses": 14,
+      "win_ratio": 0.176,
+      "starting_points": 698.99,
+      "points_taken": -39.4,
+      "match_points_delta": -39.4,
+      "progression_percent": -6.2,
+      "best_performance": {
+        "points_gained": 8.0,
+        "score": "3-2",
+        "opponent": "Nathan Raedermacker",
+        "opponent_ranking": "D6",
+        "opponent_points": 664.436,
+        "date": "2026-11-07"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 664.436,
+        "score": "3-2",
+        "opponent": "Nathan Raedermacker",
+        "opponent_ranking": "D6",
+        "points_gained": 8.0,
+        "date": "2026-11-07"
+      },
+      "best_match_day": {
+        "points_gained": -3.2,
+        "date": "2026-11-07",
+        "location": "LgH07/295 - Donald"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/295 - Donald",
+          "points_gained": -3.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/356 - Waremme",
+          "points_gained": -5.4,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-15",
+          "location": "Critérium Provincial Seniors Qualifications",
+          "points_gained": -10.8,
+          "matches": 5
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/234 - Astrid",
+          "points_gained": -20.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 3,
+      "snapshot_points_delta": -39.4,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -43.8,
+      "season_start_points": 703.39,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "118549",
+      "name": "Olivier Larock",
+      "ranking": null,
+      "base_points": 847.91,
+      "current_points": 818.31,
+      "matches": 8,
+      "wins": 1,
+      "losses": 7,
+      "win_ratio": 0.125,
+      "starting_points": 847.913,
+      "points_taken": -29.6,
+      "match_points_delta": -29.6,
+      "progression_percent": -3.5,
+      "best_performance": {
+        "points_gained": 12.0,
+        "score": "3-2",
+        "opponent": "Gregory Vanderdonck",
+        "opponent_ranking": "D2",
+        "opponent_points": 876.101,
+        "date": "2026-11-14"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 876.101,
+        "score": "3-2",
+        "opponent": "Gregory Vanderdonck",
+        "opponent_ranking": "D2",
+        "points_gained": 12.0,
+        "date": "2026-11-14"
+      },
+      "best_match_day": {
+        "points_gained": -12.0,
+        "date": "2026-11-07",
+        "location": "LgH07/235 - Donald"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/235 - Donald",
+          "points_gained": -12.0,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/296 - Vise",
+          "points_gained": -17.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 1,
+      "snapshot_points_delta": -29.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -29.6,
+      "season_start_points": 847.91,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "118588",
+      "name": "Benoit Royen",
+      "ranking": null,
+      "base_points": 1454.34,
+      "current_points": 1402.94,
+      "matches": 8,
+      "wins": 1,
+      "losses": 7,
+      "win_ratio": 0.125,
+      "starting_points": 1459.34,
+      "points_taken": -56.4,
+      "match_points_delta": -56.4,
+      "progression_percent": -3.5,
+      "best_performance": {
+        "points_gained": 2.0,
+        "score": "3-1",
+        "opponent": "Stephane Machiels",
+        "opponent_ranking": "C4",
+        "opponent_points": 1170.21,
+        "date": "2026-11-28"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 1170.21,
+        "score": "3-1",
+        "opponent": "Stephane Machiels",
+        "opponent_ranking": "C4",
+        "points_gained": 2.0,
+        "date": "2026-11-28"
+      },
+      "best_match_day": {
+        "points_gained": -20.8,
+        "date": "2026-11-14",
+        "location": "LgH08/126 - Burdinne"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/126 - Burdinne",
+          "points_gained": -20.8,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/124 - Ferrieres",
+          "points_gained": -35.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 1,
+      "snapshot_points_delta": -56.4,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -51.4,
+      "season_start_points": 1454.34,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "176051",
+      "name": "Brandon Strauven",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 0.0,
+      "matches": 13,
+      "wins": 1,
+      "losses": 12,
+      "win_ratio": 0.077,
+      "starting_points": 0.0,
+      "points_taken": 0.0,
+      "match_points_delta": -10.4,
+      "progression_percent": -100.0,
+      "best_performance": {
+        "points_gained": 16.0,
+        "score": "3-0",
+        "opponent": "Alexandre Absil",
+        "opponent_ranking": "NC",
+        "opponent_points": 95.0,
+        "date": "2026-11-11"
+      },
+      "best_opponent_beaten": {
+        "opponent_points": 95.0,
+        "score": "3-0",
+        "opponent": "Alexandre Absil",
+        "opponent_ranking": "NC",
+        "points_gained": 16.0,
+        "date": "2026-11-11"
+      },
+      "best_match_day": {
+        "points_gained": 11.2,
+        "date": "2026-11-11",
+        "location": "Masters CTT Tiège"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-08",
+          "location": "Masters TT Clavier",
+          "points_gained": -12.6,
+          "matches": 5
+        },
+        {
+          "date": "2026-11-11",
+          "location": "Masters CTT Tiège",
+          "points_gained": 11.2,
+          "matches": 4
+        },
+        {
+          "date": "2026-11-22",
+          "location": "Masters Beyne",
+          "points_gained": -9.0,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 1,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 10.4,
+      "points_since_start": -50.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "101053",
+      "name": "Dany Wattier",
+      "ranking": null,
+      "base_points": 1399.7,
+      "current_points": 1388.3,
+      "matches": 4,
+      "wins": 0,
+      "losses": 4,
+      "win_ratio": 0.0,
+      "starting_points": 1402.7,
+      "points_taken": -14.4,
+      "match_points_delta": -14.4,
+      "progression_percent": -0.8,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": {
+        "points_gained": -14.4,
+        "date": "2026-11-14",
+        "location": "LgH08/126 - Burdinne"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/126 - Burdinne",
+          "points_gained": -14.4,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 0,
+      "snapshot_points_delta": -14.4,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -11.4,
+      "season_start_points": 1399.7,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "106030",
+      "name": "Pierre-Yves Cornélis",
+      "ranking": null,
+      "base_points": 380.0,
+      "current_points": 375.2,
+      "matches": 4,
+      "wins": 0,
+      "losses": 4,
+      "win_ratio": 0.0,
+      "starting_points": 384.0,
+      "points_taken": -8.8,
+      "match_points_delta": -8.8,
+      "progression_percent": -1.3,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": {
+        "points_gained": -8.8,
+        "date": "2026-11-28",
+        "location": "LgH09/344 - Cercle"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/344 - Cercle",
+          "points_gained": -8.8,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 0,
+      "snapshot_points_delta": -8.8,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -4.8,
+      "season_start_points": 380.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "118537",
+      "name": "L-Maurice Dheur",
+      "ranking": null,
+      "base_points": 403.54,
+      "current_points": 352.54,
+      "matches": 4,
+      "wins": 0,
+      "losses": 4,
+      "win_ratio": 0.0,
+      "starting_points": 354.141,
+      "points_taken": -1.6,
+      "match_points_delta": -1.6,
+      "progression_percent": -12.6,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": {
+        "points_gained": -1.6,
+        "date": "2026-11-28",
+        "location": "LgH09/234 - Astrid"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/234 - Astrid",
+          "points_gained": -1.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 0,
+      "snapshot_points_delta": -1.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -51.0,
+      "season_start_points": 403.54,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "122057",
+      "name": "Ronny Jacob",
+      "ranking": null,
+      "base_points": 797.68,
+      "current_points": 849.68,
+      "matches": 2,
+      "wins": 0,
+      "losses": 2,
+      "win_ratio": 0.0,
+      "starting_points": 852.877,
+      "points_taken": -3.2,
+      "match_points_delta": -3.2,
+      "progression_percent": 6.5,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": {
+        "points_gained": -3.2,
+        "date": "2026-11-07",
+        "location": "LgH07/235 - Donald"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-07",
+          "location": "LgH07/235 - Donald",
+          "points_gained": -3.2,
+          "matches": 2
+        }
+      ],
+      "winning_streak": 0,
+      "snapshot_points_delta": -3.2,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 52.0,
+      "season_start_points": 797.68,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "163211",
+      "name": "Hugo Lange",
+      "ranking": null,
+      "base_points": 1239.51,
+      "current_points": 1160.11,
+      "matches": 4,
+      "wins": 0,
+      "losses": 4,
+      "win_ratio": 0.0,
+      "starting_points": 1189.71,
+      "points_taken": -29.6,
+      "match_points_delta": -29.6,
+      "progression_percent": -6.4,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": {
+        "points_gained": -29.6,
+        "date": "2026-11-28",
+        "location": "LgH09/164 - Astrid"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-28",
+          "location": "LgH09/164 - Astrid",
+          "points_gained": -29.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 0,
+      "snapshot_points_delta": -29.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -79.4,
+      "season_start_points": 1239.51,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "175694",
+      "name": "Maxime Deposson",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 7.8,
+      "matches": 4,
+      "wins": 0,
+      "losses": 4,
+      "win_ratio": 0.0,
+      "starting_points": 13.4,
+      "points_taken": -5.6,
+      "match_points_delta": -5.6,
+      "progression_percent": -91.8,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": {
+        "points_gained": -5.6,
+        "date": "2026-11-14",
+        "location": "LgH08/376 - R. Montegnee"
+      },
+      "match_events": [
+        {
+          "date": "2026-11-14",
+          "location": "LgH08/376 - R. Montegnee",
+          "points_gained": -5.6,
+          "matches": 4
+        }
+      ],
+      "winning_streak": 0,
+      "snapshot_points_delta": -5.6,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -87.2,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "118548",
+      "name": "Fabien Lange",
+      "ranking": null,
+      "base_points": 1679.07,
+      "current_points": 1683.87,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 1683.87,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.3,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 4.8,
+      "season_start_points": 1679.07,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "118646",
+      "name": "Bernard Destexhe",
+      "ranking": null,
+      "base_points": 1654.81,
+      "current_points": 1642.01,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 1642.01,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": -0.8,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -12.8,
+      "season_start_points": 1654.81,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "118647",
+      "name": "Jacques Destexhe",
+      "ranking": null,
+      "base_points": 800.74,
+      "current_points": 778.34,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 778.336,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": -2.8,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -22.4,
+      "season_start_points": 800.74,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "119348",
+      "name": "J-Michel Mulders",
+      "ranking": null,
+      "base_points": 1578.57,
+      "current_points": 1537.97,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 1537.97,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": -2.6,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -40.6,
+      "season_start_points": 1578.57,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "121657",
+      "name": "Philippe Orban",
+      "ranking": null,
+      "base_points": 514.04,
+      "current_points": 469.84,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 469.836,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": -8.6,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": -44.2,
+      "season_start_points": 514.04,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "172856",
+      "name": "Alrik Fievet",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 95.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 95.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "175593",
+      "name": "Loris Goffin",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 95.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 95.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "176711",
+      "name": "Mathyss Dessy",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 95.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 95.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "177361",
+      "name": "Estelle Bare",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "177528",
+      "name": "Victor De Goeij",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 95.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 95.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "178285",
+      "name": "Theo Petit",
+      "ranking": null,
+      "base_points": 95.0,
+      "current_points": 95.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 95.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 95.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "179486",
+      "name": "Lian He",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "179487",
+      "name": "Florian Verboomen",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "179802",
+      "name": "Anais Cantero Theves",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "180121",
+      "name": "Serge Brusten",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "180555",
+      "name": "Maxence Bellefroid",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "180620",
+      "name": "Ellie Verwimp",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "180632",
+      "name": "Rudi Verwimp",
+      "ranking": null,
+      "base_points": 380.0,
+      "current_points": 380.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 380.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 380.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "180634",
+      "name": "Mathis De Jong",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "180713",
+      "name": "Antonin Sindaco",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "180841",
+      "name": "Lea Materne",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    },
+    {
+      "license": "180872",
+      "name": "Alenor Martin",
+      "ranking": null,
+      "base_points": 50.0,
+      "current_points": 50.0,
+      "matches": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_ratio": null,
+      "starting_points": 50.0,
+      "points_taken": 0.0,
+      "match_points_delta": 0.0,
+      "progression_percent": 0.0,
+      "best_performance": null,
+      "best_opponent_beaten": null,
+      "best_match_day": null,
+      "match_events": [],
+      "winning_streak": 0,
+      "snapshot_points_delta": 0.0,
+      "points_delta_source": "mixed_point_sources",
+      "points_reconciliation_delta": 0.0,
+      "points_since_start": 0.0,
+      "season_start_points": 50.0,
+      "ranking_previous": null,
+      "ranking_trend": null,
+      "promotion_estimate": "baseline"
+    }
+  ]
+}

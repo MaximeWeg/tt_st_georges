@@ -6,6 +6,7 @@ const STATS_PASSWORD = "ttsg";
 let index = null;
 let report = null;
 let chart = null;
+let selectedTableColumns = null;
 let sortState = { key: "win_ratio", direction: -1 };
 
 const formatNumber = (value, decimalPlaces = 1) =>
@@ -173,6 +174,15 @@ function buildReportNotes(meta) {
   } else if (meta.ranking_history_available === false) {
     notes.push(I18n.get("historical_ranking_unavailable"));
   }
+  if (
+    meta.points_delta_sources?.includes("match_delta_backtracking") ||
+    meta.snapshot_source?.includes("match-delta backtracking")
+  ) {
+    notes.push(I18n.get("match_backtracking_note"));
+  }
+  if (meta.manual_point_correction_count) {
+    notes.push(I18n.get("manual_point_correction_note"));
+  }
   return notes;
 }
 
@@ -285,6 +295,10 @@ const METRICS = {
     value: player => player.points_taken,
     labelKey: "points_taken",
   },
+  match_points_delta: {
+    value: player => player.match_points_delta,
+    labelKey: "match_point_delta",
+  },
   progression_percent: {
     value: player => player.progression_percent,
     labelKey: "progression",
@@ -366,20 +380,21 @@ const TABLE_COLUMNS = [
     key: "base_points",
     titleKey: "starting_points",
     value: player => player.base_points,
-    render: player => formatNumber(player.base_points),
+    render: player =>
+      formatNumber(
+        player.base_points,
+        player.points_delta_source === "manual_point_correction" ? 2 : 1,
+      ),
   },
   {
     key: "current_points",
     titleKey: "current_points",
     value: player => player.current_points,
-    render: player => formatNumber(player.current_points),
-  },
-  {
-    key: "snapshot_points_delta",
-    titleKey: "monthly_points_change",
-    value: player => player.snapshot_points_delta,
-    signed: true,
-    render: player => formatSignedNumber(player.snapshot_points_delta),
+    render: player =>
+      formatNumber(
+        player.current_points,
+        player.points_delta_source === "manual_point_correction" ? 2 : 1,
+      ),
   },
   {
     key: "points_reconciliation_delta",
@@ -387,6 +402,16 @@ const TABLE_COLUMNS = [
     value: player => player.points_reconciliation_delta,
     signed: true,
     render: player => formatSignedNumber(player.points_reconciliation_delta),
+  },
+  {
+    key: "points_delta_source",
+    titleKey: "points_source",
+    text: true,
+    value: player => player.points_delta_source,
+    render: player =>
+      player.points_delta_source
+        ? I18n.get(`points_source_${player.points_delta_source}`)
+        : "\u2014",
   },
   {
     key: "ranking_previous",
@@ -433,7 +458,18 @@ const TABLE_COLUMNS = [
     titleKey: "points_taken",
     value: player => player.points_taken,
     signed: true,
-    render: player => formatSignedNumber(player.points_taken),
+    render: player =>
+      formatSignedNumber(
+        player.points_taken,
+        player.points_delta_source === "manual_point_correction" ? 2 : 1,
+      ),
+  },
+  {
+    key: "match_points_delta",
+    titleKey: "match_point_delta",
+    value: player => player.match_points_delta,
+    signed: true,
+    render: player => formatSignedNumber(player.match_points_delta),
   },
   {
     key: "progression_percent",
@@ -450,7 +486,11 @@ const TABLE_COLUMNS = [
     titleKey: "points_since_start",
     value: player => player.points_since_start,
     signed: true,
-    render: player => formatSignedNumber(player.points_since_start),
+    render: player =>
+      formatSignedNumber(
+        player.points_since_start,
+        player.points_delta_source === "manual_point_correction" ? 2 : 1,
+      ),
   },
   {
     key: "match_events",
@@ -501,10 +541,87 @@ function compareTableValues(left, right) {
   return left - right;
 }
 
+const DEFAULT_TABLE_COLUMNS = [
+  "name",
+  "ranking",
+  "points_taken",
+  "match_points_delta",
+  "matches",
+  "win_ratio",
+];
+const TABLE_COLUMNS_STORAGE_KEY = "ttsg-statistics-table-columns";
+
+function readTableColumns() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(TABLE_COLUMNS_STORAGE_KEY));
+    const validKeys = new Set(TABLE_COLUMNS.map(column => column.key));
+    const selected = Array.isArray(stored)
+      ? stored.filter(key => validKeys.has(key))
+      : [];
+    return new Set(selected.length ? selected : DEFAULT_TABLE_COLUMNS);
+  } catch (error) {
+    console.warn("Could not read saved table columns.", error);
+    return new Set(DEFAULT_TABLE_COLUMNS);
+  }
+}
+
+function saveTableColumns() {
+  try {
+    localStorage.setItem(
+      TABLE_COLUMNS_STORAGE_KEY,
+      JSON.stringify([...selectedTableColumns]),
+    );
+  } catch (error) {
+    console.warn("Could not save table columns.", error);
+  }
+}
+
+function renderTableColumnSelector() {
+  if (!selectedTableColumns) {
+    selectedTableColumns = readTableColumns();
+  }
+  const options = getElement("table-columns");
+  options.replaceChildren();
+  for (const column of TABLE_COLUMNS) {
+    const checkbox = createElement("input", {
+      type: "checkbox",
+      name: "table-column",
+      value: column.key,
+    });
+    checkbox.checked = selectedTableColumns.has(column.key);
+    checkbox.addEventListener("change", () => {
+      if (!checkbox.checked && selectedTableColumns.size === 1) {
+        checkbox.checked = true;
+        return;
+      }
+      if (checkbox.checked) {
+        selectedTableColumns.add(column.key);
+      } else {
+        selectedTableColumns.delete(column.key);
+      }
+      saveTableColumns();
+      renderTable();
+    });
+    options.append(
+      createElement(
+        "label",
+        { class: "selection-option" },
+        checkbox,
+        createElement("span", {}, I18n.get(column.titleKey)),
+      ),
+    );
+  }
+}
+
 function renderTable() {
+  renderTableColumnSelector();
+  const visibleColumns = TABLE_COLUMNS.filter(column =>
+    selectedTableColumns.has(column.key),
+  );
   const column =
-    TABLE_COLUMNS.find(item => item.key === sortState.key) ||
-    TABLE_COLUMNS[0];
+    visibleColumns.find(item => item.key === sortState.key) ||
+    visibleColumns[0];
+  sortState.key = column.key;
   const query = getElement("player-filter").value.trim().toLowerCase();
   const players = report.players
     .filter(player => player.name.toLowerCase().includes(query))
@@ -518,7 +635,7 @@ function renderTable() {
   table.replaceChildren();
 
   const headerRow = createElement("tr", {});
-  for (const tableColumn of TABLE_COLUMNS) {
+  for (const tableColumn of visibleColumns) {
     const isSorted = tableColumn.key === sortState.key;
     const header = createElement("th", {
       scope: "col",
@@ -549,7 +666,7 @@ function renderTable() {
   const tableBody = createElement("tbody", {});
   for (const player of players) {
     const row = createElement("tr", {});
-    for (const tableColumn of TABLE_COLUMNS) {
+    for (const tableColumn of visibleColumns) {
       const renderedValue = tableColumn.render
         ? tableColumn.render(player)
         : tableColumn.value(player);
@@ -742,6 +859,11 @@ async function initialize() {
 
   getElement("metric").addEventListener("change", renderChart);
   getElement("player-filter").addEventListener("input", renderTable);
+  getElement("reset-table-columns").addEventListener("click", () => {
+    selectedTableColumns = new Set(DEFAULT_TABLE_COLUMNS);
+    saveTableColumns();
+    renderTable();
+  });
   getElement("monthly-report").addEventListener("change", event => {
     if (event.target.value) {
       displayReport(getElement("season").value, event.target.value);
