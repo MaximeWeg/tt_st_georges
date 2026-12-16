@@ -2,7 +2,7 @@ import argparse
 import calendar
 import json
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 from .constants import CONFIG_PATH, OUTPUT_DIRECTORY
 from .fetching import fetch_license_numbers, fetch_player_pages, fetch_text
@@ -101,6 +101,118 @@ def previous_month(month):
     return f"{year:04d}-{month_number - 1:02d}"
 
 
+def next_month(month):
+    year, month_number = map(int, month.split("-"))
+    if month_number == 12:
+        return f"{year + 1:04d}-01"
+    return f"{year:04d}-{month_number + 1:02d}"
+
+
+def points_at_date(player, target_date):
+    history = player.get("point_history", [])
+    exact_points = [
+        entry["points"] for entry in history if entry["date"] == target_date
+    ]
+    if exact_points:
+        return exact_points[-1]
+
+    if player.get("points_updated_on") == target_date:
+        return player.get("current_points")
+
+    earlier_entries = [
+        entry for entry in history if entry["date"] < target_date
+    ]
+    if not earlier_entries:
+        return None
+
+    latest_entry = max(earlier_entries, key=lambda entry: entry["date"])
+    if any(
+        latest_entry["date"] <= match_day["date"] < target_date
+        and match_day["matches"]
+        for match_day in player["match_days"]
+    ):
+        return None
+    return latest_entry["points"]
+
+
+def points_update_summary(player_pages):
+    missing_licenses = [
+        player["license"]
+        for player in player_pages
+        if not player.get("points_updated_on")
+    ]
+    if missing_licenses:
+        raise RuntimeError(
+            "Cannot safely publish reports: AFTT point-update dates are missing "
+            f"for licenses {', '.join(missing_licenses)}."
+        )
+
+    update_dates = [
+        date.fromisoformat(player["points_updated_on"])
+        for player in player_pages
+    ]
+    earliest_update = min(update_dates)
+    latest_update = max(update_dates)
+    return {
+        "settled_through": (earliest_update - timedelta(days=1)).isoformat(),
+        "points_updated_on": (
+            earliest_update.isoformat()
+            if earliest_update == latest_update
+            else None
+        ),
+        "points_update_range": [
+            earliest_update.isoformat(),
+            latest_update.isoformat(),
+        ],
+    }
+
+
+def validate_monthly_points_update(player_pages, expected_date):
+    stale_licenses = [
+        player["license"]
+        for player in player_pages
+        if player.get("points_updated_on") != expected_date
+    ]
+    if stale_licenses:
+        raise RuntimeError(
+            "Monthly reports are published only after AFTT updates every "
+            f"profile on {expected_date}. Profiles not updated: "
+            f"{', '.join(stale_licenses)}."
+        )
+
+    for player in player_pages:
+        history_points = points_at_date(player, expected_date)
+        current_points = player.get("current_points")
+        if (
+            history_points is not None
+            and current_points is not None
+            and abs(history_points - current_points) > 0.05
+        ):
+            raise RuntimeError(
+                "AFTT's current points do not match its dated point history "
+                f"for license {player['license']} on {expected_date}."
+            )
+
+
+def months_in_season(config, season, through_month):
+    periods = config["seasons"][season]["periods"]
+    active_periods = [
+        period for period_id, period in periods.items() if period_id != "total"
+    ] or list(periods.values())
+    first_month = min(period["from"] for period in active_periods)[:7]
+    months = []
+    current_month = first_month
+    while current_month <= through_month:
+        try:
+            month_bounds_for_season(config, season, current_month)
+        except ValueError:
+            pass
+        else:
+            months.append(current_month)
+        current_month = next_month(current_month)
+    return months
+
+
 def find_season_for_month(config, month, requested_season=None):
     month_start, month_end = month_bounds(month)
     matching_seasons = []
@@ -179,35 +291,83 @@ def generate_monthly_report(
 
     start_date, end_date = month_bounds_for_season(config, season, month)
     snapshot_path = OUTPUT_DIRECTORY / season / "snapshots" / f"{month}.json"
-    new_snapshot = {
-        "meta": {
-            "season": season,
-            "month": month,
-            "from": start_date,
-            "to": end_date,
-            "captured_on": today.isoformat(),
-            "updated_after": f"{month}-01",
-            "player_count": len(player_pages),
-        },
-        "players": [
-            {
-                "license": player["license"],
-                "name": player["name"],
-                "ranking": player["ranking"],
-                "base_points": player["base_points"],
-                "current_points": player["current_points"],
-            }
-            for player in player_pages
-        ],
-    }
-    snapshot, snapshot_created = save_snapshot(
-        snapshot_path,
-        new_snapshot,
-        force=force_snapshot,
-    )
+    latest_month = previous_month(today.strftime("%Y-%m"))
+    capture_snapshot = today.day == 2 and month == latest_month
+    if force_snapshot and not capture_snapshot:
+        raise RuntimeError(
+            "A monthly snapshot can only be created or replaced on the 2nd "
+            "for the previous calendar month."
+        )
+
+    expected_update_date = today.replace(day=1).isoformat()
+    if capture_snapshot:
+        validate_monthly_points_update(player_pages, expected_update_date)
+
+    prior_snapshot_for_month = load_snapshot(snapshot_path)
+    snapshot_created = False
+    if capture_snapshot and (prior_snapshot_for_month is None or force_snapshot):
+        new_snapshot = {
+            "meta": {
+                "season": season,
+                "month": month,
+                "from": start_date,
+                "to": end_date,
+                "captured_on": today.isoformat(),
+                "points_updated_on": expected_update_date,
+                "ranking_observed_on": today.isoformat(),
+                "source": "AFTT player profiles",
+                "player_count": len(player_pages),
+            },
+            "players": [
+                {
+                    "license": player["license"],
+                    "name": player["name"],
+                    "ranking": player["ranking"],
+                    "base_points": player["base_points"],
+                    "current_points": player["current_points"],
+                }
+                for player in player_pages
+            ],
+        }
+        snapshot, snapshot_created = save_snapshot(
+            snapshot_path,
+            new_snapshot,
+            force=force_snapshot,
+        )
+    elif prior_snapshot_for_month:
+        snapshot = prior_snapshot_for_month
+    else:
+        point_update_date = f"{next_month(month)}-01"
+        snapshot = {
+            "meta": {
+                "season": season,
+                "month": month,
+                "from": start_date,
+                "to": end_date,
+                "points_updated_on": point_update_date,
+                "ranking_observed_on": None,
+                "source": "AFTT point history",
+                "recorded_on": today.isoformat(),
+            },
+            "players": [
+                {
+                    "license": player["license"],
+                    "name": player["name"],
+                    "ranking": None,
+                    "base_points": player["base_points"],
+                    "current_points": points_at_date(
+                        player,
+                        point_update_date,
+                    ),
+                }
+                for player in player_pages
+            ],
+        }
+
     snapshot_players = {
         player["license"]: player for player in snapshot["players"]
     }
+    snapshot_source = snapshot["meta"].get("source", "archived snapshot")
 
     prior_month = previous_month(month)
     prior_path = OUTPUT_DIRECTORY / season / "snapshots" / f"{prior_month}.json"
@@ -242,19 +402,45 @@ def generate_monthly_report(
                 "best_performance": None,
                 "best_opponent_beaten": None,
                 "best_match_day": None,
+                "match_events": [],
                 "winning_streak": 0,
             }
-        else:
-            statistics["ranking"] = snapshot_player["ranking"]
-            statistics["base_points"] = snapshot_player["base_points"]
-            statistics["current_points"] = snapshot_player["current_points"]
+        statistics["ranking"] = snapshot_player["ranking"]
+        statistics["base_points"] = snapshot_player["base_points"]
+        statistics["current_points"] = snapshot_player["current_points"]
 
         current_points = snapshot_player["current_points"]
+        prior_points = (
+            prior_player["current_points"]
+            if prior_player and prior_player.get("current_points") is not None
+            else points_at_date(player, start_date)
+        )
+        statistics["starting_points"] = prior_points
+        statistics["progression_percent"] = (
+            round(statistics["points_taken"] / prior_points * 100, 1)
+            if prior_points
+            else None
+        )
         statistics["snapshot_points_delta"] = (
-            round(current_points - prior_player["current_points"], 1)
-            if prior_player
-            and current_points is not None
-            and prior_player["current_points"] is not None
+            round(current_points - prior_points, 1)
+            if current_points is not None and prior_points is not None
+            else None
+        )
+        statistics["points_delta_source"] = (
+            "archived_snapshot"
+            if prior_player and prior_player.get("current_points") is not None
+            else (
+                "aftt_point_history"
+                if prior_points is not None and current_points is not None
+                else None
+            )
+        )
+        statistics["points_reconciliation_delta"] = (
+            round(
+                statistics["snapshot_points_delta"] - statistics["points_taken"],
+                1,
+            )
+            if statistics["snapshot_points_delta"] is not None
             else None
         )
         statistics["points_since_start"] = (
@@ -272,15 +458,12 @@ def generate_monthly_report(
         )
         statistics["promotion_estimate"] = estimate_promotion(
             statistics["ranking_trend"],
-            (
-                statistics["snapshot_points_delta"]
-                if prior_player
-                else statistics["points_since_start"]
-            ),
+            statistics["snapshot_points_delta"],
         )
         report_players.append(statistics)
 
     period_id = f"monthly-{month}"
+    historical_source = snapshot_source == "AFTT point history"
     report = {
         "meta": {
             "club": config["club"],
@@ -293,8 +476,25 @@ def generate_monthly_report(
             "publication": today.isoformat(),
             "provisional": False,
             "generated": today.isoformat(),
-            "snapshot_date": snapshot["meta"]["captured_on"],
-            "comparison_month": prior_month if prior_snapshot else None,
+            "snapshot_date": snapshot["meta"].get(
+                "captured_on",
+                snapshot["meta"].get("points_updated_on"),
+            ),
+            "snapshot_source": snapshot_source,
+            "points_updated_on": snapshot["meta"].get("points_updated_on"),
+            "ranking_observed_on": snapshot["meta"].get(
+                "ranking_observed_on"
+            ),
+            "ranking_history_available": not historical_source,
+            "comparison_month": (
+                prior_month
+                if prior_snapshot
+                or any(
+                    player["points_delta_source"] == "aftt_point_history"
+                    for player in report_players
+                )
+                else None
+            ),
             "player_count": sum(player["matches"] > 0 for player in report_players),
             "player_count_without_matches": sum(
                 player["matches"] == 0 for player in report_players
@@ -322,11 +522,84 @@ def generate_monthly_report(
         ),
     }
     write_json(OUTPUT_DIRECTORY / season / f"{period_id}.json", report)
-    status = "created" if snapshot_created else "preserved"
+    if historical_source:
+        status = "reconstructed from AFTT point history"
+    else:
+        status = "created" if snapshot_created else "preserved"
     print(
         f"{season} / {period_id}: {len(report_players)} players; "
-        f"snapshot {status} ({snapshot['meta']['captured_on']})"
+        f"point source {status}"
     )
+
+
+def generate_period_reports(
+    config,
+    reports_to_generate,
+    player_pages,
+    failed_licenses,
+    today,
+    update_summary,
+):
+    club = config["club"]
+    settled_through = update_summary["settled_through"]
+    for season, period_id, period in reports_to_generate:
+        effective_end = min(period["to"], settled_through)
+        if effective_end < period["from"]:
+            print(f"{season} / {period_id}: no settled match data yet")
+            continue
+
+        players = [
+            statistics
+            for player in player_pages
+            if (
+                statistics := calculate_period_statistics(
+                    player,
+                    period["from"],
+                    effective_end,
+                )
+            )
+        ]
+        for player_report in players:
+            player_report["ranking_observed_on"] = today.isoformat()
+
+        provisional = today < date.fromisoformat(period["publication"])
+        report = {
+            "meta": {
+                "club": club,
+                "club_name": config.get("club_name", club),
+                "season": season,
+                "period": period_id,
+                "label": period["label"],
+                "from": period["from"],
+                "to": effective_end,
+                "period_to": period["to"],
+                "matches_through": effective_end,
+                "publication": period["publication"],
+                "provisional": provisional,
+                "generated": today.isoformat(),
+                "points_updated_on": update_summary["points_updated_on"],
+                "points_update_range": update_summary["points_update_range"],
+                "ranking_observed_on": today.isoformat(),
+                "player_count": len(players),
+                "player_count_without_matches": len(player_pages) - len(players),
+                "failed_licenses": failed_licenses,
+                "warning_count": sum(
+                    len(player["warnings"]) for player in player_pages
+                ),
+            },
+            "awards": (
+                calculate_awards(players, config.get("minimum_ratio_matches", 8))
+                if players
+                else {}
+            ),
+            "players": sorted(players, key=lambda player: -player["win_ratio"]),
+        }
+        write_json(OUTPUT_DIRECTORY / season / f"{period_id}.json", report)
+        status = "PROVISIONAL" if provisional else "FINALIZED"
+        print(
+            f"{season} / {period_id}: {len(players)} players - "
+            f"{status}, matches through {effective_end}"
+        )
 
 
 def main():
@@ -365,46 +638,40 @@ def main():
                 arguments.season,
             )
             latest_month = previous_month(today.strftime("%Y-%m"))
-            if monthly_month != latest_month:
-                archived_snapshot = load_snapshot(
-                    OUTPUT_DIRECTORY
-                    / monthly_season
-                    / "snapshots"
-                    / f"{monthly_month}.json"
+            if monthly_month > latest_month:
+                raise ValueError(
+                    f"Month {monthly_month} has not been completed yet."
                 )
-                if (
-                    archived_snapshot is None
-                    or arguments.force_snapshot
-                    or monthly_month > latest_month
-                ):
-                    raise ValueError(
-                        "A new snapshot can only be captured for the previous "
-                        "calendar month. Older months require an existing archive."
-                    )
+            if arguments.force_snapshot and (
+                today.day != 2 or monthly_month != latest_month
+            ):
+                raise ValueError(
+                    "A snapshot can only be created or replaced on the 2nd "
+                    "for the previous calendar month."
+                )
         except ValueError as error:
             sys.exit(str(error))
 
     reports_to_generate = []
-    if not arguments.monthly:
-        for season, season_config in config["seasons"].items():
-            if arguments.season and season != arguments.season:
+    for season, season_config in config["seasons"].items():
+        if arguments.season and season != arguments.season:
+            continue
+
+        for period_id, period in season_config["periods"].items():
+            if date.fromisoformat(period["from"]) > today:
                 continue
 
-            for period_id, period in season_config["periods"].items():
-                if date.fromisoformat(period["from"]) > today:
-                    continue
+            existing_report = load_json(
+                OUTPUT_DIRECTORY / season / f"{period_id}.json"
+            )
+            if (
+                existing_report
+                and not existing_report["meta"]["provisional"]
+                and not arguments.force
+            ):
+                continue
 
-                existing_report = load_json(
-                    OUTPUT_DIRECTORY / season / f"{period_id}.json"
-                )
-                if (
-                    existing_report
-                    and not existing_report["meta"]["provisional"]
-                    and not arguments.force
-                ):
-                    continue
-
-                reports_to_generate.append((season, period_id, period))
+            reports_to_generate.append((season, period_id, period))
 
     if not reports_to_generate and not arguments.monthly:
         print("Nothing to generate: every available report is finalized.")
@@ -439,65 +706,64 @@ def main():
             "No report was written to avoid publishing false data."
         )
 
-    if arguments.monthly:
-        try:
-            generate_monthly_report(
+    try:
+        if arguments.monthly:
+            latest_month = previous_month(today.strftime("%Y-%m"))
+            is_snapshot_day = today.day == 2 and monthly_month == latest_month
+            update_summary = None
+            if is_snapshot_day:
+                update_summary = points_update_summary(player_pages)
+                validate_monthly_points_update(
+                    player_pages,
+                    today.replace(day=1).isoformat(),
+                )
+            elif not arguments.month:
+                update_summary = points_update_summary(player_pages)
+
+            months_to_generate = (
+                [monthly_month]
+                if arguments.month
+                else months_in_season(
+                    config,
+                    monthly_season,
+                    monthly_month,
+                )
+            )
+            for report_month in months_to_generate:
+                generate_monthly_report(
+                    config,
+                    monthly_season,
+                    report_month,
+                    player_pages,
+                    failed_licenses,
+                    today,
+                    force_snapshot=(
+                        arguments.force_snapshot and report_month == monthly_month
+                    ),
+                )
+
+            if not arguments.month:
+                if update_summary is None:
+                    update_summary = points_update_summary(player_pages)
+                generate_period_reports(
+                    config,
+                    reports_to_generate,
+                    player_pages,
+                    failed_licenses,
+                    today,
+                    update_summary,
+                )
+        else:
+            update_summary = points_update_summary(player_pages)
+            generate_period_reports(
                 config,
-                monthly_season,
-                monthly_month,
+                reports_to_generate,
                 player_pages,
                 failed_licenses,
                 today,
-                force_snapshot=arguments.force_snapshot,
+                update_summary,
             )
-        except (RuntimeError, ValueError) as error:
-            sys.exit(str(error))
-        update_index()
-        return
-
-    for season, period_id, period in reports_to_generate:
-        players = [
-            statistics
-            for player in player_pages
-            if (
-                statistics := calculate_period_statistics(
-                    player,
-                    period["from"],
-                    period["to"],
-                )
-            )
-        ]
-        provisional = today < date.fromisoformat(period["publication"])
-        report = {
-            "meta": {
-                "club": club,
-                "club_name": config.get("club_name", club),
-                "season": season,
-                "period": period_id,
-                "label": period["label"],
-                "from": period["from"],
-                "to": period["to"],
-                "publication": period["publication"],
-                "provisional": provisional,
-                "generated": today.isoformat(),
-                "player_count": len(players),
-                "player_count_without_matches": len(player_pages) - len(players),
-                "failed_licenses": failed_licenses,
-                "warning_count": sum(
-                    len(player["warnings"]) for player in player_pages
-                ),
-            },
-            "awards": (
-                calculate_awards(players, config.get("minimum_ratio_matches", 8))
-                if players
-                else {}
-            ),
-            "players": sorted(players, key=lambda player: -player["win_ratio"]),
-        }
-        write_json(OUTPUT_DIRECTORY / season / f"{period_id}.json", report)
-        status = "PROVISIONAL" if provisional else "FINALIZED"
-        print(
-            f"{season} / {period_id}: {len(players)} players - {status}"
-        )
+    except (RuntimeError, ValueError) as error:
+        sys.exit(str(error))
 
     update_index()

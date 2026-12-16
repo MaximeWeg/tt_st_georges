@@ -1,8 +1,6 @@
-name: Update weekly statistics
+name: Refresh settled statistics manually
 
 on:
-  schedule:
-    - cron: "0 6 * * 2"
   workflow_dispatch:
 
 permissions:

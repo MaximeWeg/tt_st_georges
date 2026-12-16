@@ -46,6 +46,30 @@ class PlayerParsingTests(unittest.TestCase):
         })
         self.assertEqual(player["warnings"], [])
 
+    def test_parse_player_page_extracts_aftt_point_update_and_history(self):
+        page = """
+        <small>Mise à jour : 01/12/26</small>
+        <div>122065 - Alice Example - B2</div>
+        <div>Points actuels 1 200,00</div>
+        <div>Points de base 1 190,00</div>
+        <script>
+        const historyLabels = ["2026-10-01","2026-11-01","2026-12-01"];
+        const historyPoints = [1180,1190,1200];
+        </script>
+        """
+
+        player = parse_player_page("122065", page)
+
+        self.assertEqual(player["points_updated_on"], "2026-12-01")
+        self.assertEqual(
+            player["point_history"],
+            [
+                {"date": "2026-10-01", "points": 1180.0},
+                {"date": "2026-11-01", "points": 1190.0},
+                {"date": "2026-12-01", "points": 1200.0},
+            ],
+        )
+
     def test_parse_zero_point_loss_rendered_as_plus_minus_zero(self):
         page = """
         <div>122065 - Alice Example - B2</div>
@@ -109,6 +133,17 @@ class PeriodStatisticsTests(unittest.TestCase):
         self.assertEqual(summary["starting_points"], 1190.0)
         self.assertEqual(summary["points_taken"], 10.0)
         self.assertEqual(summary["best_performance"]["opponent"], "Bob Opponent")
+        self.assertEqual(
+            summary["match_events"],
+            [
+                {
+                    "date": "2026-09-01",
+                    "location": "Club Hall",
+                    "points_gained": 10.0,
+                    "matches": 1,
+                }
+            ],
+        )
         self.assertEqual(summary["winning_streak"], 1)
         self.assertIsNone(calculate_period_statistics(player, "2027-01-01", "2027-02-01"))
 
@@ -124,16 +159,22 @@ class MonthlyReportTests(unittest.TestCase):
                 "2026-2027": {
                     "periods": {
                         "first-half": {
+                            "label": "First half",
                             "from": "2026-09-01",
                             "to": "2026-12-20",
+                            "publication": "2027-01-02",
                         },
                         "second-half": {
+                            "label": "Second half",
                             "from": "2027-01-01",
                             "to": "2027-04-25",
+                            "publication": "2027-05-02",
                         },
                         "total": {
+                            "label": "Full season",
                             "from": "2026-09-01",
                             "to": "2027-04-25",
+                            "publication": "2027-05-02",
                         },
                     }
                 }
@@ -145,6 +186,11 @@ class MonthlyReportTests(unittest.TestCase):
             "ranking": "E4",
             "base_points": 100.0,
             "current_points": 110.0,
+            "points_updated_on": "2026-10-01",
+            "point_history": [
+                {"date": "2026-09-01", "points": 100.0},
+                {"date": "2026-10-01", "points": 110.0},
+            ],
             "warnings": [],
             "match_days": [
                 {
@@ -198,7 +244,10 @@ class MonthlyReportTests(unittest.TestCase):
                     / "monthly-2026-09.json"
                 ).read_text(encoding="utf-8")
             )
-            self.assertIsNone(first_report["players"][0]["snapshot_points_delta"])
+            self.assertEqual(
+                first_report["players"][0]["snapshot_points_delta"],
+                10.0,
+            )
             self.assertEqual(first_report["players"][0]["points_since_start"], 10.0)
             self.assertEqual(
                 first_report["players"][0]["promotion_estimate"],
@@ -208,6 +257,11 @@ class MonthlyReportTests(unittest.TestCase):
             next_player = dict(self.player)
             next_player["ranking"] = "E2"
             next_player["current_points"] = 125.0
+            next_player["points_updated_on"] = "2026-11-01"
+            next_player["point_history"] = [
+                *self.player["point_history"],
+                {"date": "2026-11-01", "points": 125.0},
+            ]
             next_player["match_days"] = []
             cli.generate_monthly_report(
                 self.config,
@@ -251,19 +305,134 @@ class MonthlyReportTests(unittest.TestCase):
             )
             snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
             self.assertEqual(snapshot["players"][0]["current_points"], 110.0)
+            self.assertEqual(
+                snapshot["meta"]["points_updated_on"],
+                "2026-10-01",
+            )
+            self.assertEqual(
+                snapshot["meta"]["ranking_observed_on"],
+                "2026-10-02",
+            )
             self.assertEqual(snapshot["meta"]["captured_on"], "2026-10-02")
 
+            with self.assertRaisesRegex(RuntimeError, "only be created or replaced"):
+                cli.generate_monthly_report(
+                    self.config,
+                    "2026-2027",
+                    "2026-09",
+                    [corrected_player],
+                    [],
+                    date(2026, 10, 3),
+                    force_snapshot=True,
+                )
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+            self.assertEqual(snapshot["players"][0]["current_points"], 110.0)
+
+    def test_historical_month_reconstruction_omits_unobserved_class(self):
+        with patch.object(cli, "OUTPUT_DIRECTORY", self.output_directory):
             cli.generate_monthly_report(
                 self.config,
                 "2026-2027",
                 "2026-09",
-                [corrected_player],
+                [self.player],
                 [],
                 date(2026, 10, 3),
-                force_snapshot=True,
             )
-            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
-            self.assertEqual(snapshot["players"][0]["current_points"], 999.0)
+
+        report_path = (
+            self.output_directory
+            / "2026-2027"
+            / "monthly-2026-09.json"
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        player_report = report["players"][0]
+        self.assertEqual(report["meta"]["snapshot_source"], "AFTT point history")
+        self.assertIsNone(player_report["ranking"])
+        self.assertEqual(player_report["current_points"], 110.0)
+        self.assertEqual(player_report["snapshot_points_delta"], 10.0)
+        self.assertFalse(
+            (
+                self.output_directory
+                / "2026-2027"
+                / "snapshots"
+                / "2026-09.json"
+            ).exists()
+        )
+
+    def test_period_report_excludes_matches_after_points_settled_through(self):
+        player = {
+            **self.player,
+            "ranking": "D6",
+            "points_updated_on": "2026-12-01",
+            "match_days": [
+                *self.player["match_days"],
+                {
+                    "date": "2026-12-13",
+                    "location": "Tournoi W-Xhendelesse",
+                    "matches": [
+                        {
+                            "won": False,
+                            "points_gained": -31.8,
+                            "score": "0-3",
+                            "opponent": "Opponent",
+                            "opponent_ranking": "D6",
+                            "opponent_points": 750.0,
+                        }
+                    ],
+                },
+            ],
+        }
+        period = self.config["seasons"]["2026-2027"]["periods"]["first-half"]
+
+        with patch.object(cli, "OUTPUT_DIRECTORY", self.output_directory):
+            cli.generate_period_reports(
+                self.config,
+                [("2026-2027", "first-half", period)],
+                [player],
+                [],
+                date(2026, 12, 16),
+                cli.points_update_summary([player]),
+            )
+
+        report = json.loads(
+            (
+                self.output_directory
+                / "2026-2027"
+                / "first-half.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertEqual(report["meta"]["to"], "2026-11-30")
+        self.assertEqual(report["meta"]["points_updated_on"], "2026-12-01")
+        self.assertEqual(report["meta"]["ranking_observed_on"], "2026-12-16")
+        self.assertEqual(report["players"][0]["ranking"], "D6")
+        self.assertEqual(report["players"][0]["matches"], 1)
+        self.assertEqual(report["players"][0]["losses"], 0)
+
+    def test_monthly_snapshot_rejects_stale_aftt_profile_before_writing(self):
+        stale_player = {
+            **self.player,
+            "points_updated_on": "2026-09-01",
+        }
+
+        with patch.object(cli, "OUTPUT_DIRECTORY", self.output_directory):
+            with self.assertRaisesRegex(RuntimeError, "Profiles not updated"):
+                cli.generate_monthly_report(
+                    self.config,
+                    "2026-2027",
+                    "2026-09",
+                    [stale_player],
+                    [],
+                    date(2026, 10, 2),
+                )
+
+        self.assertFalse(
+            (
+                self.output_directory
+                / "2026-2027"
+                / "snapshots"
+                / "2026-09.json"
+            ).exists()
+        )
 
 
 class FetchingTests(unittest.TestCase):

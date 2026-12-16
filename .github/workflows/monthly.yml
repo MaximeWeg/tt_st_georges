@@ -1,4 +1,4 @@
-name: Archive monthly rankings
+name: Update monthly AFTT statistics
 
 on:
   schedule:
@@ -10,7 +10,7 @@ on:
         required: false
         type: string
       force_snapshot:
-        description: "Explicitly replace an existing monthly snapshot"
+        description: "Replace a snapshot only when this run is on the 2nd"
         required: false
         default: false
         type: boolean

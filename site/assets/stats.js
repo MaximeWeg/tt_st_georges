@@ -139,6 +139,43 @@ function showEmptyState(message) {
   );
 }
 
+function buildReportNotes(meta) {
+  const notes = [];
+  if (meta.matches_through) {
+    notes.push(
+      I18n.get("matches_cutoff_note").replace(
+        "{date}",
+        formatDate(meta.matches_through),
+      ),
+    );
+  }
+  if (meta.points_updated_on) {
+    notes.push(
+      I18n.get("points_update_note").replace(
+        "{date}",
+        formatDate(meta.points_updated_on),
+      ),
+    );
+  } else if (meta.points_update_range) {
+    notes.push(
+      I18n.get("points_update_range_note")
+        .replace("{from}", formatDate(meta.points_update_range[0]))
+        .replace("{to}", formatDate(meta.points_update_range[1])),
+    );
+  }
+  if (meta.ranking_observed_on) {
+    notes.push(
+      I18n.get("ranking_observation_note").replace(
+        "{date}",
+        formatDate(meta.ranking_observed_on),
+      ),
+    );
+  } else if (meta.ranking_history_available === false) {
+    notes.push(I18n.get("historical_ranking_unavailable"));
+  }
+  return notes;
+}
+
 function renderReport(preserveExportSelection = false) {
   const meta = report.meta;
   getElement("content").hidden = false;
@@ -153,6 +190,8 @@ function renderReport(preserveExportSelection = false) {
     `${I18n.get("matches_to")} ${formatDate(meta.to)}, ${meta.player_count} ` +
     `${I18n.get("players_with_match")}.`;
 
+  const reportNotes = buildReportNotes(meta);
+
   getElement("banner").replaceChildren(
     createElement(
       "p",
@@ -164,6 +203,9 @@ function renderReport(preserveExportSelection = false) {
     ),
     meta.period.startsWith("monthly-")
       ? createElement("p", { class: "report-note" }, I18n.get("promotion_note"))
+      : null,
+    reportNotes.length
+      ? createElement("p", { class: "report-note" }, reportNotes.join(" "))
       : null,
   );
 
@@ -255,6 +297,10 @@ const METRICS = {
     value: player => player.snapshot_points_delta,
     labelKey: "monthly_points_change",
   },
+  points_reconciliation_delta: {
+    value: player => player.points_reconciliation_delta,
+    labelKey: "points_reconciliation",
+  },
 };
 
 function renderChart() {
@@ -308,11 +354,13 @@ const TABLE_COLUMNS = [
   { key: "name", titleKey: "player", text: true, value: player => player.name },
   {
     key: "ranking",
-    titleKey: "ranking",
+    titleKey: "class_observed",
     text: true,
     value: player => player.ranking,
     render: player =>
-      createElement("span", { class: "ranking" }, player.ranking),
+      player.ranking
+        ? createElement("span", { class: "ranking" }, player.ranking)
+        : "\u2014",
   },
   {
     key: "base_points",
@@ -332,6 +380,13 @@ const TABLE_COLUMNS = [
     value: player => player.snapshot_points_delta,
     signed: true,
     render: player => formatSignedNumber(player.snapshot_points_delta),
+  },
+  {
+    key: "points_reconciliation_delta",
+    titleKey: "points_reconciliation",
+    value: player => player.points_reconciliation_delta,
+    signed: true,
+    render: player => formatSignedNumber(player.points_reconciliation_delta),
   },
   {
     key: "ranking_previous",
@@ -396,6 +451,21 @@ const TABLE_COLUMNS = [
     value: player => player.points_since_start,
     signed: true,
     render: player => formatSignedNumber(player.points_since_start),
+  },
+  {
+    key: "match_events",
+    titleKey: "event_points",
+    text: true,
+    value: player => (player.match_events || [])
+      .map(event => `${event.date} ${event.location} ${event.points_gained}`)
+      .join(" "),
+    render: player =>
+      (player.match_events || [])
+        .map(event =>
+          `${formatDate(event.date)} \u2014 ${event.location}: ` +
+          `${formatSignedNumber(event.points_gained)} (${event.matches})`,
+        )
+        .join("; ") || "\u2014",
   },
   {
     key: "performance",
@@ -588,6 +658,8 @@ function exportSelectedReport() {
     : report.meta.label;
   const title = `${report.meta.club_name} - ${reportLabel} ${report.meta.season}`;
   getElement("print-title").textContent = title;
+  getElement("print-provenance").textContent =
+    buildReportNotes(report.meta).join(" ");
 
   const table = getElement("print-table");
   table.replaceChildren();

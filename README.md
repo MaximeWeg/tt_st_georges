@@ -46,8 +46,8 @@ period dates are configured in `config/config.json`.
 | `site/stats.html` | Statistics page with tabs, awards, chart, and sortable table |
 | `site/assets/` | Shared styles and JavaScript, including translations |
 | `site/data/` | Generated JSON reports |
-| `.github/workflows/stats.yml` | Retrieves weekly results on Tuesdays |
-| `.github/workflows/monthly.yml` | Archives monthly points and rankings on the 2nd |
+| `.github/workflows/stats.yml` | Manually refreshes reports using settled AFTT point data |
+| `.github/workflows/monthly.yml` | Refreshes monthly and eligible seasonal reports on the 2nd |
 | `.github/workflows/deploy.yml` | Deploys the site or is called by either reporting workflow |
 | `tests/` | Focused tests for scraper parsing, statistics, and fetching |
 
@@ -69,9 +69,10 @@ python scripts/scrape_aftt.py
 ```
 
 The script fetches the club's player list and profiles, calculates the
-configured periods, and writes report JSON under `site/data/`. The weekly
-workflow runs on Tuesdays, after AFTT has calculated weekend results. Player
-profiles are fetched sequentially with a pause between requests to reduce rate limiting.
+configured periods, and writes report JSON under `site/data/`. Seasonal reports
+include matches only through the day before AFTT's latest points-update date.
+Player profiles are fetched sequentially with a pause between requests to
+reduce rate limiting.
 If AFTT responds with HTTP 429 or 503, the scraper retries and honors its
 `Retry-After` header when provided. To inspect one player without generating
 reports:
@@ -86,9 +87,9 @@ Other options:
 |---|---|
 | `python scripts/scrape_aftt.py --force` | Regenerate reports that have already been finalized |
 | `python scripts/scrape_aftt.py --season 2026-2027` | Process only the named season |
-| `python scripts/scrape_aftt.py --monthly` | Generate last month's report and archive current AFTT points/rankings |
-| `python scripts/scrape_aftt.py --monthly --month 2026-09` | Generate a selected month's report |
-| `python scripts/scrape_aftt.py --monthly --month 2026-09 --force-snapshot` | Explicitly replace that month's protected snapshot |
+| `python scripts/scrape_aftt.py --monthly` | Generate monthly reports through last month; capture the latest points/ranking snapshot only on the 2nd |
+| `python scripts/scrape_aftt.py --monthly --month 2026-09` | Generate or reconstruct the selected month's report |
+| `python scripts/scrape_aftt.py --monthly --month 2026-09 --force-snapshot` | Replace a snapshot only when run on the 2nd for the previous month |
 
 Run the unit tests with:
 
@@ -109,41 +110,47 @@ Then open `http://localhost:8000/stats.html`.
 1. Create a public GitHub repository and upload the complete project, including
    the hidden `.github` directory.
 2. In the repository, open **Settings -> Pages -> Source: GitHub Actions**.
-3. Open the **Actions** tab and run **Update weekly statistics** for match
-   reports or **Archive monthly rankings** for monthly point snapshots.
+3. Open the **Actions** tab and run **Update monthly AFTT statistics**. The
+   separate **Refresh settled statistics manually** action is available for a
+   safe, point-settled refresh between monthly runs.
 4. The site is available at
    `https://<username>.github.io/<repository>/`.
 
-The `stats.yml` workflow retrieves match results every Tuesday. The separate
-`monthly.yml` workflow runs on the 2nd of each month, after AFTT adds the
-previous month's point changes on the 1st. Both can also be started manually
-from the repository's **Actions** tab, save generated reports to `site/data/`,
-and publish the site. To deploy a site change on a push to `main` without retrieving new data, include
+The `monthly.yml` workflow runs on the 2nd of each month, after AFTT adds the
+previous month's point changes on the 1st. It uses one profile collection to
+refresh the previous month's report and any eligible seasonal reports. It
+checks that every player's AFTT points were updated on the 1st before creating
+rank/point snapshots or refreshing seasonal reports; otherwise it stops without
+publishing a mixed snapshot. The workflow can also be started manually. The
+weekly schedule has been removed. Manual report refreshes also stop seasonal
+match totals at the latest settled-through date. To deploy a site change on a
+push to `main` without retrieving new data, include
 `[deploy]` in the latest commit message. Other pushes do not deploy.
 
 ## Reports and seasons
 
 - Period start, end, and publication dates are defined in
   `config/config.json`.
-- The 2026-2027 season starts on September 1. The first-half report includes
-  matches through December 20 and is generated on December 22. The second-half
-  period starts January 1; the Tuesday workflow includes the January 3
-  tournament after AFTT calculates its points on January 4. The full-season
-  report includes matches through April 25. The first-half report file is
+- The 2026-2027 season starts on September 1. The first-half report covers
+  matches through December 20 and is published on January 2, after the December
+  points update. The second half starts January 1 and covers matches through
+  April 25; the second-half and full-season reports are published on May 2,
+  after AFTT's May 1 points update. The first-half report file is
   `first-half.json`.
 - Monthly reports cover calendar months. On the 2nd, the monthly workflow
-  snapshots AFTT's current points and ranking for the previous month, alongside
-  that month's match statistics. Snapshots are stored in
+  verifies that all player profiles show the points update from the 1st, then
+  archives points and the class observed on the 2nd. Snapshots are stored in
   `site/data/<season>/snapshots/` and are not overwritten on routine reruns.
-  Correct the latest snapshot explicitly with `--force-snapshot` (or the
-  matching manual workflow input). Older months can be regenerated only from
-  their existing archive, never from today's AFTT totals. A monthly report
-  compares points with the previous archived month and with the AFTT
-  season-base points; ranking trends are shown only where an earlier ranking
-  snapshot exists.
-- Historical monthly rankings that were never archived are not reconstructed
-  from later AFTT profiles. The first scheduled snapshot establishes the
-  comparison history for subsequent months.
+  Correct the latest snapshot with `--force-snapshot` only on the 2nd and only
+  for the previous month. Monthly reports show AFTT's total point change
+  separately from the sum of match-event point deltas, and include per-event
+  totals for comparison.
+- For historical months without archived snapshots, the script can reconstruct
+  point values from AFTT's dated point-history chart where a value is
+  verifiable. Historical classes are not inferred from today's class and remain
+  blank when no dated AFTT class snapshot exists. Ranking trends are shown only
+  when both classes come from dated snapshots. Subsequent monthly snapshots
+  establish a reliable comparison history.
 - Before a period's publication date, its report is marked provisional and is
   recalculated on each run.
 - On and after the publication date, the report is finalized and left
@@ -152,7 +159,9 @@ and publish the site. To deploy a site change on a push to `main` without retrie
   refreshes `site/data/index.json` for the website's season and period menu.
 - Match statistics use each match date, not the date when AFTT adds the points
   to the player's total. AFTT can display a zero-point result as `+-0 pts`;
-  this remains a match and is counted in wins/losses and the win ratio.
+  this remains a match and is counted in wins/losses and the win ratio. Reports
+  label the date through which match results are settled separately from the
+  date on which the displayed class was observed.
 - The ranking shown in each snapshot is the class observed on the AFTT profile.
   A change between archived snapshots is an observed trend, not an official
   promotion decision. AFTT's numerical-ranking calculator notes that point

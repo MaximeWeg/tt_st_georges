@@ -1,4 +1,7 @@
+import ast
+import json
 import re
+from datetime import datetime
 
 from bs4 import BeautifulSoup
 
@@ -32,6 +35,67 @@ def parse_player_name_and_ranking(lines, license_number):
 def find_point_value(pattern, text):
     match = re.search(pattern + r"(\d[\d\s\u202f\u00a0]*,\d{2})", text)
     return parse_number(match.group(1)) if match else None
+
+
+def parse_date(value):
+    value = value.strip()
+    for date_format in ("%Y-%m-%d", "%d/%m/%Y", "%d/%m/%y"):
+        try:
+            return datetime.strptime(value, date_format).date().isoformat()
+        except ValueError:
+            continue
+    return None
+
+
+def parse_history_array(name, page):
+    match = re.search(
+        rf"\b{name}\s*=\s*(\[[^\]]*\])",
+        page,
+        re.DOTALL,
+    )
+    if not match:
+        return None
+
+    raw_array = match.group(1)
+    try:
+        values = json.loads(raw_array)
+    except json.JSONDecodeError:
+        try:
+            values = ast.literal_eval(raw_array)
+        except (SyntaxError, ValueError):
+            return None
+    return values if isinstance(values, list) else None
+
+
+def parse_point_history(page):
+    labels = parse_history_array("historyLabels", page)
+    points = parse_history_array("historyPoints", page)
+    if labels is None and points is None:
+        return [], []
+    if labels is None or points is None or len(labels) != len(points):
+        return [], ["AFTT points history labels and values are incomplete."]
+
+    history = []
+    for label, value in zip(labels, points):
+        iso_date = parse_date(str(label))
+        try:
+            points_value = parse_number(str(value))
+        except ValueError:
+            iso_date = None
+            points_value = None
+        if iso_date is None or points_value is None:
+            return [], ["AFTT points history contains an invalid entry."]
+        history.append({"date": iso_date, "points": points_value})
+
+    return history, []
+
+
+def parse_points_updated_on(text):
+    match = re.search(
+        r"Mise à jour\s*:\s*(\d{2}/\d{2}/\d{2,4})",
+        text,
+    )
+    return parse_date(match.group(1)) if match else None
 
 
 def parse_match_days(lines):
@@ -113,6 +177,7 @@ def validate_integrity(match_days, current_points, base_points):
 
 
 def parse_player_page(license_number, page):
+    point_history, history_warnings = parse_point_history(page)
     soup = BeautifulSoup(page, "html.parser")
     for unwanted_element in soup(["script", "style"]):
         unwanted_element.decompose()
@@ -129,6 +194,7 @@ def parse_player_page(license_number, page):
     base_points = find_point_value(r"Points de base\s*", flat_text)
     match_days = parse_match_days(lines)
     warnings = validate_integrity(match_days, current_points, base_points)
+    warnings.extend(history_warnings)
 
     return {
         "license": license_number,
@@ -136,6 +202,8 @@ def parse_player_page(license_number, page):
         "ranking": ranking,
         "current_points": current_points,
         "base_points": base_points,
+        "points_updated_on": parse_points_updated_on(flat_text),
+        "point_history": point_history,
         "match_days": match_days,
         "warnings": warnings,
     }

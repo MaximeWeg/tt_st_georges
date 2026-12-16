@@ -60,11 +60,25 @@ def calculate_period_statistics(player, start_date, end_date):
     points_by_match_day = {}
     for match_day, match in period_matches:
         key = (match_day["date"], match_day["location"])
-        points_by_match_day[key] = points_by_match_day.get(key, 0) + match["points_gained"]
+        event = points_by_match_day.setdefault(
+            key,
+            {"points_gained": 0.0, "matches": 0},
+        )
+        event["points_gained"] += match["points_gained"]
+        event["matches"] += 1
     (best_day, best_location), best_day_gain = max(
         points_by_match_day.items(),
-        key=lambda item: item[1],
+        key=lambda item: item[1]["points_gained"],
     )
+    match_events = [
+        {
+            "date": event_date,
+            "location": location,
+            "points_gained": round(event["points_gained"], 1),
+            "matches": event["matches"],
+        }
+        for (event_date, location), event in sorted(points_by_match_day.items())
+    ]
 
     current_streak = longest_streak = 0
     for _, match in sorted(
@@ -90,10 +104,11 @@ def calculate_period_statistics(player, start_date, end_date):
         "best_performance": best_performance,
         "best_opponent_beaten": best_opponent_beaten,
         "best_match_day": {
-            "points_gained": round(best_day_gain, 1),
+            "points_gained": round(best_day_gain["points_gained"], 1),
             "date": best_day,
             "location": best_location,
         },
+        "match_events": match_events,
         "winning_streak": longest_streak,
     }
 
